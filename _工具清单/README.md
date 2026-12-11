@@ -5,7 +5,7 @@
 - 首版扫描日期：2026-12-11
 - 扫描范围：workspace 全根＝`video-breakdown/带货内容设计-投流素材`（VB）＋`带货内容设计-MinimaxH3`（历史）＋`带货内容设计-LibTV`（放弃封存）＋`walulu-video-workflow`（WW）＋`daily-publisher`（DP）＋根目录散件
 - 判定口径：**实际使用**＝脚本 import/外部命令/API 调用/配置项/运行产物至少一项实证；**仅文档提及**＝只有 md/备忘文字、无调用与产物
-- 关键结论：31 项实际使用＋3 项历史放弃＋5 类仅提及；**12-11 起根目录已建 git**（私有仓库 tangmudeng/daihuo-video，见 T31）；仍无 CI
+- 关键结论：31 项实际使用＋3 项历史放弃＋5 类仅提及；**12-11 起投流素材项目已建 git**（仓库根＝VB 目录，私有仓库 tangmudeng/daihuo-video，见 T31）；仍无 CI
 
 ## 文件索引
 
@@ -28,3 +28,4 @@
 
 - **2026-12-11 v1（首版）**：全根扫描完成；建立 01（T01–T30／H01–H03／D01–D05）、02 逐工具平替、03 建议（P0 git init＋清单卫生；P1 目视合并＋MoliData 改源；P2 AE 订阅决策＋DP 去留＋whisper 可选；P3 Image2.6 自托管评估＋新表走 sheetagent）、04 维护规程、inventory.json（38 条）。背景裁定：采集/筛选冻结（12-10）、P4 结案（12-11）、AE 暂不充值（余 319.6）。
 - **2026-12-11 v1.1**：火娃批准 P0-1 落地——根目录 git init＋私有仓库 <https://github.com/tangmudeng/daihuo-video> 首次推送（93b1552，2993 文件/276.4MB）。新增 T31（git＋GitHub）、02 补 T30/T31 行、H03 注记更新、03 P0-1 标完成。.gitignore 排除媒体/venv/调试/日志/可再生 QC 产物，白名单保留 P1A/P4 交付母版 7 个 mp4（含火娃手动版）。推送坑：schannel 吊销检查离线→本仓库 http.sslBackend openssl。
+- **2026-12-11 v1.2（范围纠正）**：火娃指出只需上传投流素材项目——仓库重建为**以 VB 目录为根**（878 文件/158.4MB，提交 8374d7d），仅含本项目内容；初版全工作区仓库改名 daihuo-video-old（private，待火娃删除或授权 delete_repo 后 agent 删）；根目录旧 .git 已移除，唯一 git＝VB/.git。T31/03/04/json 同步更新。
