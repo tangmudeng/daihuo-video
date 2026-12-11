@@ -1,0 +1,98 @@
+[
+ {
+  "key": "P1",
+  "name": "瞒着老公买的",
+  "lines": 18,
+  "chars": 304,
+  "dur": 30,
+  "speed": 10.13,
+  "min_chars": 300,
+  "suggest": 330,
+  "max_line": 20,
+  "shots": 6,
+  "shot_durs": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "per_shot_chars": [
+   50,
+   51,
+   50,
+   52,
+   51,
+   50
+  ]
+ },
+ {
+  "key": "P2",
+  "name": "它接得住",
+  "lines": 18,
+  "chars": 303,
+  "dur": 30,
+  "speed": 10.1,
+  "min_chars": 300,
+  "suggest": 330,
+  "max_line": 20,
+  "shots": 6,
+  "shot_durs": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "per_shot_chars": [
+   50,
+   51,
+   50,
+   52,
+   50,
+   50
+  ]
+ },
+ {
+  "key": "P3",
+  "name": "毛绒凭什么",
+  "lines": 36,
+  "chars": 611,
+  "dur": 60,
+  "speed": 10.18,
+  "min_chars": 600,
+  "suggest": 660,
+  "max_line": 19,
+  "shots": 12,
+  "shot_durs": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "per_shot_chars": [
+   50,
+   50,
+   50,
+   52,
+   50,
+   50,
+   50,
+   52,
+   52,
+   51,
+   52,
+   52
+  ]
+ }
+]

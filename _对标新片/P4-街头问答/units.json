@@ -1,0 +1,74 @@
+[
+ {
+  "unit_id": "P4-U01",
+  "duration": 5.0,
+  "refs": [
+   "R1",
+   "R2",
+   "R4"
+  ],
+  "ref_files": {
+   "R2": "R10_rider_turnaround.png",
+   "R4": "SCENE_STREET_wide.png"
+  },
+  "spoken": [
+   "宝妈你还不知道吧",
+   "陪孩子其实没那么麻烦",
+   "遇到不会的问题答不上来多尴尬"
+  ],
+  "prompt": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 1] Medium two-shot, a Chinese male food-delivery rider (Use R2 to preserve his face and look: blue uniform, black helmet with clear visor, insulated delivery backpack) and a Chinese mother (Use R1 to preserve her face and look: oval face, low ponytail, cream knit sweater) on a sunny cafe sidewalk (Use R4 to preserve the street: wooden outdoor chairs and tables, glass coffee storefront, brick and green shop fronts receding, blurred pedestrians far away); the rider turns toward the woman, the rider speaks, his lips moving clearly in sync with the Mandarin line (S1) \"宝妈你还不知道吧\". The woman listens, curious.[Shot 2] At 00:01.667 Closer two-shot, the rider gestures with one hand, the rider speaks, his lips moving clearly in sync with the Mandarin line (S2) \"陪孩子其实没那么麻烦\"; the woman nods slightly.[Shot 3] At 00:03.333 Close view of the rider, empathetic emphasis, the rider speaks, his lips moving clearly in sync with the Mandarin line (S3) \"遇到不会的问题答不上来多尴尬\"; the woman's brows furrow in recognition at frame edge. Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S1) rider male warm confident, (S2) rider male, (S3) rider male empathetic.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says (S1) \"宝妈你还不知道吧\", (S2) \"陪孩子其实没那么麻烦\", (S3) \"遇到不会的问题答不上来多尴尬\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+ },
+ {
+  "unit_id": "P4-U02",
+  "duration": 5.0,
+  "refs": [
+   "R1",
+   "R2",
+   "R3"
+  ],
+  "ref_files": {
+   "R2": "R10_rider_turnaround.png"
+  },
+  "spoken": [
+   "不用你硬撑着答",
+   "你说说你有什么招",
+   "用这只WaluluAI毛绒玩具就行了"
+  ],
+  "prompt": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 4] Over-the-shoulder view from behind the woman toward the rider at eye level, camera static; the rider speaks in a gentle, reassuring, unhurried tone, his face and lips clearly visible, the rider speaks, his lips moving clearly in sync with the Mandarin line (S4) \"不用你硬撑着答\"; the woman's shoulder and low ponytail soft in the foreground, her tension easing.[Shot 5] At 00:01.667 Close view of the woman asking, the woman speaks, her lips moving clearly in sync with the Mandarin line (S5) \"你说说你有什么招\"; the rider nods at frame edge.[Shot 6] At 00:03.333 Medium two-shot on a sunny cafe sidewalk with wooden outdoor chairs and tables, a glass coffee storefront and brick and green shop fronts receding, blurred pedestrians far away; the rider lifts and holds the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion) in both hands toward the woman, the rider speaks, his lips moving clearly in sync with the Mandarin line (S6) \"用这只WaluluAI毛绒玩具就行了\". Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S4) rider male gentle reassuring, (S5) woman curious, (S6) rider male confident.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says gently (S4) \"不用你硬撑着答\", the woman asks (S5) \"你说说你有什么招\", the rider says (S6) \"用这只WaluluAI毛绒玩具就行了\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+ },
+ {
+  "unit_id": "P4-U03",
+  "duration": 5.0,
+  "refs": [
+   "R1",
+   "R2",
+   "R3"
+  ],
+  "ref_files": {
+   "R2": "R10_rider_turnaround.png"
+  },
+  "spoken": [
+   "你摸一下它就抬头看你",
+   "上班也能小程序喂它陪它",
+   "百科故事长记忆都接得住"
+  ],
+  "prompt": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 7] Macro close view of a bare hand stroking down over the head of the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion); the head lifts toward the hand through small smooth servo motion, the gray tail sways slowly; the rider speaks off-screen as voiceover, his lips not visible, Mandarin line (S7) \"你摸一下它就抬头看你\".[Shot 8] At 00:01.667 Medium two-shot on a sunny cafe sidewalk with wooden outdoor chairs and tables, a glass coffee storefront and brick and green shop fronts receding, blurred pedestrians far away; the rider holds a smartphone with its screen toward the woman and points at it, the rider speaks off-screen as voiceover, his lips not visible, Mandarin line (S8) \"上班也能小程序喂它陪它\".[Shot 9] At 00:03.333 Close view of the rider, assured, the rider speaks, his lips moving clearly in sync with the Mandarin line (S9) \"百科故事长记忆都接得住\"; the woman listens impressed at frame edge. Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S7) rider male off-screen, (S8) rider male off-screen, (S9) rider male assured.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says off-screen (S7) \"你摸一下它就抬头看你\", (S8) \"上班也能小程序喂它陪它\", then (S9) \"百科故事长记忆都接得住\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+ },
+ {
+  "unit_id": "P4-U04",
+  "duration": 5.0,
+  "refs": [
+   "R1",
+   "R2"
+  ],
+  "ref_files": {
+   "R2": "R10_rider_turnaround.png"
+  },
+  "spoken": [
+   "触摸指令语音要啥有啥",
+   "聊天要连网络我先说清",
+   "你知道的可真多我这就瞧瞧"
+  ],
+  "prompt": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 10] Medium two-shot on a sunny cafe sidewalk with wooden outdoor chairs and tables, a glass coffee storefront and brick and green shop fronts receding, blurred pedestrians far away; the rider enumerates with open palms, the rider speaks, his lips moving clearly in sync with the Mandarin line (S10) \"触摸指令语音要啥有啥\"; the woman listens.[Shot 11] At 00:01.667 Close view of the rider, honest and clear boundary tone, the rider speaks, his lips moving clearly in sync with the Mandarin line (S11) \"聊天要连网络我先说清\".[Shot 12] At 00:03.333 Close view of the woman, delighted then decided, the woman speaks, her lips moving clearly in sync with the Mandarin line (S12) \"你知道的可真多我这就瞧瞧\", reaching slightly forward as if to go look. Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S10) rider male, (S11) rider male honest, (S12) woman delighted decided.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says (S10) \"触摸指令语音要啥有啥\", (S11) \"聊天要连网络我先说清\". The woman says (S12) \"你知道的可真多我这就瞧瞧\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+ }
+]

@@ -1,0 +1,109 @@
+{
+ "key": "P1A",
+ "film": "瞒着老公买的",
+ "width": 736,
+ "height": 1280,
+ "film_sec": 31.104,
+ "design_sec": 30,
+ "units": [
+  {
+   "unit_id": "P1A-U01",
+   "chars": 50,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 9.65,
+   "file": "P1A-U01.mp4"
+  },
+  {
+   "unit_id": "P1A-U02",
+   "chars": 51,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 9.84,
+   "file": "P1A-U02.mp4"
+  },
+  {
+   "unit_id": "P1A-U03",
+   "chars": 50,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 9.65,
+   "file": "P1A-U03.mp4"
+  },
+  {
+   "unit_id": "P1A-U04",
+   "chars": 52,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 10.03,
+   "file": "P1A-U04.mp4"
+  },
+  {
+   "unit_id": "P1A-U05",
+   "chars": 51,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 9.84,
+   "file": "P1A-U05.mp4"
+  },
+  {
+   "unit_id": "P1A-U06",
+   "chars": 50,
+   "lines": 3,
+   "sec": 5.184,
+   "shots": 3,
+   "speed": 9.65,
+   "file": "P1A-U06.mp4"
+  }
+ ],
+ "shots_design": 18,
+ "cuts_design": 17,
+ "cuts_measured": 17,
+ "cuts_soft": 17,
+ "cut_times": [
+  1.625,
+  3.33333,
+  5.16667,
+  6.75,
+  8.375,
+  10.3333,
+  11.9583,
+  13.7083,
+  15.5417,
+  17.125,
+  18.75,
+  20.7083,
+  22.375,
+  23.9583,
+  25.9167,
+  27.5,
+  29.125
+ ],
+ "cut_times_soft": [
+  1.625,
+  3.33333,
+  5.16667,
+  6.75,
+  8.375,
+  10.3333,
+  11.9583,
+  13.7083,
+  15.5417,
+  17.125,
+  18.75,
+  20.7083,
+  22.375,
+  23.9583,
+  25.9167,
+  27.5,
+  29.125
+ ],
+ "mp4": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\P1-瞒着老公买的\\A版-首轮基线\\成片\\walulu_P1A_9x16.mp4",
+ "srt": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\P1-瞒着老公买的\\A版-首轮基线\\字幕\\walulu_P1A_9x16.srt",
+ "sheet": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\P1-瞒着老公买的\\A版-首轮基线\\验收\\walulu_P1A_9x16_sheet.jpg"
+}

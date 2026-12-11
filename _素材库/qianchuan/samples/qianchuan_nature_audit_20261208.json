@@ -1,0 +1,69 @@
+{
+ "keyword_audit": [
+  {
+   "kw": "玩具",
+   "window": "近30天",
+   "hits": 6,
+   "ai_toy_hits": 0,
+   "note": "全为玩具枪/贴纸/陀螺/叠叠乐，无一条AI玩具"
+  },
+  {
+   "kw": "机器人",
+   "window": "近30天",
+   "hits": 2,
+   "ai_toy_hits": 1,
+   "note": "仅变形机甲(QC-BK-01,成交90分)＋朱雀三号科技新闻；均已在上轮入库"
+  },
+  {
+   "kw": "毛绒",
+   "window": "近30天",
+   "hits": 6,
+   "ai_toy_hits": 0,
+   "note": "成交集中在毛绒包包/棉拖鞋/挂件；唯一陪伴叙事(豆袋小象)播放仅7489"
+  },
+  {
+   "kw": "牙膏",
+   "window": "近30天",
+   "hits": 6,
+   "ai_toy_hits": 0,
+   "note": "usmile/bop色修美白为主，与已拆解B片同赛道，QC-NT-15三高齐全"
+  },
+  {
+   "kw": "早教",
+   "window": "近30天",
+   "hits": 6,
+   "ai_toy_hits": 0,
+   "note": "剪纸/贴纸书/插珠/儿歌合集，无AI对话能力产品；昨天窗口仅5条且成交全缺失"
+  }
+ ],
+ "dedup_hits": [
+  {
+   "material_id": "QC-BK-01",
+   "kw": "机器人",
+   "rank": 1,
+   "play_cnt": 2809584,
+   "likes": 4764,
+   "comments": 32,
+   "shares": 1106,
+   "ctr_score": 25,
+   "gmv_score": 90,
+   "heat_surge_score": 50,
+   "verify": "本轮近30天『机器人』搜索 rank1 复现，六项数值与上轮完全一致"
+  },
+  {
+   "material_id": "QC-BK-02",
+   "kw": "机器人",
+   "rank": 2,
+   "play_cnt": 5395966,
+   "likes": 46155,
+   "comments": 10831,
+   "shares": 2714,
+   "ctr_score": null,
+   "gmv_score": null,
+   "heat_surge_score": 50,
+   "verify": "本轮近30天『机器人』搜索 rank2 复现，数值一致（科技新闻非带货）"
+  }
+ ],
+ "url": "https://qianchuan.jinritemai.com/creative/creative-ranking/nature?aavid=1848390232182019",
+ "caveat": "千川榜点击率/成交订单金额/热度飙升为归一化分数(分)，非原始百分比或金额，不可与即创ctr/cvr真百分比混算；成交订单金额口径为『由广告带来的』投流归因成交"
+}

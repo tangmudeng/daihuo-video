@@ -1,0 +1,50 @@
+{
+ "key": "P4",
+ "width": 736,
+ "height": 1280,
+ "film_sec": 20.736,
+ "units": [
+  {
+   "unit_id": "P4-U01",
+   "chars": 32,
+   "sec": 5.184,
+   "file": "P4-U01.mp4"
+  },
+  {
+   "unit_id": "P4-U02",
+   "chars": 33,
+   "sec": 5.184,
+   "file": "P4-U02.mp4"
+  },
+  {
+   "unit_id": "P4-U03",
+   "chars": 32,
+   "sec": 5.184,
+   "file": "P4-U03.mp4"
+  },
+  {
+   "unit_id": "P4-U04",
+   "chars": 32,
+   "sec": 5.184,
+   "file": "P4-U04.mp4"
+  }
+ ],
+ "cuts_measured": 11,
+ "cuts_soft": 12,
+ "cut_times": [
+  1.58333,
+  3.20833,
+  5.16667,
+  6.70833,
+  8.33333,
+  10.3333,
+  12.0417,
+  13.75,
+  15.5417,
+  17.2083,
+  18.9167
+ ],
+ "mp4": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\成片\\walulu_P4_9x16.mp4",
+ "srt": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\字幕\\walulu_P4_9x16.srt",
+ "sheet": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\验收\\walulu_P4_9x16_sheet.jpg"
+}

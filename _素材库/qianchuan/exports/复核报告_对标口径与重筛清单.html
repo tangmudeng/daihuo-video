@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复核报告｜对标口径纠错与按 Walulu skills 重筛清单</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--mut:#5b6478;--line:#e3e7f0;
+--acc:#2f6df6;--s:#d9480f;--s-bg:#fff4ec;--a:#1971c2;--a-bg:#eef6ff;
+--b:#5f6b7a;--b-bg:#f1f3f7;--ok:#2b8a3e;--ok-bg:#ebfbee;--warn:#b26a00;--warn-bg:#fff9db;
+--bad:#c92a2a;--bad-bg:#fff5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+header.hero{padding:32px 0 16px}
+h1{font-size:25px;margin:0 0 8px}
+.lede{color:var(--mut);margin:0 0 14px;max-width:900px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:116px}
+.kpi b{display:block;font-size:20px;line-height:1.2}
+.kpi span{color:var(--mut);font-size:12px}
+.kpi.bad{border-color:var(--bad);background:var(--bad-bg)}.kpi.bad b{color:var(--bad)}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.94);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);margin:0 -18px 22px;padding:10px 18px;display:flex;gap:8px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:13px;border:1px solid var(--line);
+background:var(--card);border-radius:999px;padding:5px 12px}
+nav a:hover{color:var(--acc);border-color:var(--acc)}
+section{margin:0 0 32px}
+h2{font-size:20px;margin:0 0 6px;padding-top:14px}
+h3{font-size:16px;margin:18px 0 8px}
+.sec-desc{color:var(--mut);margin:0 0 14px;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--b);border-radius:14px;
+padding:16px;box-shadow:0 1px 3px rgba(20,30,60,.05);margin-bottom:14px}
+.card.bad{border-left-color:var(--bad);background:linear-gradient(180deg,var(--bad-bg),#fff 130px)}
+.card.ok{border-left-color:var(--ok)}
+.card.warn{border-left-color:var(--warn)}
+.card h3{margin-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 9px;margin-right:6px}
+.badge.bad{background:var(--bad);color:#fff}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #b2e2bb}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f0e0a0}
+.badge.mut{background:var(--b-bg);color:var(--b)}
+.badge.a{background:var(--a);color:#fff}
+.why{background:var(--ok-bg);border:1px solid #b2e2bb;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.watch{background:var(--warn-bg);border:1px solid #f0e0a0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.bad{background:var(--bad-bg);border:1px solid #f3c0c0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f3fa;font-size:12.5px;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.sel{background:var(--s-bg)}tr.no{background:var(--bad-bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+code{background:var(--b-bg);border-radius:5px;padding:1px 5px;font-size:12.5px}
+ul,ol{margin:8px 0;padding-left:22px}li{margin-bottom:6px}
+a.btn{display:inline-block;text-decoration:none;background:var(--acc);color:#fff;font-weight:700;font-size:13.5px;border-radius:10px;padding:8px 14px;margin:6px 8px 0 0}
+footer{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:640px){h1{font-size:20px}.wrap{padding:0 12px 44px}nav{margin:0 -12px 18px;padding:8px 12px}
+.kpi{min-width:calc(50% - 5px);flex:1 1 calc(50% - 5px)}.card{padding:13px}table{font-size:12.5px}th,td{padding:7px 8px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<header class="hero">
+<h1>复核报告 · 对标口径纠错与按 Walulu skills 重筛清单</h1>
+<p class="lede">针对三点质疑的如实回应。结论先行：<b>本次推荐不是通盘考虑后的结果</b>。
+「霉豆腐猫」作为产品对标<b>不成立，已从开局包剔除</b>；「千川投流爆款」这一判定<b>口径夸大</b>；
+两个 walulu skills 与桌面产品知识 skill 的原文<b>本轮之前从未打开</b>，遗漏的红线直接导致了错误推荐。
+本页所有判定均附库内字段或 skill 原文出处。</p>
+<div class="kpis">
+<div class="kpi bad"><b>0 项</b><span>霉豆腐猫演示的官方卖点</span></div>
+<div class="kpi bad"><b>168/269</b><span>时长缺失被 ≤30s 筛选静默排除</span></div>
+<div class="kpi bad"><b>0 条</b><span>有单素材级千川消耗真值</span></div>
+<div class="kpi bad"><b>3 个</b><span>此前未读的 walulu skill 包</span></div>
+<div class="kpi"><b>10 条</b><span>重筛后保留（分两梯队）</span></div>
+<div class="kpi"><b>7 条</b><span>明确剔除／降级为反证</span></div>
+</div>
+</header>
+
+<nav>
+<a href="#q1">一·筛选依据复核</a><a href="#mao">霉豆腐猫专项</a><a href="#q2">二·项目学习情况</a>
+<a href="#q3">三·是否通盘考虑</a><a href="#new">重筛清单</a><a href="#drop">剔除与降级</a><a href="#need">需你确认</a>
+</nav>
+
+<section id="q1">
+<h2>一、筛选依据复核：这些素材凭什么叫「千川投流爆款」</h2>
+<div class="bad"><b>承认口径夸大。</b>库内 269 条来自 7 个通道，<b>没有任何一条具备「单条素材级千川消耗」真值</b>。
+把整库称为「千川投流爆款素材库」不准确，应称「多平台带货／投流混合素材库」。逐通道口径如下（均为库内实测字段统计）。</div>
+<div class="scroll">
+<table>
+<thead><tr><th>通道</th><th class="num">条数</th><th>时间范围</th><th>实际指标口径</th><th>消耗</th><th>能否称「投流爆款」</th></tr></thead>
+<tbody>
+<tr><td>即创·创意灵感热门素材<br><code>jichuang_inspiration</code></td><td class="num">70</td><td>部分「近3天」，多数未记录</td><td>ctr 真百分比（32条有值）、cvr 真百分比（37条有值）、3s完播、点击数、<code>spend_bin</code> 消耗档（&lt;500／500+／1000+／1w+）、人群画像</td><td>仅分档，无金额</td><td><span class="badge ok">最接近</span>是投流素材，但消耗只有档位；<b>时长 66 条缺失</b></td></tr>
+<tr><td>蝉妈妈·带货视频搜索<br><code>chanmama_commerce</code></td><td class="num">63</td><td>2026-11-08~12-08（近30天）</td><td>GMV <b>估算区间字符串</b>＋连续指数、销量区间、<b>预估曝光</b>（非精确播放）、赞/评/分享/收藏真值、粉丝数</td><td class="num">0 条</td><td><span class="badge bad">否</span>是<b>抖音达人带货视频</b>，非投流素材；ctr/cvr/roi/rank 全空</td></tr>
+<tr><td>巨量云图·卖点公式<br><code>yuntu_idea</code></td><td class="num">53</td><td>未记录</td><td>单素材<b>平均</b>消耗真值（35条有 cost）、CTR 真百分比、八大人群；<b>聚合级</b>（record_kind=formula）</td><td>有，但是公式平均</td><td><span class="badge warn">部分</span>有消耗但<b>不是单条素材</b>，是卖点组合聚合</td></tr>
+<tr><td>巨量千川·爆款内容榜<br><code>qianchuan_backend</code></td><td class="num">28</td><td>近30天</td><td>点击率／成交订单金额／热度飙升＝<b>归一化分数（25~99分）</b>，非百分比非金额；播放/赞/评/转真值</td><td class="num">0 条</td><td><span class="badge bad">否</span>定位路径原文写明是「爆款内容榜（<b>自然流量</b>）」</td></tr>
+<tr><td>抖音罗盘·商品/视频榜<br><code>compass_rank</code></td><td class="num">13</td><td>近7天</td><td>支付金额<b>全区间</b>、投放贡献成交金额单列、商品点击率（人数口径）；唯一单视频级成交归因</td><td>无消耗，有投放贡献成交</td><td><span class="badge warn">部分</span>店铺自营视频成交归因，非千川素材榜</td></tr>
+<tr><td>AE 带货榜<br><code>douyin_billboard_ae</code></td><td class="num">40</td><td>入榜快照（陈旧）</td><td>榜单快照，整源可信度×0.70</td><td class="num">0 条</td><td><span class="badge bad">否</span>陈旧快照</td></tr>
+<tr><td>本地基准／手工回填</td><td class="num">2</td><td>—</td><td>usmile B 片节奏实测等</td><td class="num">0</td><td><span class="badge mut">参照</span>节奏标尺，非爆款判定</td></tr>
+</tbody></table>
+</div>
+<div class="watch"><b>「五高」评分的真实构成（承认越界）：</b>总分＝转化30／播放20／赞20／评15／转15 加权 × 来源可信度 × 覆盖率 × 冲突系数。
+其中「高转化」对蝉妈妈条目用的是<b>估算 GMV 区间＋指数</b>，「高播放」用的是<b>预估曝光</b>。
+而 <code>walulu-commerce-benchmark</code> 工作顺序第 1 条明确写：<b>「公开互动不能推导成交、曝光、ROI 或榜单排名」</b>。
+我的评分把估算成交与预估曝光和真值互动混算成一个分数，<b>违反了该 skill 的证据分级要求</b>。分数只能作源内序数参考，不能读作「已验证爆款」。</div>
+<div class="bad"><b>第二个硬伤：≤30s 筛选静默丢弃了 62% 的库。</b>实测 <b>168/269 条 duration_sec 缺失或为 0</b>
+（即创66／千川28／云图53／罗盘13／AE7／蝉妈妈1）。我用的条件是 <code>duration_sec&gt;0 AND &lt;=30</code>，
+于是<b>唯一有真投流 ctr/cvr 的即创通道被整批排除</b>，千川榜、云图、罗盘也全部出局。
+「45 条 ≤30s 候选」实际只是「蝉妈妈＋AE 里时长恰好有值的条子」，<b>不是全库的 ≤30s 全集</b>。此前未披露这一点。</div>
+<h3>此前入选素材的判定理由逐条复核（S/A/B 策展 18 条）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>素材</th><th>此前判定理由</th><th>复核结论（按 skills 标准）</th></tr></thead>
+<tbody>
+<tr class="no"><td>霉豆腐猫 22.3s（S级·开局包）</td><td>形态同构＋无嘴独白同构＋照搬档</td><td><b>剔除</b>：0 项官方卖点被演示；「同构」对象是 H3 生成妥协形态而非产品；详见下节</td></tr>
+<tr class="no"><td>铭创团子 12.2s（S级）</td><td>形态最接近＋可捏可飞可录音</td><td><b>剔除</b>：「可飞」Walulu 无此能力、「不是ai」与定位相反；违反「竞品功能不是 Walulu 事实」</td></tr>
+<tr class="no"><td>捏捏苹果 24.5s（S级）</td><td>大人玩具解压宣言＋低粉跑量</td><td><b>降级</b>：卖慢回弹手感，Walulu 非捏捏乐；仅「大人也要玩玩具」话题可作定位佐证</td></tr>
+<tr class="ok"><td>名校堂省妈冠军 88.5s（S级）</td><td>GMV100w+＋妈妈自主决策＋省妈</td><td><b>保留</b>：省妈＝妈妈可观察结果，符合 real-shooting-playbook；但 88.5s 属展示档非 ≤30s</td></tr>
+<tr class="ok"><td>叶子一家三重否定 64.8s（S级）</td><td>门槛消除式钩子＋同商品裂变正证</td><td><b>保留（需改写）</b>：Walulu 离线物理互动有官方依据，但「不用连手机」与小程序配对存在张力，须核 SKU</td></tr>
+<tr class="ok"><td>JC-V2-01 飞飞兔（S级）</td><td>唯一 ctr+cvr+3s完播齐全＋精致妈妈＋原生分镜</td><td><b>保留并升为第一</b>：唯一同时具备投流真值、人群契合、可拆解资产的条目</td></tr>
+<tr><td>usmile 冠军／兔叔／暹罗猫送礼／芝士火鸡面（A级）</td><td>结构迁移／送礼入口／低粉爆款</td><td><b>保留为结构参照</b>：非 AI玩具玩法对标；暹罗猫「耳朵会动」另有玩法价值（见重筛清单）</td></tr>
+<tr class="no"><td>猫咪毛绒帽 12.0s（A级）</td><td>母婴最高成交＋捏一捏还会叫</td><td><b>保留但须改写</b>：触摸→发声机制可迁移；「孩子太喜欢啦」是代言断言，须改可观察结果</td></tr>
+<tr class="no"><td>怪叫鸭／米狗 23.6s（A级·取舍样本）</td><td>传播冠军＋真实反应同构</td><td><b>剔除出对标</b>：依赖真狗实拍；「扔旧玩具」违反尊重普通毛绒；仅作传播≠成交的反证</td></tr>
+<tr><td>CP-V-01／CP-V-08／云图 TOY-03／TOY-14／水猴子／usmile B（B级）</td><td>归因证据／反证／策略参照／节奏标尺</td><td><b>保留</b>：本就是证据与策略参照，不承担玩法对标，判定不变</td></tr>
+</tbody></table>
+</div>
+<p class="sec-desc">即创小样本高 cvr 条目（JC-MB-04 96.81%、JC-MB-03 76.36%、JC-AI-14 64.81%、JC-AI-05 44.69%）消耗均 &lt;500，库内 note 已标「置信度低」，<b>不作入选依据</b>。此前「五高齐全 80 条／门槛达标 76 条」的统计未把这一置信度分层前置，属呈现不足。</p>
+</section>
+
+<section id="mao">
+<h2>霉豆腐猫专项：爆点在哪，能对标什么，不能对标什么</h2>
+<div class="card bad">
+<h3><span class="badge bad">承认不匹配</span>爆点归属：情绪钩子 ＋ 内容结构，<b>不在产品呈现</b></h3>
+<p>库内字段：<code>content_type=拟人内心独白型</code>、<code>commerce_signal=你依靠我的时候有没有想过我会被压扁</code>、
+<code>goods_title=TheGreenParty圣诞礼物抱枕霉豆腐小猫玩偶</code>。原商品是<b>无电子件的静态毛绒抱枕</b>。
+爆点＝给萌物配第一人称委屈独白制造反差萌（情绪钩子）＋被依靠的亲密画面（结构），
+<b>产品本身没有任何功能演示</b>。</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Walulu 官方卖点（product-copy-library／product-knowledge 原文）</th><th>原片是否演示</th><th>能否对标</th></tr></thead>
+<tbody>
+<tr><td>仿生动作：头/尾精密舵机，可摇头可摆尾，尾巴多自由度弯曲与情绪表达</td><td>否（静止抱枕）</td><td><span class="badge bad">不能</span></td></tr>
+<tr><td>三大交互：触摸（头/脸/背，顺摸逆摸差异）、指令、语音，60余种行为</td><td>否（只有被动被抱）</td><td><span class="badge bad">不能</span></td></tr>
+<tr><td>触摸触发情绪动作＋喵星语反馈（轻松/得意/害怕/惊喜/<b>委屈</b>/生气…）</td><td>否（委屈是配音，不是产品反应）</td><td><span class="badge warn">情绪可借，须实证</span></td></tr>
+<tr><td>情绪感知（阿里旗舰大模型）、语音聊天、无唤醒词、可打断</td><td>否</td><td><span class="badge bad">不能</span></td></tr>
+<tr><td>长期记忆：专属记忆库、名字/爱好/生日、历史内容回扣</td><td>否</td><td><span class="badge bad">不能</span></td></tr>
+<tr><td>多语言（喵星语/中英文）、智能降噪、家长中心APP、云养宠成长日志、亲密度10级</td><td>否</td><td><span class="badge bad">不能</span></td></tr>
+<tr><td>材质安全（无毒亲肤毛绒、3C）、好抱/柔软/情绪价值</td><td><b>是</b>（被依靠、被抱）</td><td><span class="badge warn">可对标，但这正是普通毛绒那一侧的卖点</span></td></tr>
+</tbody></table>
+</div>
+<div class="bad"><b>核心误判（承认）：</b>我声称的「发声同构」，同构对象是 <code>.comfy/prompts.py</code> 里的
+<code>WALULU_GUARD</code>——「无嘴、不发光、不眨眼、<b>不动肢体/头/耳/尾</b>、身体像普通毛绒一样静止」。
+那是 <b>H3 生成能力妥协出来的创作约束</b>，不是产品事实。产品知识 skill 明确写
+「<b>Avoid reducing it to a generic plush</b>」，而官方卖点是舵机驱动摇头摆尾。
+我把生成约束当成了产品本体，于是把「Walulu 被拍成一只静止普通毛绒」误判为「与 Walulu 核心玩法同构」。</div>
+<div class="bad"><b>后果（承认）：</b>按 remake-playbook 的移植表，原片机制里「软乎好抱」是<b>普通毛绒那一侧</b>的自报优势，
+Walulu 的底牌是「动／聊／记」。我的 mono22 让 Walulu 全程只承担「好抱、被依靠、卖萌」——
+<b>等于让 Walulu 演对照组角色，主动抹掉 599 客单价的全部溢价依据</b>。</div>
+<h3>库内已有的两条反证（我此前没有引用）</h3>
+<ul>
+<li><code>dy:7709854817287863551</code> 贴贴小猪 11.3s：note 原文「拟人贴贴独白与Walulu内心独白完全同构，但<b>没有商品卖点承接→流量不转化</b>」，赞35304／分享14690，<b>GMV 仅 0~250</b>。结论原文：「<b>独白必须落到可验证能力，不能只卖萌</b>」。</li>
+<li><code>qc:CP-V-05</code>「这AI机器人也太懂孩子的」：情感理解型钩子 → <b>点击率↑30%-35% 但成交↓60%-65%</b>。note 原文：「陪伴感拉互动，<b>成交要靠可观察结果承接</b>」。</li>
+</ul>
+<p>霉豆腐猫 GMV 1w~2.5w 虽高于贴贴小猪，但同属「情绪独白无能力承接」家族，且<b>评论仅161</b>（赞12757，评论/赞比1.26%），
+互动结构偏「围观萌物」而非「决策讨论」。我此前把它的 <code>gear_hint=照搬</code> 当成可开机依据，
+而该字段是采集时写的启发式标签，<b>不是按 skills 验收标准做的判定</b>。</p>
+<h3>还违反的具体条款（逐条列出）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>出处</th><th>原文规则</th><th>mono22 的违反</th></tr></thead>
+<tbody>
+<tr><td>commerce-benchmark 工作顺序3</td><td>「迁移机制，<b>不照搬台词</b>、竞品功效、促销、素材或假定同款 SKU」</td><td>钩子「你依靠我的时候有没有想过我会被压扁」<b>逐字照搬</b></td></tr>
+<tr><td>commerce-benchmark 工作顺序2</td><td>「不用 ASR 段落、字数或估时替代音画证据」「不把猜测当画面事实」</td><td>原片未下载（<code>local_video=None</code>）、未跑 ASR，却给出 11 刀逐镜时码并判「照搬」</td></tr>
+<tr><td>commerce-benchmark 工作顺序1</td><td>「公开互动不能推导成交、曝光、ROI 或榜单排名」</td><td>五高评分混算估算GMV＋预估曝光＋真值互动</td></tr>
+<tr><td>remake-playbook 三.2/三.3</td><td>「先用样机验证触摸反应、语音交流和记忆召回」「高潮优先插入三组短实机画面，对应动／聊／记」「若全程影视画面，只能作为剧情功能介绍，<b>不冒充实测</b>」</td><td>全程 AI 生成，<b>0 组实机画面</b>，无功能验证</td></tr>
+<tr><td>remake-playbook 四</td><td>「演员配音与产品实机声线区分；<b>不得把后期对白伪装成设备现场输出</b>」</td><td>S3 合成独白说出「明天我还记得」，画面无任何实测佐证</td></tr>
+<tr><td>remake-playbook 三.5</td><td>「产品输出以实测为准，<b>不承诺全部、永久或每次都记住</b>」</td><td>「你今天说的那句话，明天我还记得」是未实测的记忆断言</td></tr>
+<tr><td>real-shooting-playbook 画面证据表</td><td>「孩子想被听见」须拍「说一句具体的话→设备实际回应→再接话」，<b>不能用空镜上写'懂孩子'</b>；「抚摸有反馈」须拍「手触及部位＋同一互动的头/尾动作与声响」</td><td>只有空镜＋独白，无设备回应、无头尾动作</td></tr>
+<tr><td>script-review ⛔B5／⛔B6／C2／D1</td><td>≥3类互动实拍；禁旁白替代实拍；卖点须镜头佐证＋前后对比；镜头数≥15（30s以上必须≥15）</td><td>0 互动、全片独白旁白、0 卖点佐证、<b>11 刀</b></td></tr>
+<tr><td>script-review A1／批次结构</td><td>竖屏 9:16 ≥1080×1920；信息流15–35s／口播30–60s／展示1–2min</td><td>做成 <b>16:9 横版 1280×736</b>，不符投放批次规格</td></tr>
+<tr><td>script-review A2/A3/C1/B1</td><td>须标人群A–F＋隐性欲望01–08；四段结构＝育儿痛点实景→放大共情→产品解决→亲子治愈对比</td><td>无人群定位、无隐性欲望、<b>无育儿痛点实景</b>、无亲子对比收尾</td></tr>
+<tr><td>product-play 角色规则</td><td>Walulu＝白猫/双子座，<b>贱萌、戏精、嘴欠心软</b>，适合互怼解压；温柔治愈是 Tofu（黑猫/金牛）</td><td>让 Walulu 本尊演委屈治愈独白，<b>人格错配</b>（5个灵魂1个大脑）</td></tr>
+</tbody></table>
+</div>
+<div class="why"><b>唯一可保留的迁移点（建设性纠正）：</b>「委屈」<b>确实是 Walulu 触摸可触发的情绪之一</b>（product-knowledge 原文列出委屈动作＋喵星语反馈）。
+所以原片的情绪钩子不是不能用，而是<b>必须落到实机实证</b>：拍「手逆摸背部 → 头/尾出现委屈动作 ＋ 喵星语反馈」的同镜连贯画面，
+再配一句可复述的锚点。这才是「情绪钩子 → 可验证能力」的正确承接，而不是静止毛绒配独白。</div>
+<div class="watch"><b>处置：</b>霉豆腐猫从「S级·立即对标·第二阶段开局包」<b>剔除</b>，降为「情绪钩子参照（不可作产品对标）」。
+已生成的 <code>prompts_mono22.py</code>／<code>mono22_run.py</code>／开局包页面<b>标记为撤回，不作为投放素材方案</b>；
+未提交任何生成，无算力损失。若仍要用 AI 生成线，只能按 remake-playbook 定位为「剧情功能介绍」，且必须另插实机镜头。</div>
+</div>
+</section>
+
+<section id="q2">
+<h2>二、对「带货内容设计-MinimaxH3」项目的学习情况（如实）</h2>
+<div class="bad"><b>直接回答：没有完整读取。</b>本轮之前我读的是「生成链路代码」，<b>没有读任何 walulu 产品/验收 skills 原文</b>，
+只依赖 MEMORY.md 里的摘要行。三个 skill 包（含桌面产品知识包）是<b>本轮收到质疑后才首次打开</b>。</div>
+<h3>此前实际读过的（部分）</h3>
+<ul>
+<li><code>.comfy/comfy_driver.py</code>：基本完整（配置/上传/build_graph/run_unit/main）。</li>
+<li><code>.comfy/prompts.py</code>：<b>只读了约 1/3</b>——共用模块（1–195）、build() 与 U01（200–290）、U14 与 UNITS（735–782）。<b>U02–U13 的逐镜提示词（290–735行）未读</b>。</li>
+<li><code>.comfy/assemble.py</code>：读了工具函数与 main（176–299），<b>字幕表与 freeze patches（45–176）未读</b>。</li>
+<li><code>qianchuan/</code> 各模块：本轮自己写/改的部分熟悉；<code>breakdown.py</code>／<code>storyboard.py</code> 只按接口调用，未逐行读。</li>
+<li><code>prompts-M03.md</code>：只读前 40 行。</li>
+</ul>
+<h3>此前从未打开、本轮才读的文件（遗漏清单）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>文件</th><th>遗漏的关键规则</th><th>对本次筛选判断的影响</th></tr></thead>
+<tbody>
+<tr><td><code>~/.workbuddy/skills/walulu-script-review/SKILL.md</code></td><td>45条竖屏9:16批次结构；强制四段结构；⛔互动实拍≥3类；⛔禁旁白替代实拍；前3秒禁产品/礼盒镜头；第一批45条已整批退回</td><td>推荐了横版、全旁白、0互动、11刀的片子——<b>按该 skill 属直接退回</b></td></tr>
+<tr><td><code>…/references/review-checklist.md</code></td><td>A–H 八组；⛔B4/B5/B6/C4/G1/G2/G3；D1镜头≥15；D3禁全片固定机位；D4单镜≤3s；F1–F5同质化四指标</td><td>mono22 全片固定机位、无运镜标注、无人群/欲望定位、无痛点实景，<b>多项红线不合格</b></td></tr>
+<tr><td><code>…/references/benchmark-templates.md</code></td><td><b>T1–T8 已验证对标模板</b>；7条对标里6条开头是情绪/动作特写；所有功能卖点都有互动同框；收尾只落抱睡/价值观/活动收单</td><td>没有按 T 模板给落地方式，自造了一个不在这8类里的「静止独白」结构</td></tr>
+<tr><td><code>…/references/audience-matrix.md</code></td><td>A–F 六大决策人群＋01–08 隐性欲望；<b>真正下单者不是孩子而是焦虑父母/送礼人</b>；Walulu 默认 A/B/C/E，欲望 01/03/05/06/07</td><td>未做人群×痛点×买点×欲望定位，把「萌物围观流量」当成目标人群流量</td></tr>
+<tr><td><code>…/references/product-copy-library.md</code></td><td><b>官方功能卖点表</b>（仿生动作/三大交互/多语言/情绪感知/长期记忆/降噪/家长中心/材质3C）；认证白名单；售后话术；⛔红线词；价格须标「以当期运营口径为准」</td><td><b>最致命</b>：不知道官方卖点清单，才会把「静止无嘴毛绒」当成 Walulu 本体形态并判同构</td></tr>
+<tr><td><code>~/.workbuddy/skills/walulu-commerce-benchmark/SKILL.md</code></td><td>工作顺序1–6：证据分级、公开互动不能推导成交、<b>迁移机制不照搬台词</b>、映射到触摸回应/语音交流/仿真互动/AI记忆、不虚构玩具回应</td><td>逐字照搬钩子；用估算GMV+预估曝光混算五高；未取音画却给逐镜时码</td></tr>
+<tr><td><code>…/references/api_reference.md</code></td><td>火娃18:08整活类定稿原文与创作判断；「卷价格/我深圳澄海/被抱完就忘」<b>仅保留语感不作发布信息</b>；主记忆锚点是「斗嘴里带出卖点」</td><td>不知道已定型案例是<b>整活类</b>且不默认套用其他类型，误把「拟人独白」当成已验证路线</td></tr>
+<tr><td><code>Desktop/skills/Walulu产品知识skills/…/SKILL.md</code></td><td>来源优先级；<b>Avoid reducing it to a generic plush</b>；5个灵魂1个大脑；角色人格匹配；2.0「从对话进化为相处」；版本敏感主张须标待校准</td><td>把产品降格为普通毛绒；人格错配（Walulu贱萌戏精 vs 委屈治愈）</td></tr>
+<tr><td><code>…/references/walulu-product-knowledge.md</code></td><td><b>实体互动真相</b>：头/脸/背触摸感应、顺摸逆摸差异、舵机驱动头尾、尾巴多自由度、触摸触发委屈等情绪＋喵星语、离线物理互动/联网语音、亲密度10级、小程序养成</td><td>不知道「委屈」是产品可触发情绪，错过了唯一正确的迁移落点；不知道舵机动作与 GUARD 冲突</td></tr>
+<tr><td><code>…/references/real-shooting-playbook.md</code></td><td><b>每句文案配画面证据表</b>（6行「不能用什么替代」）；不能靠剪辑前后对比暗示治愈；逐镜表须含「产品实际反馈及证据」；不能配音伪装设备能力；家长轻松≠托管</td><td>mono22 无产品反馈证据列、无实机验证，正是该表禁止的「空镜+旁白」</td></tr>
+<tr><td><code>…/references/benchmark-video-index.md</code></td><td>竞品叙事样本只迁移方法，<b>竞品功能不是 Walulu 事实</b>；<b>没有播放/完播/转化数据不称已验证爆款</b>；不宣称某钩子必然转化</td><td>把采集启发式标签 <code>gear_hint=照搬</code> 当成已验证爆款结论</td></tr>
+<tr><td><code>video-breakdown/remake-playbook.md</code></td><td>移植表（普通毛绒软乎好抱 vs Walulu动/聊/记）；<b>先样机验证再定演示镜头</b>；三组实机画面；不冒充实测；不承诺永久记忆；主冲突是「外观同类、体验不同」</td><td>让 Walulu 演对照组角色；无实机；记忆断言未实测</td></tr>
+</tbody></table>
+</div>
+<h3>仍未读、但已知存在的文件（继续如实标注）</h3>
+<ul>
+<li><code>video-breakdown/</code> 内：<code>rhythm-method.md</code>、<code>breakdown-report.md</code>、<code>usmile-walulu-benchmark.md</code>、<code>walulu-gift-science-direction_v01.md</code>、<code>walulu-voiceover-script.md</code>、<code>benchmark-review-v2.md</code>、<code>storyboard-16x9-v02~v05.md</code>、<code>storyboard-integrated-v06/v07.md</code> —— 只有 MEMORY 摘要，原文未逐行读。</li>
+<li>产品知识包内：<code>consumer-mind-and-script-framework.md</code>、<code>source-updates-and-claims.md</code>（<b>版本冲突与家长中心新线索</b>）、<code>tmall-detail-page.md</code>、<code>outsourcing-contract.md</code>（50条brief vs 签署45条合同）、<code>source-index.md</code>／<code>source-manifest.json</code>、<code>assets/source-materials/project/Walulu资料学习笔记.md</code>。</li>
+<li>工作区 <code>C:/Users/root/WorkBuddy/Walulu实拍素材/</code>：外包Brief.html、验收方法.html、约束条款-v1.md、反馈-外包文案表11.19.txt（skill 提到的《验收报告-第一批45条》在工作区未找到该文件名）。</li>
+<li>桌面 <code>棉花娃娃场景skills/</code>、<code>AI带货视频关键词.md</code>（后者是用户给的词池，已照录进 lexicon，但未逐条复核语义）。</li>
+</ul>
+<div class="watch"><b>两条素材线被我混为一谈（承认）：</b>
+<b>线A＝外包实拍投放素材</b>（script-review：9:16竖屏、孩子互动≥3类、真人出镜口播、痛点实景→亲子治愈对比、T1–T8）；
+<b>线B＝AI 生成片</b>（.comfy v05/v07，火娃12-05送礼科普定调：16:9、无孩子出镜、妈妈被科普者＋外星人科普者、无嘴独白是 H3 能力约束）。
+用户本次要的是<b>千川投流素材</b>，属线A；我却用线B的生成约束去做线A的投放素材，并把线B的「无孩子」口径当成线A的红线。
+两条线的孩子出镜规则<b>相反</b>，必须分开判定。</div>
+</section>
+
+<section id="q3">
+<h2>三、本次推荐是否通盘考虑后的结果</h2>
+<div class="card bad">
+<h3><span class="badge bad">明确回答</span>不是。</h3>
+<p>它是「在没读产品与验收 skills 的前提下，用生成链路代码的约束反推产品形态，再在一个被静默削掉 62% 的候选池里，
+按形态相似度选了一条」的结果。三个具体缺陷：</p>
+<ol>
+<li><b>判据错位</b>：把「与 H3 生成妥协形态同构」当成「与 Walulu 核心玩法同构」。</li>
+<li><b>候选池失真</b>：≤30s 条件把 168 条时长缺失素材（含全部真投流 ctr/cvr 通道）静默排除，未披露。</li>
+<li><b>证据越界</b>：把估算 GMV 区间、预估曝光与真值互动混算成「五高」，并据此称「爆款」，违反 skill 的证据分级。</li>
+</ol>
+<p>此外，「照搬」档位是采集时写的启发式标签，我把它当成了验收结论；原片音画未取却给出逐镜时码，属把推断当事实。</p>
+</div>
+</section>
+
+<section id="new">
+<h2>四、按 Walulu skills 对标标准重筛的清单</h2>
+<p class="sec-desc">判据改为 skills 原文：①人群A–F × 一个痛点 × <b>一个有官方依据的功能</b> × 隐性欲望01–08 × 真实场景 × 形式；
+②每句文案须有画面证据（real-shooting-playbook 表）；③竞品功能不等于 Walulu 事实；④证据分级，缺失留空；
+⑤无播放/完播/转化数据不称已验证爆款。<b>时长缺失不再作为排除条件</b>，改为标注待补。</p>
+
+<h3>第一梯队：有投流或成交证据 ＋ 玩法可实证（4 条）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>素材／证据</th><th>可迁移的玩法或卖点</th><th>Walulu 落地方式（含 T 模板／人群／欲望）</th><th>不确定性／需你确认</th></tr></thead>
+<tbody>
+<tr class="sel"><td><b>1. JC-V2-01 飞飞兔升级款</b><br>即创·AI玩具·精致妈妈<br>ctr 4.41%／cvr 2.31%／3s完播 37.33%／消耗1000+<br>平台原生5镜分镜</td>
+<td>悬念反问钩子 → 卖点验证 → 轻剧情互动 → 效果验证；AI毛绒×口语陪练的「会聊天」实证</td>
+<td><b>T2＋T5</b>；人群A教育焦虑×欲望01优越感/05被认可。功能＝语音聊天＋英语启蒙（官方有依据）。实机拍「孩子问一句→设备实际回应→孩子再接话」，保留真实等待节奏；口播≤40%时长</td>
+<td>①飞飞兔「护目镜翻起＋眼部亮起蓝光」是<b>竞品硬件</b>，Walulu 无发光眼 → 钩子动作须换成触摸触发头/尾动作；②cvr 2.31% 低于即创源内中位（合格非高），不得称高转化；③时长缺失待补；④逐镜台词需展开抽屉复核；⑤<b>线A可孩子出镜（需童模监护人授权），线B须改妈妈视角</b>——请指定走哪条线</td></tr>
+<tr class="sel"><td><b>2. CP-V-01 罗盘冠军</b><br>「能语音，能手势，能遥控」<br>单视频支付¥25万~50万＝该商品7天总额；其余111条每条¥2500~1万</td>
+<td><b>能力罗列式钩子＋可验证能力承接</b>（与情绪独白相反）；矩阵裂变的真相＝1条主爆款扛几乎全部成交</td>
+<td><b>T1＋T7</b>；人群B时间缺失×欲望03轻松感。把「会回应／会聊天／记得住」三能力各配一组实机镜头（动/聊/记），高潮插入三组短实机画面；结果前置式钩子</td>
+<td>①「手势／遥控」是竞品能力，Walulu 对应<b>触摸感应／语音指令／小程序远程控制</b>，须逐项核当前SKU；②冠军标题存在两个读数不一致（已标 title_alt 待复核）；③金额是区间非精确值；④罗盘牙膏类目未采</td></tr>
+<tr class="sel"><td><b>3. 名校堂省妈冠军</b><br><code>dy:7706368654794837929</code><br>88.5s／GMV 100w+／指数205785／曝光860万／粉508357</td>
+<td>妈妈自主决策＋家庭张力钩子（「瞒着老公给女儿买」）；<b>「省妈」＝妈妈可观察的行为结果</b>，不是「孩子太喜欢」式代言断言</td>
+<td><b>T3＋T4</b>；人群B×欲望03轻松感/06补偿心理。实机拍「家长在同一空间继续工作/阅读，孩子与Walulu一段完整互动，家长随后加入」；家长利益可见但<b>仍有照看条件</b></td>
+<td>①88.5s 属产品展示档（1–2min），<b>不满足你此前的 ≤30s 要求</b>，需压缩为信息流版；②GMV 是蝉妈妈估算区间；③「省妈」不得写成托管/替代陪伴（⛔G1）；④不能靠剪辑前后对比暗示改变坏习惯</td></tr>
+<tr class="sel"><td><b>4. 叶子一家三重否定</b><br><code>dy:7714198661614633146</code><br>64.8s／GMV 50w~100w／与上条同商品不同达人＝裂变正证</td>
+<td>门槛消除式钩子：先排除使用负担（不插卡/不联网/不连手机）再给收益</td>
+<td><b>T2</b>；人群E送礼×欲望07面子价值 或 B×03。Walulu 官方口径「<b>离线可使用基础物理互动，联网后语音指令/地球语聊天/云端玩法</b>」→ 可写「不联网也摸得有回应」，有依据</td>
+<td>①「不用连手机」与 Walulu <b>小程序配对/家长中心</b>存在张力 → 须核当前SKU离线能力边界，<b>不得照搬竞品断言</b>；②64.8s 属口播档；③GMV 区间估算；④裂变前提是账号有信任资产（库内电子宠物机反证：专卖店号同文案 GMV=0）</td></tr>
+</tbody></table>
+</div>
+
+<h3>第二梯队：结构／钩子可迁移，需补证据或改写（6 条）</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>素材／证据</th><th>可迁移的玩法或卖点</th><th>Walulu 落地方式</th><th>不确定性／需你确认</th></tr></thead>
+<tbody>
+<tr><td><b>5. 千川省妈三条</b><br><code>QC-NT-06</code>「谁说娃不好带啊」热度飙升75分<br><code>QC-NT-01</code>「宝宝自己踢了几小时」点击75/成交75/转发2969<br><code>QC-NT-21</code>「女儿安安静静玩好久」＋机构背书</td>
+<td>反问式省妈钩子＋<b>妈妈可观察结果句</b>；跨平台同构（蝉妈妈「孩子一玩一个不吱声，电视不要，妈也不喊了」GMV25w~50w）</td>
+<td><b>T3</b>；人群B×03。把AI互动写成「妈妈终于能坐下喝完一杯热水」的可观察结果；一个痛点打透、卖点≤2个、结尾行动引导1句</td>
+<td>①千川榜是<b>自然流量榜</b>，分数是归一化「分」<b>不是投流消耗也不是金额</b>；②三条时长缺失；③「早教机构经常玩的」<b>机构背书不可虚构</b>，只迁移结果句式；④需你确认是否有可引用的真实机构/园所合作</td></tr>
+<tr><td><b>6. JC-EX-27 华贝小智</b><br>即创·照搬档<br>指标未采到（留空）</td>
+<td><b>T3 标准答案</b>：孩子哭脸特写钩子 → 安抚实证 → 哭笑对比；四能力标签条（陪伴/安抚/讲故事/英语对话）</td>
+<td>人群C情绪补偿×欲望04安全感/05被认可。功能＝情绪感知＋触摸触发安抚动作＋喵星语；前3秒情绪特写（符合C4）；卖点每个配互动同框</td>
+<td>①<b>指标全缺</b>，不能称已验证爆款；②「安抚哭闹」不得暗示治疗/情绪矫正（⛔G1），不能靠剪辑前后对比暗示治愈；③孩子出镜按线A需授权／线B须改妈妈视角；④需展开抽屉补 ctr/cvr/消耗</td></tr>
+<tr><td><b>7. JC-EX-28 代际对比科普</b><br>「现在孩子玩的东西早就不一样了」<br>精致妈妈人群·照搬档·指标未采到</td>
+<td>代际对比钩子＋科普场景化主张（与火娃12-05送礼科普片路线一致）</td>
+<td><b>T6</b>／送礼科普；人群E×07面子价值/01优越感。可用「5个灵魂1个大脑」与2.0「从对话进化为相处」叙事；外星人科普者＋妈妈被科普者（线B）</td>
+<td>①「随手一拍万物科普」是<b>竞品视觉能力，Walulu 无摄像头 → 该功能不可迁移</b>，只迁移代际对比结构；②指标未采到；③2.0叙事须以实际发布范围为准</td></tr>
+<tr><td><b>8. 暹罗猫会动耳朵帽</b><br><code>dy:7708230831269549248</code><br>10.3s／GMV 5w~10w／粉60026<br>看后搜小蓝词＝「耳朵会动的帽子」</td>
+<td><b>用户决策点就是机械动作</b>（小蓝词直接证明）＋闺蜜送礼社交入口</td>
+<td>人群E×07。功能＝<b>头/尾精密舵机、尾巴多自由度弯曲与情绪表达</b> → 拍「摸头→摇头/摆尾」<b>同镜连贯</b>实证（playbook 要求触摸与动作同镜）；10.3s 短档适合信息流</td>
+<td>①形态是帽子非抱持级毛绒，只迁移动作决策点不迁移形态；②GMV 区间估算；③需确认当前样机舵机动作幅度与声响是否可拍清</td></tr>
+<tr><td><b>9. 猫咪毛绒帽「捏一捏还会叫」</b><br><code>dy:7707334823253350312</code><br>12.0s／GMV 25w~50w（母婴最高成交）／粉538183</td>
+<td>触摸→发声→惊喜三段式，妈妈口吻表达</td>
+<td>人群A/C×05被认可。功能＝<b>头/脸/背触摸感应，背部顺摸逆摸差异</b> → 拍「手触及部位＋同一互动的头/尾动作与声响」；妈妈亲手试用</td>
+<td>①原片落点「孩子太喜欢啦」是<b>代言断言</b>，须改为可观察结果；②帽子形态；③线B须去孩子；④GMV 区间估算</td></tr>
+<tr><td><b>10. JC-AI-15／JC-EX-31 妈妈视角种草</b><br>即创·消耗1000+·persona精致妈妈<br>cvr 11.95%（JC-AI-15）</td>
+<td>以<b>妈妈选购眼光</b>为叙事主语（与「妈妈＝被科普者＋亲手试用者」口径一致）</td>
+<td><b>T2</b> 口播种收一体；人群A/B×05。真人出镜口播为主体（≤40%时长）＋中段孩子互动实证＋结尾收单；口播人设＝宝妈/家长视角非主播叫卖</td>
+<td>①标题截断「人体感…」需展开抽屉核全；②cvr 11.95% 低于即创源内中位（合格非高）；③时长缺失；④收单话术的价格/优惠须标「以当期运营口径为准」并向运营核对</td></tr>
+</tbody></table>
+</div>
+<div class="watch"><b>清单使用说明：</b>以上 10 条<b>没有一条是「已验证爆款」的完整证据链</b>——即创缺消耗金额与时长、蝉妈妈缺投流数据与精确播放、千川是归一化分、罗盘是区间。
+按 benchmark-video-index 的标准，它们只能作<b>结构与钩子的对标参照</b>，转化预期须以你自己账号的实测为准。
+每条落地前必须先按 remake-playbook 三.2 <b>用当前样机验证触摸反应、语音交流和记忆召回</b>，再决定演示镜头。</div>
+</section>
+
+<section id="drop">
+<h2>五、明确剔除与降级（7 条）</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>素材</th><th>处置</th><th>依据</th></tr></thead>
+<tbody>
+<tr class="no"><td>霉豆腐猫 22.3s</td><td><b>剔除出产品对标</b>，降为情绪钩子参照</td><td>0项官方卖点演示；迁移后 Walulu 演对照组角色；违反「不冒充实测」「不配音伪装设备能力」「Avoid reducing it to a generic plush」</td></tr>
+<tr class="no"><td>铭创团子 12.2s</td><td><b>剔除</b></td><td>「可飞」Walulu 无、「不是ai」与定位相反；竞品功能不是 Walulu 事实</td></tr>
+<tr class="no"><td>米狗／怪叫鸭 23.6s</td><td><b>剔除出对标</b>，保留为传播≠成交反证</td><td>依赖真狗实拍不可控；「把旧鸭子扔地上」违反尊重普通毛绒</td></tr>
+<tr class="no"><td>捏捏苹果 24.5s／22.1s</td><td><b>降级</b>为话题佐证</td><td>卖慢回弹手感，Walulu 非捏捏乐；「大人也要玩玩具」可作成人陪伴定位佐证</td></tr>
+<tr class="no"><td>RosyPosy 挂件 15.9s</td><td><b>降级</b>为情感寓意参照</td><td>挂件尺寸与使用场景不同；寓意三段式可借到送礼片，不承担玩法对标</td></tr>
+<tr class="no"><td>永远的大姐 22.0s</td><td><b>剔除</b></td><td>流量来自「姐姐带娃」社会话题非商品（GMV仅5000~1w、转化0.49）；身份梗依赖原挂件人格</td></tr>
+<tr class="no"><td>贴贴小猪 11.3s／CP-V-05「太懂孩子」</td><td><b>保留为反面取舍样本</b></td><td>高互动零/低转化：独白无能力承接（GMV0~250）；情感钩子点击↑30-35%但成交↓60-65%</td></tr>
+</tbody></table>
+</div>
+<p class="sec-desc">另：即创小样本高 cvr 四条（消耗&lt;500）不作入选依据；<code>dy:77158514253</code>「AI记忆库＋机器人」图文（114粉/播放213万/赞4.5万）可作<b>AI记忆话题热度佐证</b>，但成人向须改写、图文不可切镜，不入对标清单。</p>
+
+<h3>连带影响：15 天排期有 4 天失去对标素材（本轮新查出）</h3>
+<div class="watch">剔除不是只影响策展卡片。实测 <code>select_schedule.build_schedule()</code> 的 15 天排期里，
+<b>Day2／Day6／Day8／Day9 的对标素材正是被剔除或降级的 4 条</b>，其中 <b>3 天是「完整」产能日</b>。
+此前交付的排期表因此<b>不能直接执行</b>。另：<b>Day12／Day13 不在复核的 18 条策展范围内</b>（排期算法自动补位），
+须按同一标准补核后才能执行。</div>
+<div class="scroll">
+<table>
+<thead><tr><th>天</th><th>原对标（处置）</th><th>产能</th><th>复核清单内替补</th><th>落地（T模板／人群×欲望）</th></tr></thead>
+<tbody>
+<tr class="no"><td>Day2</td><td>霉豆腐猫 22.3s（剔除）</td><td>完整</td><td><b>CP-V-01 罗盘冠军</b>（第一梯队2）</td><td>T1＋T7／B时间缺失×03轻松感；三能力各配一组实机镜头</td></tr>
+<tr class="no"><td>Day6</td><td>铭创团子 12.2s（剔除）</td><td>完整</td><td><b>千川省妈三条 QC-NT-06／01／21</b>（第二梯队5）</td><td>T3／B×03；反问式省妈钩子＋妈妈可观察结果句</td></tr>
+<tr class="no"><td>Day8</td><td>米狗／怪叫鸭 23.6s（剔除出对标）</td><td>完整</td><td><b>JC-EX-27 华贝小智</b>（第二梯队6）</td><td>T3／C情绪补偿×04安全感；指标全缺，须先补采</td></tr>
+<tr class="no"><td>Day9</td><td>捏捏苹果 24.5s（降级）</td><td>裂变</td><td><b>JC-EX-28 代际对比科普</b>（第二梯队7）</td><td>T6／E送礼×07面子价值；与 12-05 送礼科普路线一致</td></tr>
+</tbody></table>
+</div>
+<p class="sec-desc">处置方式：总结页 <code>Walulu对标总结.html</code> 已把这 4 天标为「⚠ 待重排」并附替补与红线；
+<b>Excel 排期表本轮未改</b>（避免在你确认前改动已交付数据），等你确认替补后重跑 <code>select_schedule.py</code> 刷新。
+Day1 名校堂／Day3 猫咪毛绒帽／Day5 暹罗猫帽／Day7 飞飞兔／Day14 叶子一家均在保留清单内，判定不变（Day3 须改写代言断言、Day14 须核 SKU）。</p>
+</section>
+
+<section id="need">
+<h2>六、需要你补充确认的信息（阻塞项）</h2>
+<div class="card warn">
+<ol>
+<li><b>走哪条素材线？</b>线A＝外包实拍投放（9:16竖屏、孩子互动≥3类、真人出镜口播、T1–T8）；线B＝AI生成片（16:9、无孩子出镜、送礼科普）。两条线的孩子出镜规则相反，本次重筛清单默认按<b>线A</b>给落地方式。请指定。</li>
+<li><b>当前样机能力核验</b>：触摸（头/脸/背、顺摸逆摸）触发哪些动作与喵星语？头/尾舵机动作幅度与声响能否拍清？离线物理互动边界？记忆召回是否可现场演示？——remake-playbook 要求<b>先验证再定演示镜头</b>，这一步不做，任何脚本都只能是提案。</li>
+<li><b>版本敏感主张</b>：续航/充电、动作数量、舵机数量、无线充电、算力政策、退换货、家长中心新功能——product-knowledge 明确这些存在版本差异，<code>source-updates-and-claims.md</code> 我尚未读。请给当前口径，或授权我读该文件与天猫详情页（当前未成功核验，URL 不算核验）。</li>
+<li><b>价格与权益</b>：599 是你给的客单价，不作实时售价；收单段的价格/优惠/赠品须「以当期运营口径为准」。请给当期活动，否则 CTA 不编造限时/库存/优惠。</li>
+<li><b>时长档位</b>：你此前要求 ≤30s，但重筛后证据最强的两条（名校堂88.5s、叶子一家64.8s）都超档。是否允许做「信息流≤35s 压缩版＋口播/展示长版」双版本？</li>
+<li><b>即创登录态</b>：本轮已失效，66条时长与抽屉互动/逐镜台词无法补全。需要你重新登录，我再补采（含 JC-V2-01 的完整5镜台词、JC-EX-27/28 的指标）。</li>
+<li><b>童模与授权</b>：若走线A，需演员及监护人授权文件；竞品素材不得复用为发布母版（影视二配须另行核实授权）。</li>
+</ol>
+</div>
+</section>
+
+<footer>
+复核时间 2026-12-08 20:30 GMT+8｜数据快照 2026-12-08｜
+依据文件：walulu-script-review（SKILL＋4 references）、walulu-commerce-benchmark（SKILL＋api_reference）、
+walulu-product-play（SKILL＋product-knowledge＋real-shooting-playbook＋benchmark-video-index）、
+video-breakdown/remake-playbook.md、qianchuan/materials.db 实测字段统计。<br>
+本页纠正此前《对标开局_霉豆腐猫22s.html》的推荐结论；该页已标记撤回。原 269 条素材库与 Excel 报表数据本身未改动，
+改的是<b>判定口径与入选结论</b>。
+</footer>
+
+</div></body></html>

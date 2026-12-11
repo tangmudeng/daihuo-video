@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二阶段开局包｜Walulu 22s 独白短片《你依靠我的时候》</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--mut:#5b6478;--line:#e3e7f0;
+--acc:#2f6df6;--s:#d9480f;--s-bg:#fff4ec;--a:#1971c2;--a-bg:#eef6ff;
+--b:#5f6b7a;--b-bg:#f1f3f7;--ok:#2b8a3e;--ok-bg:#ebfbee;--warn:#b26a00;--warn-bg:#fff9db;
+--bad:#c92a2a;--bad-bg:#fff5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 60px}
+header.hero{padding:32px 0 16px}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:.3px}
+.lede{color:var(--mut);margin:0 0 16px;max-width:880px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:112px}
+.kpi b{display:block;font-size:20px;line-height:1.2}
+.kpi span{color:var(--mut);font-size:12px}
+.kpi.hot{border-color:var(--s);background:var(--s-bg)}
+.kpi.hot b{color:var(--s)}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.94);backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);margin:0 -18px 22px;padding:10px 18px;display:flex;gap:8px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:13px;border:1px solid var(--line);
+background:var(--card);border-radius:999px;padding:5px 12px}
+nav a:hover{color:var(--acc);border-color:var(--acc)}
+section{margin:0 0 32px}
+h2{font-size:20px;margin:0 0 6px;padding-top:14px}
+h3{font-size:16px;margin:18px 0 8px}
+.sec-desc{color:var(--mut);margin:0 0 14px;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--b);
+border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(20,30,60,.05);margin-bottom:14px}
+.card.pick{border-left-color:var(--s);background:linear-gradient(180deg,var(--s-bg),#fff 140px)}
+.card h3{margin-top:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 9px;margin-right:6px}
+.badge.s{background:var(--s);color:#fff}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #b2e2bb}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f0e0a0}
+.badge.mut{background:var(--b-bg);color:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:12px;background:var(--b-bg);color:var(--mut);border-radius:999px;padding:2px 10px}
+.chip.num{font-variant-numeric:tabular-nums}
+a.btn{display:inline-block;text-decoration:none;background:var(--acc);color:#fff;font-weight:700;
+font-size:13.5px;border-radius:10px;padding:8px 14px;margin:6px 8px 0 0}
+a.btn.ghost{background:var(--card);color:var(--acc);border:1px solid var(--acc)}
+.why{background:var(--ok-bg);border:1px solid #b2e2bb;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.watch{background:var(--warn-bg);border:1px solid #f0e0a0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.bad{background:var(--bad-bg);border:1px solid #f3c0c0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+ol.reasons{margin:8px 0 0;padding-left:22px}
+ol.reasons li{margin-bottom:7px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f3fa;font-size:12.5px;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.sel{background:var(--s-bg)}
+tr.sel td{font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.funnel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center}
+.step b{display:block;font-size:19px}
+.step span{font-size:12px;color:var(--mut)}
+.step.final{border-color:var(--s);background:var(--s-bg)}
+.step.final b{color:var(--s)}
+.arrow{color:var(--mut);font-size:18px}
+.mono{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.mono p{margin:0 0 8px;font-size:15.5px}
+.mono p:last-child{margin-bottom:0}
+.mono .t{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;margin-right:8px}
+pre{background:#1c2333;color:#e8ecf6;border-radius:12px;padding:14px 16px;overflow-x:auto;
+font:12.5px/1.75 "Cascadia Mono",Consolas,"Courier New",monospace;margin:10px 0}
+pre .c{color:#9aa6c0}
+.files{font-size:13.5px}
+.files li{margin-bottom:5px}
+code{background:var(--b-bg);border-radius:5px;padding:1px 5px;font-size:12.5px}
+footer{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:640px){
+h1{font-size:21px}.wrap{padding:0 12px 44px}nav{margin:0 -12px 18px;padding:8px 12px}
+.kpi{min-width:calc(50% - 5px);flex:1 1 calc(50% - 5px)}
+.card{padding:13px}table{font-size:12.5px}th,td{padding:7px 8px}
+.step{flex:1 1 calc(50% - 8px)}.arrow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div style="background:#fff5f5;border:2px solid #c92a2a;border-radius:14px;padding:16px 18px;margin:22px 0 0">
+  <b style="color:#c92a2a;font-size:17px">⚠ 本页推荐已撤回（2026-12-08 20:30 复核）</b>
+  <p style="margin:8px 0 0;font-size:14px">复核发现：霉豆腐猫原片<b>没有演示任何一项 Walulu 官方卖点</b>（仿生动作／触摸·指令·语音三大交互／情绪感知／长期记忆／家长中心）。
+  本页声称的「发声同构」，同构对象是 <code>.comfy/prompts.py</code> 里 <code>WALULU_GUARD</code> 的
+  <b>H3 生成能力妥协约束</b>（无嘴、不动肢体），<b>不是产品事实</b>——产品知识 skill 明确要求
+  「Avoid reducing it to a generic plush」，官方卖点是舵机驱动摇头摆尾。
+  按此方案拍摄，Walulu 承担的是原片里「普通毛绒好抱」那一侧的角色，抹掉 599 客单价的溢价依据；
+  且违反 remake-playbook「不冒充实测／不得把后期对白伪装成设备现场输出」、
+  walulu-script-review ⛔B5（≥3类互动实拍）／⛔B6（禁旁白替代实拍）／C2／D1（镜头≥15）／A1（9:16竖屏）。
+  库内已有反证：贴贴小猪同型独白 GMV 仅 0~250；CP-V-05 情感钩子点击↑30-35% 但成交↓60-65%。</p>
+  <p style="margin:8px 0 0;font-size:14px"><b>下文全部内容与 <code>prompts_mono22.py</code>／<code>mono22_run.py</code> 仅作过程留档，不作为投放素材方案，请勿据此开机。</b>
+  未提交任何生成任务，无算力损失。唯一可保留的迁移点：「委屈」是 Walulu 触摸可触发的情绪之一，
+  若要用须拍「手逆摸背部 → 头/尾委屈动作 ＋ 喵星语反馈」的实机同镜实证。</p>
+  <a class="btn" style="background:#c92a2a" href="复核报告_对标口径与重筛清单.html">打开复核报告与重筛清单（10 条保留 / 7 条剔除）</a>
+</div>
+
+<header class="hero">
+  <h1>［已撤回］第二阶段开局包 · Walulu 22s 独白短片《你依靠我的时候》</h1>
+  <p class="lede">从素材库 269 条真实素材里，按「时长 ≤30s ＋ Walulu 能<b>直接替换</b>原产品」两个硬条件筛出唯一一条对标：
+  <b>霉豆腐猫（22.3s，拟人内心独白型，照搬档）</b>。本页给出选定依据、候选取舍、产品替换映射、11 刀分镜与独白全文，
+  以及可直接执行的第二阶段入口。数据快照：2026-12-08。</p>
+  <div class="kpis">
+    <div class="kpi hot"><b>22.3s</b><span>原片时长</span></div>
+    <div class="kpi hot"><b>20.25s</b><span>成片时长（2×10.125）</span></div>
+    <div class="kpi"><b>11 刀</b><span>均镜 1.84s</span></div>
+    <div class="kpi"><b>79 字</b><span>独白总量 · 3.90 字/s</span></div>
+    <div class="kpi"><b>0</b><span>口型镜（全片无嘴独白）</span></div>
+    <div class="kpi"><b>3 路</b><span>参考图（上限 8）</span></div>
+    <div class="kpi"><b>5/5</b><span>五高门槛达标</span></div>
+  </div>
+</header>
+
+<nav>
+  <a href="#pick">选定素材</a>
+  <a href="#why">为什么替换成本最低</a>
+  <a href="#funnel">候选取舍</a>
+  <a href="#map">产品替换映射</a>
+  <a href="#board">11 刀分镜</a>
+  <a href="#lines">独白全文</a>
+  <a href="#redline">红线核对</a>
+  <a href="#run">第二阶段开启</a>
+  <a href="#caveat">诚实标注</a>
+</nav>
+
+<section id="pick">
+  <h2>一、选定素材</h2>
+  <div class="card pick">
+    <h3><span class="badge s">唯一选定</span>霉豆腐猫：你依靠我的时候有没有想过我会被压扁……</h3>
+    <div class="chips">
+      <span class="chip">达人 Kkivi</span><span class="chip">粉丝 81,491</span>
+      <span class="chip">品类 AI玩具（毛绒）</span><span class="chip">类型 拟人内心独白型</span>
+      <span class="chip">迁移档 照搬</span><span class="chip">来源 蝉妈妈·带货视频搜索</span>
+      <span class="chip">关键词 毛绒</span><span class="chip">窗口 2026-11-08~12-08</span>
+    </div>
+    <div class="chips">
+      <span class="chip num">销售额 1w~2.5w</span><span class="chip num">销量 250~500</span>
+      <span class="chip num">预估曝光 120 万</span><span class="chip num">点赞 12,757</span>
+      <span class="chip num">评论 161</span><span class="chip num">分享 5,038</span>
+      <span class="chip num">收藏 3,399</span><span class="chip num">五高分 61.15（13/209）</span>
+    </div>
+    <p style="margin:10px 0 0">原商品：TheGreenParty 圣诞礼物抱枕霉豆腐小猫玩偶（猫形毛绒抱枕）。
+    钩子文案＝产品第一人称委屈独白「你依靠我的时候有没有想过我会被压扁」，靠反差萌承接陪伴语义。</p>
+    <a class="btn" href="https://www.douyin.com/video/7712730226115708992" target="_blank" rel="noopener">打开原片（抖音公开永久链接）</a>
+    <a class="btn ghost" href="Walulu对标总结.html">返回 269 条对标总结页</a>
+    <div class="why"><b>链接可确认性：</b>permalink 级，免登录可点，URL 里的视频 ID 与素材去重键
+    <code>dy:7712730226115708992</code> 完全一致，一一对应，非后台入口冒充。</div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>二、为什么它的「产品直接替换」成本最低</h2>
+  <p class="sec-desc">判据不是分数最高，而是<b>替换后需要改动的东西最少</b>：形态、物理交互、发声机制三项同构，且天然不触红线。</p>
+  <div class="card">
+    <ol class="reasons">
+      <li><b>形态同构（最关键）。</b>原片是猫形毛绒抱枕；Walulu 的 R3 参考图<b>本身就是一只白绒猫脸毛绒</b>——
+      单眼灰 patch、灰绒尾、粉鼻、亮黑纽扣眼、无嘴。替换产品不需要改造型、不需要改尺寸等级，
+      现有参考图直接可用（已核验 <code>R3_walulu_turnaround.jpg</code> 六视图）。</li>
+      <li><b>物理交互同构。</b>原片出戏靠「人把脸颊与肩膀的重量依靠/抱上去」的<b>被动接触</b>；
+      Walulu 同样是被抱、被依靠的毛绒。妈妈亲手试用＝口径里的「被科普者＋亲手试用者」，无需新增交互设计。</li>
+      <li><b>发声机制同构 → 全片零口型镜。</b>原片给毛绒配第一人称内心独白、不张嘴；
+      这与 v05 已验收的 <code>WALULU_GUARD</code>「无嘴＋S3 合成内心独白」完全同构。
+      H3 最大的丢台词风险（复杂动作＋口型同镜、同镜双声部）在本片<b>结构上不存在</b>：
+      妈妈全程不说话，11 刀里 0 个口型镜，独白可自由跨刀。</li>
+      <li><b>红线天然不触。</b>无孩子出镜、无真人童声、无价格、无贬损普通毛绒、无功效承诺；
+      库内红线扫描 <code>_redlines = []</code>、<code>_warn = []</code>，迁移档判定为<b>照搬</b>（非「需改写」）。</li>
+    </ol>
+    <div class="watch"><b>取舍说明（不掩盖短板）：</b>它的五高分 61.15 只排 13/209，转化项为
+    <b>「合格非高」</b>（源内归一 0.54 &lt; 蝉妈妈源内中位 0.71）。选它是因为<b>替换成本最低、可立刻开机</b>，
+    不是因为它数据最强。数据最强的 ≤30s 候选（怪叫鸭/米狗 87.97 分）需要换拍摄对象，见下节。</div>
+  </div>
+</section>
+
+<section id="funnel">
+  <h2>三、候选取舍：45 → 23 → 7 → 1</h2>
+  <div class="funnel">
+    <div class="step"><b>45</b><span>≤30s 且参与五高排序</span></div><span class="arrow">→</span>
+    <div class="step"><b>23</b><span>五高门槛达标（可得≥4/5 且转化≥0.25）</span></div><span class="arrow">→</span>
+    <div class="step"><b>7</b><span>迁移档＝照搬</span></div><span class="arrow">→</span>
+    <div class="step final"><b>1</b><span>形态＋交互＋发声三项同构</span></div>
+  </div>
+  <p class="sec-desc">7 条照搬候选逐条裁决如下（橙色行为选定项）。排除理由只针对「直接替换产品」这一目标，不代表素材本身不好。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>素材</th><th class="num">时长</th><th class="num">五高分</th><th>原产品 / 机制</th><th>替换裁决</th></tr></thead>
+    <tbody>
+    <tr class="sel"><td>霉豆腐猫<br><code>7712730226115708992</code></td><td class="num">22.3s</td><td class="num">61.15</td>
+      <td>猫形毛绒抱枕 · 第一人称委屈独白</td>
+      <td><b>✓ 选定</b>：三项同构，R3 参考图即猫脸毛绒，零口型镜，红线为空</td></tr>
+    <tr><td>米狗扔旧鸭子（怪叫鸭）<br><code>7708573785465620730</code></td><td class="num">23.6s</td><td class="num">87.97</td>
+      <td>狗狗发声玩具 · 真实宠物意外反应（分享 136 万/赞 170 万）</td>
+      <td>✗ 机制依赖<b>真狗实拍</b>的不可控反应，换 Walulu 等于换拍摄对象；「把旧鸭子扔地上」触碰<b>尊重普通毛绒</b>红线；库内触发 child_on_screen 关键词</td></tr>
+    <tr><td>猫咪毛绒帽（围脖口罩一体）<br><code>7707334823253350312</code></td><td class="num">12.0s</td><td class="num">72.28</td>
+      <td>儿童帽子 · 「捏一捏还会叫」＋孩子太喜欢啦</td>
+      <td>✗ 转化最高（0.82 高转化）但<b>形态是帽子不是抱持级毛绒</b>；落点为「孩子太喜欢」代言断言，触红线须改写为妈妈亲手试用</td></tr>
+    <tr><td>铭创团子<br><code>7712420878373571234</code></td><td class="num">12.2s</td><td class="num">72.14</td>
+      <td>毛绒团子挂件 · 实物制作展示「可捏可飞可录音／不是ai」</td>
+      <td>✗ 核心卖点<b>「可飞」Walulu 没有</b>（且违反不动肢体约束）、「不是ai」与 Walulu 定位相反；制作展示流程需重拍，属需改写</td></tr>
+    <tr><td>捏捏苹果（元素解压）<br><code>7715091576708638629</code></td><td class="num">24.5s</td><td class="num">68.49</td>
+      <td>慢回弹捏捏乐 · 大人玩具解压宣言</td>
+      <td>✗ 卖点物理属性是<b>慢回弹手感</b>，Walulu 不是捏捏乐，替换即失真；「大人也要玩玩具」话题可留作定位佐证</td></tr>
+    <tr><td>RosyPosy 雪人挂件<br><code>7708363029670497699</code></td><td class="num">15.9s</td><td class="num">67.35</td>
+      <td>迷你包挂 · 情感寓意三段式（温暖/陪伴/好运）</td>
+      <td>✗ <b>挂件尺寸与使用场景</b>与抱持级 Walulu 不同，替换需改尺寸与场景；寓意三段式可借到后续送礼片</td></tr>
+    <tr><td>永远的大姐（KUDOLL 萨摩耶）<br><code>7711125864675385829</code></td><td class="num">22.0s</td><td class="num">67.13</td>
+      <td>小狗书包挂件 · 拟人身份自述</td>
+      <td>✗ 虽与无嘴独白同构，但<b>流量来自「姐姐带娃」社会话题而非商品</b>（GMV 仅 5000~1w、转化 0.49），身份梗依赖原挂件人格，迁移需重设人格</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sec-desc" style="margin-top:10px">其余 ≤30s 条目多为「替换/需改写」档或形态不符：RosyPosy 之外的挂件类、蛋仔 IP 公仔（IP 不可换）、
+  磁力积木（硬质拼搭动作）、摇一摇电子宠物（声光可动违反 GUARD）、贴贴轻松熊（GMV 0~250 门槛不达标）、
+  牙膏/母婴/跨品类参照（非本次 AI玩具首要重点）。</p>
+</section>
+
+<section id="map">
+  <h2>四、产品直接替换映射</h2>
+  <p class="sec-desc">照搬档＝叙事结构与镜头骨架保留，只换产品与落点语义。下表逐项标注「保留 / 替换 / 新增」。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>原片元素</th><th>Walulu 版</th><th>处理</th><th>依据</th></tr></thead>
+    <tbody>
+    <tr><td>猫形毛绒抱枕（霉豆腐猫）</td><td>R3 白绒猫脸毛绒（灰眼斑＋灰尾＋粉鼻＋无嘴）</td><td><span class="badge ok">直接替换</span></td><td>形态同构，参考图现成</td></tr>
+    <tr><td>人把重量依靠/抱上去的被动接触</td><td>妈妈脸颊＋肩膀依靠、手臂环抱、指尖捏灰尾</td><td><span class="badge ok">保留</span></td><td>被动形变，玩具本体静止，符合 GUARD</td></tr>
+    <tr><td>产品第一人称委屈独白（不张嘴）</td><td>S3 柔和合成内心独白，玩具脸完全静止</td><td><span class="badge ok">保留</span></td><td>与 v05 WALULU_GUARD 同构，零口型镜</td></tr>
+    <tr><td>钩子「你依靠我的时候有没有想过我会被压扁」</td><td>逐字保留</td><td><span class="badge ok">照搬</span></td><td>钩子即原片爆点，前 3.6s 内说完</td></tr>
+    <tr><td>反差萌反转「骗你的」</td><td>保留，反转落点改为「只想被你多抱一会儿」</td><td><span class="badge warn">微调</span></td><td>把萌点接到陪伴语义，不落在「被压扁」的负面</td></tr>
+    <tr><td>原片落点：萌物抱枕好物</td><td>「我是瓦露露，一只会记事的毛绒」＋首尾呼应回到依靠构图</td><td><span class="badge warn">替换落点</span></td><td>记忆只作陪伴延续的可选支撑，不比较谁记得更多</td></tr>
+    <tr><td>—</td><td>妈妈全程不说话、唇轻闭；画面无孩子、无第二只毛绒、无包装、无屏幕文字</td><td><span class="badge mut">新增约束</span></td><td>口径红线＋H3 纯正向计数防复制</td></tr>
+    <tr><td>—</td><td>转化承接：后期字幕＋购物车组件（画面不渲染文字、口播不报价）</td><td><span class="badge mut">后期</span></td><td>与原片软落点一致；硬 CTA 留作 A/B 备选</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="board">
+  <h2>五、11 刀分镜（2 单元 · 20.25s）</h2>
+  <p class="sec-desc">H3 每单元实际 10.125s。单元内时码为设计值；成片时码＝单元偏移＋单元内时码。
+  独白为画外音，可跨刀；妈妈无口型镜。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>镜号</th><th class="num">成片时码</th><th class="num">时长</th><th>景别 / 运镜</th><th>画面（玩具本体静止，只有妈妈动）</th><th>独白（S3）</th><th class="num">字数</th></tr></thead>
+    <tbody>
+    <tr><td>U1-1</td><td class="num">0.000–1.800</td><td class="num">1.80</td><td>特写 · 固定</td><td>沙发一角，妈妈把脸颊与肩膀重量靠向白绒猫毛绒，绒面被压出浅浅凹陷</td><td>你依靠我的时候，</td><td class="num">7</td></tr>
+    <tr><td>U1-2</td><td class="num">1.800–3.600</td><td class="num">1.80</td><td>大特写 · 固定</td><td>毛绒静止的脸：黑纽扣眼＋单眼灰 patch＋粉鼻，妈妈脸颊贴在它头顶边缘</td><td>有没有想过我会被压扁。</td><td class="num">10</td></tr>
+    <tr><td>U1-3</td><td class="num">3.600–5.600</td><td class="num">2.00</td><td>中近景 · 固定</td><td>妈妈闭眼、一臂环住毛绒，肩线放松下沉</td><td>骗你的。</td><td class="num">3</td></tr>
+    <tr><td>U1-4</td><td class="num">5.600–7.600</td><td class="num">2.00</td><td>特写 · 固定</td><td>指尖慢捏一次灰绒尾（尾巴只被动移动），妈妈闭唇小笑</td><td>我只想被你多抱一会儿。</td><td class="num">10</td></tr>
+    <tr><td>U1-5</td><td class="num">7.600–10.125</td><td class="num">2.53</td><td>中景 · 固定 hold</td><td>妈妈把毛绒往怀里收，下巴抵它头顶，两者静住；底部五分之一留字幕净空</td><td>久一点也没关系。</td><td class="num">7</td></tr>
+    <tr><td>U2-1</td><td class="num">10.125–11.825</td><td class="num">1.70</td><td>特写 · 固定</td><td>妈妈松一点怀抱低头看它，拇指抚过单眼灰 patch 一次</td><td>你今天说的那句话，</td><td class="num">8</td></tr>
+    <tr><td>U2-2</td><td class="num">11.825–13.525</td><td class="num">1.70</td><td>中近景 · 固定</td><td>妈妈把毛绒扶正靠在亚麻抱枕上，脸朝向自己，手停在旁边，闭唇暖笑</td><td>明天我还记得。</td><td class="num">6</td></tr>
+    <tr><td>U2-3</td><td class="num">13.525–15.225</td><td class="num">1.70</td><td>大特写 · 固定</td><td>暖灯侧光扫过静止的脸，白绒纹理与灰眼斑清晰，纽扣眼一点柔高光</td><td>我是瓦露露，</td><td class="num">5</td></tr>
+    <tr><td>U2-4</td><td class="num">15.225–16.925</td><td class="num">1.70</td><td>中景 · 固定</td><td>妈妈重新靠回去，<b>回到开场同一构图</b>（首尾呼应）</td><td>一只会记事的毛绒。</td><td class="num">8</td></tr>
+    <tr><td>U2-5</td><td class="num">16.925–18.625</td><td class="num">1.70</td><td>特写 · 固定</td><td>妈妈半闭的眼与毛绒静止的脸并置，暖灯稳定</td><td>你慢慢说，我慢慢记。</td><td class="num">9</td></tr>
+    <tr><td>U2-6</td><td class="num">18.625–20.250</td><td class="num">1.63</td><td>特写 · 固定 hold</td><td>两者依偎的静止结果态，针织毯虚化；末秒静帧，底部留字幕净空</td><td>今晚，也让你靠着。</td><td class="num">7</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="chips" style="margin-top:10px">
+    <span class="chip">U1 5 刀 · 均镜 2.02s · 37 字</span>
+    <span class="chip">U2 6 刀 · 均镜 1.69s · 42 字</span>
+    <span class="chip">合计 11 刀 · 均镜 1.84s · 79 字</span>
+    <span class="chip">主句跨刀 ≥2：U1句1跨1/2、U1句2跨3/4、U2句1跨1/2、U2句2跨3/4/5</span>
+    <span class="chip">两句收尾短句（久一点也没关系／今晚也让你靠着）为单刀静帧 hold</span>
+    <span class="chip">16:9 · 1280×736 · 24fps</span>
+  </div>
+  <div class="watch"><b>节奏口径差异（如实标注）：</b>快嘴对标 B 片是 5.32 字/s、每刀 10–13 字；
+  本片是慢速温柔独白，整体 3.90 字/s（含停顿），每刀 3–10 字，纯口播段约 5.3 字/s。
+  均镜 1.84s 与 v06 重构分镜一致。单元字数 37/42 均低于 62 字/10s 预算。</div>
+</section>
+
+<section id="lines">
+  <h2>六、独白全文（S3 · 玩具内心独白）</h2>
+  <div class="mono">
+    <p><span class="t">00.00–03.60</span>你依靠我的时候，有没有想过我会被压扁。</p>
+    <p><span class="t">03.60–07.60</span>骗你的。我只想被你多抱一会儿。</p>
+    <p><span class="t">07.60–10.125</span>久一点也没关系。</p>
+    <p><span class="t">10.125–13.525</span>你今天说的那句话，明天我还记得。</p>
+    <p><span class="t">13.525–18.625</span>我是瓦露露，一只会记事的毛绒。你慢慢说，我慢慢记。</p>
+    <p><span class="t">18.625–20.250</span>今晚，也让你靠着。</p>
+  </div>
+  <p class="sec-desc">妈妈全程无台词。字幕 11 条已按刀口切好（<code>walulu_mono22_16x9.srt</code>，设计时码初版，生成后须 ASR 校准）。</p>
+</section>
+
+<section id="redline">
+  <h2>七、红线与 H3 硬规则核对</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>约束</th><th>本片落实</th><th>状态</th></tr></thead>
+    <tbody>
+    <tr><td>不报价 / 不打价格战</td><td>口播与画面均无价格、无促销数字；转化由后期组件承接</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>尊重普通毛绒，不贬损</td><td>画面只有 Walulu 一只毛绒，无旧玩具被丢弃/被嘲笑情节；「被压扁」是玩具自嘲式反差萌</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>无孩子出镜 / 无真人童声 / 无孩子与产品互动</td><td>只有妈妈＋玩具；S3 为玩具合成音色（沿用 v05 已验收口径），非真人儿童</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>妈妈＝被科普者＋亲手试用者</td><td>妈妈依靠、环抱、捏尾、抚灰斑、扶正——全部亲手接触</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>记忆只作陪伴延续的可选支撑</td><td>「你今天说的那句话，明天我还记得」单向陈述，不比较谁记得更多、不出现普通毛绒对照</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>功效不承诺</td><td>无疗效/教育效果/安全承诺；本片不涉及资质宣称，故不插 CCC 证书页</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>WALULU_GUARD 三禁＋无嘴</td><td>逐字复用 v05 模块：不发光、不眨眼、不动肢体/头/耳/尾，台词全走 S3 内心独白</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>H3①不登场参考图不喂、文本不提标号</td><td>只喂 3 路（妈妈＋Walulu 脸＋Walulu 转身）；外星人/一二三代/包装/赠品一律不喂，文本不出现 R4–R9</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>H3②禁入用纯正向计数</td><td>「exactly one adult woman」「exactly one white plush cat toy」「R2 与 R3 是同一只玩具」</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>H3③复杂动作与口型分镜</td><td>本片 0 口型镜，动作与独白同镜安全</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>H3④soundscape 显式列出全部 spoken lines</td><td>两单元各显式枚举 3 句全文，并声明唯一声部为玩具独白</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>H3⑤同镜双声部必拆</td><td>全片单声部，不存在双声部</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>台词对象锚定画内已有物体</td><td>独白为自言自语式画外音，无画外听众；每镜锚定「the R3 white plush cat toy」</td><td><span class="badge ok">✓</span></td></tr>
+    <tr><td>参考图不得带字幕（防 H3 画出文字）</td><td>原 <code>R3_nomouth_face_ref.jpg</code> 底部有旧字幕带，已裁掉生成 <code>R3_face_clean.jpg</code>（848×504，已核验无文字、脸部完整、无嘴）</td><td><span class="badge ok">✓</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="run">
+  <h2>八、第二阶段开启（已就绪，未提交生成）</h2>
+  <p class="sec-desc">提示词与提交链路已复用现有 <code>.comfy</code> 架构写好并通过离线自检；
+  <b>没有向 4090 提交任何生成任务</b>，等你点头再跑。</p>
+  <h3>已就绪文件</h3>
+  <ul class="files">
+    <li><code>video-breakdown/.comfy/prompts_mono22.py</code> — 两单元完整 H3 提示词＋台词清单＋字数/语速/违禁词自检（复用 v05 的 STYLE/GUARD/WALULU_GUARD/SOUND_BASE/MUSIC_DEFAULT）</li>
+    <li><code>video-breakdown/.comfy/mono22_run.py</code> — 提交/回收/合成驱动，复用 <code>comfy_driver.run_unit()</code> 与 <code>assemble.py</code> 工具</li>
+    <li><code>video-breakdown/ai-preview/assets/R3_face_clean.jpg</code> — 新增干净脸特写参考图（裁掉旧字幕带）</li>
+    <li><code>video-breakdown/.comfy/runs/MONO01_prompt.txt</code> / <code>MONO02_prompt.txt</code> / <code>*_graph.json</code> — 离线干跑存档，可复查</li>
+  </ul>
+  <h3>执行顺序</h3>
+<pre><span class="c"># 0) 离线自检：字数/语速/违禁词/参考图槽位（不联网）</span>
+cd video-breakdown/.comfy
+python mono22_run.py check
+
+<span class="c"># 1) 离线干跑：只出 prompt + graph 存档，不联网不提交</span>
+python mono22_run.py all --dry-run --offline
+
+<span class="c"># 2) 联网干跑：上传参考图但仍不提交（确认 4090 在线）</span>
+python mono22_run.py all --dry-run
+
+<span class="c"># 3) 正式提交（先跑 U1 验无嘴/无复制/无文字，再跑 U2）</span>
+python mono22_run.py unit MONO01
+python mono22_run.py unit MONO02
+
+<span class="c"># 4) 回收 + 合成（拼接 + 字幕 + 切镜检测阈值 0.20 + 验收宫格）</span>
+python mono22_run.py collect
+python mono22_run.py assemble</pre>
+  <div class="why"><b>关键接线（已在代码里断言，勿回退）：</b><code>comfy_driver</code> 的模板把
+  <code>ref_image_2</code> 预接外星人且 <code>build_graph</code> 只增不删。本片在提交前把 node 365 的文件覆盖为
+  <code>R3_face_clean.jpg</code>，使 slot2/slot3 同为 Walulu 本体——否则外星人会被参考图「吸引」进画面（v03 教训）。
+  离线干跑已验证：3 路参考图、slot2=Walulu 脸、slot3=Walulu 转身、无 R4–R9 接线、时长 10.0s、独白 &lt;d&gt; 标签 5/6 个。</div>
+  <div class="watch"><b>验收要点（出片后逐单元看）：</b>① 玩具脸是否始终无嘴、不发光、不眨眼、不动肢体；
+  ② 是否只有一只玩具、一个大人（防复制）；③ 画面是否出现任何文字/字幕条；④ 6 句独白是否全部说完不丢词；
+  ⑤ 切镜检测是否接近设计的 11 刀；⑥ 字幕须用逐单元 ASR 校准后再交付（v02/v03 经验：切点系统性后移 0.2–1.4s）。</div>
+</section>
+
+<section id="caveat">
+  <h2>九、诚实标注与待你确认</h2>
+  <div class="card">
+    <h3>必须知道的局限</h3>
+    <ul>
+      <li><b>原片未本地化、未跑 whisper</b>（按你「先不急跑 whisper」的要求）。上面的逐镜时码是按「钩子文案＋拟人内心独白型」推定的<b>复刻骨架</b>，不是实测逐镜对齐。若要精确对齐原片剪法，需先下载原片再跑 <code>qianchuan/breakdown.py --align-txt</code>。</li>
+      <li><b>数据口径</b>：销售额 1w~2.5w 是蝉妈妈<b>区间估计</b>，销量 250~500 同为区间；120 万是<b>预估曝光</b>不是精确播放；点赞/评论/分享/收藏为平台真值。转化项按源内中位判定为「合格非高」，未夸大为高转化。</li>
+      <li><b>成片 20.25s ≠ 原片 22.3s</b>：H3 单元网格为 10.125s，两单元 20.25s 是最接近且 ≤30s 的组合；差的 2.05s 用末镜 hold 与字幕节奏吸收，不注水。</li>
+      <li><b>本轮未提交任何生成</b>，未消耗 4090 算力；参考图裁剪与提示词存档均为本地操作。</li>
+    </ul>
+    <h3>待确认（任选其一即可开机）</h3>
+    <ol>
+      <li>直接按当前独白落点跑 MONO01 → 验收 → MONO02（推荐，照搬成本最低）。</li>
+      <li>先下载原片做逐镜对齐再跑（更贴原剪法，多一步下载＋whisper）。</li>
+      <li>要不要在末帧加一句软 CTA（如「点左下角，让它陪你」）做 A/B——当前版本按原片软落点，不加硬 CTA、不报价。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  素材库：269 条真实素材（7 通道）｜本页为单条开局包，完整清单见 <a href="Walulu对标总结.html">Walulu对标总结.html</a>
+  与 <code>exports/筛选排期_最新*.xlsx</code>（13 sheet）｜生成时间 2026-12-08｜
+  红线口径依据火娃 2026-11-19 / 12-05 定稿，H3 硬规则依据 v05/v06/v07 实测教训。
+</footer>
+
+</div>
+</body>
+</html>

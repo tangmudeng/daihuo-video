@@ -1,0 +1,418 @@
+{
+ "339": {
+  "inputs": {
+   "value": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 7] Macro close view of a bare hand stroking down over the head of the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion); the head lifts toward the hand through small smooth servo motion, the gray tail sways slowly; the rider speaks off-screen as voiceover, his lips not visible, Mandarin line (S7) \"你摸一下它就抬头看你\".[Shot 8] At 00:01.667 Medium two-shot on a sunny cafe sidewalk with wooden outdoor chairs and tables, a glass coffee storefront and brick and green shop fronts receding, blurred pedestrians far away; the rider holds a smartphone with its screen toward the woman and points at it, the rider speaks off-screen as voiceover, his lips not visible, Mandarin line (S8) \"上班也能小程序喂它陪它\".[Shot 9] At 00:03.333 Close view of the rider, assured, the rider speaks, his lips moving clearly in sync with the Mandarin line (S9) \"百科故事长记忆都接得住\"; the woman listens impressed at frame edge. Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S7) rider male off-screen, (S8) rider male off-screen, (S9) rider male assured.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says off-screen (S7) \"你摸一下它就抬头看你\", (S8) \"上班也能小程序喂它陪它\", then (S9) \"百科故事长记忆都接得住\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Input Text (Prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "340": {
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": 0.9,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "Resolution Selector (Size)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "343": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "加载CLIP",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "345": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "346": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "347": {
+  "inputs": {
+   "model": [
+    "357",
+    0
+   ],
+   "conditioning": [
+    "363",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "基本引导器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "348": {
+  "inputs": {
+   "noise_seed": 868267746428023
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "随机噪波",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "349": {
+  "inputs": {
+   "noise": [
+    "348",
+    0
+   ],
+   "guider": [
+    "347",
+    0
+   ],
+   "sampler": [
+    "357",
+    1
+   ],
+   "sigmas": [
+    "357",
+    2
+   ],
+   "latent_image": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "自定义采样器（高级）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "350": {
+  "inputs": {
+   "value": 5.0
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Float (Duration)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "351": {
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "350",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "数学表达式",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "352": {
+  "inputs": {
+   "num_blocks": -1,
+   "model": [
+    "358",
+    0
+   ]
+  },
+  "class_type": "UniBlockSwap",
+  "_meta": {
+   "title": "UniBlockSwap",
+   "cnr_id": "uniblockswap",
+   "aux_id": "smthemex/ComfyUI_UniBlockSwap",
+   "ver": "a019e82c45185beb5f3a2273a6b47b9f88e001b9"
+  }
+ },
+ "353": {
+  "inputs": {
+   "model": [
+    "355",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "_meta": {
+   "title": "MiniMax H3 Mem Eff Sage Attention Patch",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "8692bc8ef8beaaeee80fd52ba80477dc9e61547b"
+  }
+ },
+ "354": {
+  "inputs": {
+   "lora_name": "minimax_h3_turbo_4STEPS_comfyui.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "373",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "LoRA加载器（仅模型）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "355": {
+  "inputs": {
+   "reserved": 1.0,
+   "mode": "manual",
+   "seed": 569483878053562,
+   "auto_max_reserved": 0.0,
+   "clean_gpu_before": true,
+   "anything": [
+    "352",
+    0
+   ]
+  },
+  "class_type": "ReservedVRAMSetter",
+  "_meta": {
+   "title": "Set Reserved VRAM(GB) ⚙️",
+   "cnr_id": "reservedvram",
+   "ver": "1.0.0"
+  }
+ },
+ "356": {
+  "inputs": {
+   "av_latent": [
+    "349",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AVDecodeT8",
+  "_meta": {
+   "title": "MiniMax H3 AV Decode (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "357": {
+  "inputs": {
+   "video_steps": 8,
+   "audio_steps": 10,
+   "shift_video": 12.0,
+   "shift_audio": 3.0,
+   "model": [
+    "354",
+    0
+   ],
+   "av_latent": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "MiniMaxH3MultiRateSamplerEXPT8",
+  "_meta": {
+   "title": "EXP 4 video / 10 audio (10 full H3 calls)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "358": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "360": {
+  "inputs": {
+   "frame_rate": 24.0,
+   "loop_count": 0,
+   "filename_prefix": "MiniMaxH3/walulu_P4-U03",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "images": [
+    "356",
+    0
+   ],
+   "audio": [
+    "356",
+    1
+   ]
+  },
+  "class_type": "VHS_VideoCombine",
+  "_meta": {
+   "title": "Video Combine 🎥🅥🅗🅢",
+   "cnr_id": "comfyui-videohelpersuite",
+   "ver": "993082e4f2473bf4acaf06f51e33877a7eb38960"
+  }
+ },
+ "363": {
+  "inputs": {
+   "prompt": [
+    "339",
+    0
+   ],
+   "width": [
+    "340",
+    0
+   ],
+   "height": [
+    "340",
+    1
+   ],
+   "length": [
+    "351",
+    1
+   ],
+   "task_type": "auto",
+   "audio_mode": "native",
+   "audio_denoise_strength": 1.0,
+   "add_source_as_reference": false,
+   "prompt_primary_audio_ordinal": 0,
+   "strict_prompt_tags": true,
+   "ref_image_size": "match",
+   "reference_video_policy": "official_2_to_15s",
+   "clip": [
+    "343",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "364",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "365",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "366",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AudioConditioningT8",
+  "_meta": {
+   "title": "MiniMax H3 Audio Conditioning (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "364": {
+  "inputs": {
+   "image": "R1_mom_turnaround.jpg"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "365": {
+  "inputs": {
+   "image": "R10_rider_turnaround.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "372": {
+  "inputs": {
+   "head_chunks": 16,
+   "model": [
+    "353",
+    0
+   ]
+  },
+  "class_type": "MiniMaxLowVRAMAttention",
+  "_meta": {
+   "title": "MiniMax H3 Low VRAM Attention",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ },
+ "373": {
+  "inputs": {
+   "chunks": 8,
+   "seq_threshold": 4096,
+   "model": [
+    "372",
+    0
+   ]
+  },
+  "class_type": "MiniMaxChunkFeedForward",
+  "_meta": {
+   "title": "MiniMax H3 Chunk FeedForward",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ },
+ "366": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "R3_walulu_turnaround.jpg"
+  },
+  "_meta": {
+   "title": "LoadImage R3_walulu_turnaround.jpg"
+  }
+ }
+}

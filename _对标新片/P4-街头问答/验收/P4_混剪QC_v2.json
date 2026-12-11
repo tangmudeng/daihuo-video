@@ -1,0 +1,212 @@
+{
+ "source_frames": 497,
+ "out_frames": 533,
+ "out_duration": 22.236,
+ "expected_frames": 533,
+ "unit_frames": [
+  124,
+  124,
+  124,
+  124
+ ],
+ "u3_window": [
+  10.333333333333334,
+  15.5
+ ],
+ "shot7_frames": 41,
+ "shot8_frames": 41,
+ "cut_threshold_used": 0.2,
+ "beat_insert_at": 13.75,
+ "beat_sec": 1.5000000000000002,
+ "touch_source": "15",
+ "touch_src_window": [
+  0.0,
+  1.87
+ ],
+ "ui_source": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_实拍素材\\原始\\UI录屏.mp4",
+ "ui_src_window": [
+  3.8,
+  5.508333333333333
+ ],
+ "voice_source": "带背景音_20260512-094843",
+ "voice_src_window": [
+  1.2,
+  2.7
+ ],
+ "voice_volume": [
+  "[Parsed_volumedetect_1 @ 00000214bfe7c640] mean_volume: -14.0 dB",
+  "[Parsed_volumedetect_1 @ 00000214bfe7c640] max_volume: -0.5 dB"
+ ],
+ "crop15": [
+  0.0,
+  0.28,
+  0.78,
+  0.72
+ ],
+ "crop43": [
+  0.36,
+  0.12,
+  0.64,
+  0.6
+ ],
+ "color_direction": "v2: live->ai (AI native, live darkened, UI untouched)",
+ "color_live_mean": [
+  169.0,
+  164.42857142857142,
+  165.85714285714286
+ ],
+ "color_ai_mean": [
+  91.2,
+  74.0,
+  71.8
+ ],
+ "color_gains": [
+  0.5396449704142012,
+  0.4500434404865335,
+  0.45
+ ],
+ "cuts_src_020": [
+  1.5833,
+  3.2083,
+  5.1667,
+  6.75,
+  8.2917,
+  10.3333,
+  12.0417,
+  13.75,
+  15.5417,
+  17.125,
+  18.75
+ ],
+ "cuts_out_020": [
+  1.5833,
+  3.2083,
+  5.1667,
+  6.75,
+  8.2917,
+  10.3333,
+  12.0417,
+  12.4583,
+  12.9167,
+  13.75,
+  15.25,
+  17.0417,
+  18.625,
+  20.25
+ ],
+ "cuts_src_008": [
+  0.0417,
+  1.5833,
+  3.2083,
+  5.1667,
+  6.75,
+  8.2917,
+  10.3333,
+  12.0417,
+  13.75,
+  15.5417,
+  17.125,
+  18.75
+ ],
+ "cuts_out_008": [
+  0.0417,
+  1.5833,
+  3.2083,
+  5.1667,
+  6.75,
+  8.2917,
+  10.3333,
+  12.0417,
+  12.4583,
+  12.9167,
+  13.75,
+  15.25,
+  17.0417,
+  18.625,
+  20.25
+ ],
+ "delta_cuts_020": 3,
+ "srt_shifted_lines": 5,
+ "final_asr_missing": 0,
+ "final_asr_rows": [
+  [
+   "宝妈你还不知道吧",
+   true,
+   0.727
+  ],
+  [
+   "陪孩子其实没那么麻烦",
+   true,
+   0.769
+  ],
+  [
+   "遇到不会的问题答不上来多尴尬",
+   true,
+   0.765
+  ],
+  [
+   "不用你硬撑着答",
+   false,
+   0.6
+  ],
+  [
+   "你说说你有什么招",
+   false,
+   0.636
+  ],
+  [
+   "用这只WaluluAI毛绒玩具就行了",
+   false,
+   0.615
+  ],
+  [
+   "你摸一下它就抬头看你",
+   true,
+   0.769
+  ],
+  [
+   "上班也能小程序喂它陪它",
+   false,
+   0.714
+  ],
+  [
+   "百科故事长记忆都接得住",
+   true,
+   0.786
+  ],
+  [
+   "触摸指令语音要啥有啥",
+   true,
+   0.769
+  ],
+  [
+   "聊天要连网络我先说清",
+   true,
+   0.769
+  ],
+  [
+   "你知道的可真多",
+   true,
+   0.737
+  ],
+  [
+   "我这就瞧瞧",
+   true,
+   1.0
+  ]
+ ],
+ "srt": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\字幕\\walulu_P4_final_v2.srt",
+ "strip": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\验收\\p4_mix_strip_v2.jpg",
+ "sheet": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\验收\\walulu_P4_final_v2_sheet.jpg",
+ "final_asr_missing_raw": 4,
+ "final_asr_adjudication": "整片ASR 13段覆盖13句全在。4处flag均同音误识+顺序窗漂移：不用你硬撑着答(答→打,5.44-6.76实际发声)、你说说你有什么招(招→着,6.76-8.24)、用这只WaluluAI毛绒玩具就行了(Walulu→WARULU/毛绒→茅荣,8.24-10.32)、上班也能小程序喂它陪它(喂→为,11.96-13.68)。beat区13.68-15.16无幻听。发音修复确认：18.64-20.24「聊天要连网络我先说清」正确转写。裁定0丢句。",
+ "cuts_delta_explain": "delta_cuts_020=+3与v1一致：UI录屏内部2次画面切换+beat尾1刀，均为素材内部内容变化非混剪切点丢失；11个原切点全保留。",
+ "pronunciation_fix": "U4第3轮换说法「聊天要连网络我先说清」(原「聊天要联网我先说清」两轮新seed均误读网→远)，单元ASR与整片ASR均正确转写，修复确认。",
+ "shot4_fix": "U2镜4改过肩静态机位+骑手入画温和语气；AE目视(e5145434)确认前景女性头肩背影、对面戴头盔骑手入画。",
+ "visual_v2": {
+  "shot4_camera": "AE e5145434: over-the-shoulder, woman head/shoulders foreground, helmeted rider facing her in frame",
+  "u02_text_watermark": "AE 21e30e1e: no text/subtitle/watermark",
+  "u04_lipsync": "AE 111a785f: man face and mouth clearly visible (S11 rider speaking)",
+  "color_quant": "final v2 measured: AI Y96.7/SAT14.9, live Y82.4/SAT9.6, beat Y85.4/SAT9.8, UI Y167.4/SAT10.5 (untouched by design)"
+ }
+}

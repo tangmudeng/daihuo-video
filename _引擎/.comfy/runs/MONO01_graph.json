@@ -1,0 +1,416 @@
+{
+ "339": {
+  "inputs": {
+   "value": "integrated_multimodal_description: [Shot 1] Cinematic live-action, 16:9 widescreen, photorealistic, warm-cool contrast. Use R1 to preserve the adult Chinese woman's exact facial features, hairstyle, makeup, and clothing: a woman around thirty with refined office-worker elegance, dark hair loosely tied in a low ponytail with soft face-framing strands, wearing a cream ribbed knit sweater and taupe-brown tailored trousers. Preserve these details in every shot. Exactly one adult woman appears in this film. Use R2 and R3 to preserve the exact appearance of one single white plush cat toy, the same toy shown twice: R2 is a close-up of its face and R3 is a six-view turnaround of its whole body. It is a soft round white plush body with small pointed ears lined in pale pink, a gray patch around one eye, a gray fluffy tail, two glossy black button eyes and a tiny pink nose on seamless white fur. Exactly one white plush cat toy appears in frame in every shot, and it is the same toy from the first shot to the last. Preserve this product identity in every shot. The corner of a low fabric sofa in the living room of a modern minimalist apartment at dusk: a warm yellow floor lamp at frame right, cool dusk light through a large window at frame left, a cream knitted throw and one plain linen cushion on the sofa, the light wood coffee table softly out of focus behind. Fine film grain, cinematic shallow depth of field. Frame for 16:9 widescreen: keep the woman and the plush toy together in the middle third of the frame, put the eyeline on the upper third line, and leave the bottom fifth of the frame as uncluttered negative space reserved for subtitles added later. Render no text, captions, watermarks, or subtitle bars anywhere in the image. One single voice is heard in this film: (S3) the white plush cat toy, a soft childlike synthetic inner-monologue voice, clear, gentle and calm, at conversational volume, as if the toy is thinking aloud to itself. The woman's lips stay softly closed and relaxed in every shot, her breathing quiet and visible only as a small movement of her shoulders; the toy's plush face stays completely still while its inner-monologue voice speaks. Perform every beat with slow, warm, unhurried tenderness: small soft smiles, gentle closed-eye leans, one slow thumb stroke across the plush fur, a quiet settling of the shoulders; each movement is small and real, never exaggerated, never theatrical, while the toy's inner-monologue lines keep their exact wording and calm pace. The only figures in the whole film are exactly one adult woman and exactly one white plush cat toy resting on the sofa; the story is told entirely through the toy's inner monologue while the woman holds and leans on it. A tight close-up at the sofa corner: the woman leans her cheek and the weight of her shoulder down onto the R3 white plush cat toy, and the plush body yields into a soft shallow dent under her weight, its fur pressing flat where she rests. The toy itself stays still; only the woman moves. Its soft synthetic inner-monologue voice begins, calm and slightly aggrieved, while its plush face stays completely still: <d>[Mandarin Chinese] 你依靠我的时候，</d> No children, no child figures, no child voices, and no child-product interaction appear at any point; the child exists only through what the adults say. No brand logos other than the silver foil Walulu logo on the brand packaging, no on-screen text, no screens, no app interfaces. The older plush toys are treated with respect: they are good to hold and emotionally valuable, never mocked, never shown as forgotten or inferior. The R3 white plush toy has no mouth at all: its face shows only two glossy black button eyes, a gray patch around one eye and a tiny pink nose on seamless white fur, exactly as in R3. It never opens a mouth, never moves lips, never glows or emits light, never blinks, and never moves its limbs, head, ears or tail; its body stays still like a normal plush. Every line of the toy is delivered as a soft childlike synthetic inner-monologue voice, as if thinking aloud, while its plush face stays completely still.\n\n[Shot 2] At 00:01.800, the camera cuts to an extreme close-up of the R3 white plush cat toy's face: two glossy black button eyes, the gray patch around one eye, the tiny pink nose on seamless white fur, the face perfectly still. The woman's cheek rests against the top of its head at the edge of frame. The same inner-monologue voice continues on the same line, without any mouth movement: <d>[Mandarin Chinese] 有没有想过我会被压扁。</d>\n\n[Shot 3] At 00:03.600, the camera cuts to a medium close-up of the woman with her eyes gently closed, one arm curled around the plush toy, her shoulder line softening as she settles her weight. Her lips stay softly closed. The toy's inner-monologue voice turns playful and warm: <d>[Mandarin Chinese] 骗你的。</d>\n\n[Shot 4] At 00:05.600, the camera cuts to a close-up of the woman's fingertips slowly squeezing the toy's gray fluffy tail once; the tail moves only because her fingers move it, then rests still again. The corner of her mouth lifts into a small closed-lip smile. The inner-monologue voice continues: <d>[Mandarin Chinese] 我只想被你多抱一会儿。</d>\n\n[Shot 5] At 00:07.600, the camera cuts to a 16:9 medium shot: the woman draws the plush toy a little deeper into her arms and rests her chin on top of its head, both of them settling into stillness against the warm lamp light. The inner-monologue voice finishes the line softly and slowly, then leaves a quiet beat of room tone: <d>[Mandarin Chinese] 久一点也没关系。</d> The frame holds still for the final second, the bottom fifth of the frame left as clean negative space.\n\noverall_soundscape: Quiet dusk living-room tone underneath throughout, with faint fabric rustle of the knitted throw, one soft plush compression sound as the woman leans her weight down, and the distant city hum beyond the window. Spoken lines, all three in full and clearly audible, every one delivered by the white plush cat toy's soft synthetic inner-monologue voice: 你依靠我的时候，有没有想过我会被压扁。 / 骗你的。我只想被你 多抱一会儿。 / 久一点也没关系。 The woman stays silent for the whole unit, her lips softly closed; the only voice heard is the toy's inner monologue.\n\nnon_diegetic_music: A sparse warm piano motif at a slow tempo with sustained low cello underneath, kept very quiet beneath the dialogue, thinning out during fast-cut passages and returning softly at the ending."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Input Text (Prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "340": {
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 0.9,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "Resolution Selector (Size)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "343": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "加载CLIP",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "345": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "346": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "347": {
+  "inputs": {
+   "model": [
+    "357",
+    0
+   ],
+   "conditioning": [
+    "363",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "基本引导器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "348": {
+  "inputs": {
+   "noise_seed": 868267746428023
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "随机噪波",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "349": {
+  "inputs": {
+   "noise": [
+    "348",
+    0
+   ],
+   "guider": [
+    "347",
+    0
+   ],
+   "sampler": [
+    "357",
+    1
+   ],
+   "sigmas": [
+    "357",
+    2
+   ],
+   "latent_image": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "自定义采样器（高级）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "350": {
+  "inputs": {
+   "value": 10.0
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Float (Duration)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "351": {
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "350",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "数学表达式",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "352": {
+  "inputs": {
+   "num_blocks": -1,
+   "model": [
+    "358",
+    0
+   ]
+  },
+  "class_type": "UniBlockSwap",
+  "_meta": {
+   "title": "UniBlockSwap",
+   "cnr_id": "uniblockswap",
+   "aux_id": "smthemex/ComfyUI_UniBlockSwap",
+   "ver": "a019e82c45185beb5f3a2273a6b47b9f88e001b9"
+  }
+ },
+ "353": {
+  "inputs": {
+   "model": [
+    "355",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "_meta": {
+   "title": "MiniMax H3 Mem Eff Sage Attention Patch",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "8692bc8ef8beaaeee80fd52ba80477dc9e61547b"
+  }
+ },
+ "354": {
+  "inputs": {
+   "lora_name": "minimax_h3_turbo_4STEPS_comfyui.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "373",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "LoRA加载器（仅模型）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "355": {
+  "inputs": {
+   "reserved": 1.0,
+   "mode": "manual",
+   "seed": 569483878053562,
+   "auto_max_reserved": 0.0,
+   "clean_gpu_before": true,
+   "anything": [
+    "352",
+    0
+   ]
+  },
+  "class_type": "ReservedVRAMSetter",
+  "_meta": {
+   "title": "Set Reserved VRAM(GB) ⚙️",
+   "cnr_id": "reservedvram",
+   "ver": "1.0.0"
+  }
+ },
+ "356": {
+  "inputs": {
+   "av_latent": [
+    "349",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AVDecodeT8",
+  "_meta": {
+   "title": "MiniMax H3 AV Decode (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "357": {
+  "inputs": {
+   "video_steps": 8,
+   "audio_steps": 10,
+   "shift_video": 12.0,
+   "shift_audio": 3.0,
+   "model": [
+    "354",
+    0
+   ],
+   "av_latent": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "MiniMaxH3MultiRateSamplerEXPT8",
+  "_meta": {
+   "title": "EXP 4 video / 10 audio (10 full H3 calls)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "358": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "360": {
+  "inputs": {
+   "frame_rate": 24.0,
+   "loop_count": 0,
+   "filename_prefix": "MiniMaxH3/walulu_MONO01",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "images": [
+    "356",
+    0
+   ],
+   "audio": [
+    "356",
+    1
+   ]
+  },
+  "class_type": "VHS_VideoCombine",
+  "_meta": {
+   "title": "Video Combine 🎥🅥🅗🅢",
+   "cnr_id": "comfyui-videohelpersuite",
+   "ver": "993082e4f2473bf4acaf06f51e33877a7eb38960"
+  }
+ },
+ "363": {
+  "inputs": {
+   "prompt": [
+    "339",
+    0
+   ],
+   "width": [
+    "340",
+    0
+   ],
+   "height": [
+    "340",
+    1
+   ],
+   "length": [
+    "351",
+    1
+   ],
+   "task_type": "auto",
+   "audio_mode": "native",
+   "audio_denoise_strength": 1.0,
+   "add_source_as_reference": false,
+   "prompt_primary_audio_ordinal": 0,
+   "strict_prompt_tags": true,
+   "ref_image_size": "match",
+   "reference_video_policy": "official_2_to_15s",
+   "clip": [
+    "343",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "364",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "365",
+    0
+   ],
+   "ref_images.ref_image_3": [
+    "366",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AudioConditioningT8",
+  "_meta": {
+   "title": "MiniMax H3 Audio Conditioning (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "364": {
+  "inputs": {
+   "image": "R1_mom_turnaround.jpg"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "365": {
+  "inputs": {
+   "image": "R3_face_clean.jpg"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "LoadImage R3_face_clean.jpg (Walulu face)"
+  }
+ },
+ "372": {
+  "inputs": {
+   "head_chunks": 16,
+   "model": [
+    "353",
+    0
+   ]
+  },
+  "class_type": "MiniMaxLowVRAMAttention",
+  "_meta": {
+   "title": "MiniMax H3 Low VRAM Attention",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ },
+ "373": {
+  "inputs": {
+   "chunks": 8,
+   "seq_threshold": 4096,
+   "model": [
+    "372",
+    0
+   ]
+  },
+  "class_type": "MiniMaxChunkFeedForward",
+  "_meta": {
+   "title": "MiniMax H3 Chunk FeedForward",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ },
+ "366": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "R3_walulu_turnaround.jpg"
+  },
+  "_meta": {
+   "title": "LoadImage R3_walulu_turnaround.jpg"
+  }
+ }
+}

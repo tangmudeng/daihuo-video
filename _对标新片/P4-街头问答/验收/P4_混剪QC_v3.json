@@ -1,0 +1,234 @@
+{
+ "source_frames": 497,
+ "out_frames": 533,
+ "out_duration": 22.236,
+ "expected_frames": 533,
+ "unit_frames": [
+  124,
+  124,
+  124,
+  124
+ ],
+ "u3_window": [
+  10.333333333333334,
+  15.5
+ ],
+ "shot7_frames": 41,
+ "shot8_frames": 41,
+ "cut_threshold_used": 0.2,
+ "beat_insert_at": 13.75,
+ "beat_sec": 1.5000000000000002,
+ "touch_source": "15",
+ "touch_src_window": [
+  0.0,
+  1.87
+ ],
+ "ui_source": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_实拍素材\\原始\\UI录屏.mp4",
+ "ui_src_window": [
+  3.8,
+  5.508333333333333
+ ],
+ "voice_source": "带背景音_20260512-094843",
+ "voice_src_window": [
+  1.2,
+  2.7
+ ],
+ "voice_volume": [
+  "[Parsed_volumedetect_1 @ 0000016c5e08e340] mean_volume: -14.0 dB",
+  "[Parsed_volumedetect_1 @ 0000016c5e08e340] max_volume: -0.5 dB"
+ ],
+ "crop15": [
+  0.0,
+  0.28,
+  0.78,
+  0.72
+ ],
+ "crop43": [
+  0.36,
+  0.12,
+  0.64,
+  0.6
+ ],
+ "color_direction": "v3: no grading (AI native, live original tone, UI untouched) per user 12-11",
+ "u2_splice": "v2 shot4 frames[0,37) + v1 shots5-6 frames[37,124); audio seam 1.541667s zero-delta (S5 start 1.4 both)",
+ "u4_subtitle_fix": "U4 burned-in captions 5/5 rounds (unit-level glitch); crop bottom 31% (subtitle band y>0.69) + zoom back to 736x1280; audio untouched; S12+S13 merged one line (12 lines total)",
+ "color_live_mean": [
+  169.0,
+  164.42857142857142,
+  165.85714285714286
+ ],
+ "color_ai_mean": [
+  87.4,
+  71.4,
+  68.8
+ ],
+ "color_gains": [
+  0.5171597633136095,
+  0.45,
+  0.45
+ ],
+ "cuts_src_020": [
+  1.5833,
+  3.2083,
+  5.1667,
+  6.7083,
+  8.3333,
+  10.3333,
+  12.0417,
+  13.75,
+  15.5417,
+  17.2083,
+  18.9167
+ ],
+ "cuts_out_020": [
+  1.5833,
+  3.2083,
+  5.1667,
+  6.7083,
+  8.3333,
+  10.3333,
+  12.0417,
+  12.4583,
+  12.9167,
+  13.75,
+  15.25,
+  17.0,
+  18.7083,
+  20.4167
+ ],
+ "cuts_src_008": [
+  0.0417,
+  1.5833,
+  3.2083,
+  5.1667,
+  6.7083,
+  8.3333,
+  10.3333,
+  12.0417,
+  13.75,
+  15.5417,
+  17.2083,
+  18.9167
+ ],
+ "cuts_out_008": [
+  0.0417,
+  1.5833,
+  3.2083,
+  5.1667,
+  6.7083,
+  8.3333,
+  10.3333,
+  12.0417,
+  12.4583,
+  12.9167,
+  13.75,
+  15.25,
+  17.0,
+  18.7083,
+  20.4167
+ ],
+ "delta_cuts_020": 3,
+ "srt_shifted_lines": 4,
+ "final_asr_missing": 0,
+ "final_asr_rows": [
+  [
+   "宝妈你还不知道吧",
+   true,
+   0.727
+  ],
+  [
+   "陪孩子其实没那么麻烦",
+   true,
+   0.769
+  ],
+  [
+   "遇到不会的问题答不上来多尴尬",
+   true,
+   0.765
+  ],
+  [
+   "不用你硬撑着答",
+   true,
+   0.6
+  ],
+  [
+   "你说说你有什么招",
+   true,
+   0.727
+  ],
+  [
+   "用这只WaluluAI毛绒玩具就行了",
+   true,
+   0.615
+  ],
+  [
+   "你摸一下它就抬头看你",
+   true,
+   0.769
+  ],
+  [
+   "上班也能小程序喂它陪它",
+   true,
+   0.714
+  ],
+  [
+   "百科故事长记忆都接得住",
+   true,
+   0.786
+  ],
+  [
+   "触摸指令语音要啥有啥",
+   true,
+   0.769
+  ],
+  [
+   "聊天要连网络我先说清",
+   true,
+   0.769
+  ],
+  [
+   "你知道的可真多我这就瞧瞧",
+   true,
+   1.0
+  ]
+ ],
+ "srt": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\字幕\\walulu_P4_final_v3.srt",
+ "strip": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\验收\\p4_mix_strip_v3.jpg",
+ "sheet": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P4-街头问答\\验收\\walulu_P4_final_v3_sheet.jpg",
+ "final_asr_missing_raw": 3,
+ "final_asr_adjudication": [
+  {
+   "line": "不用你硬撑着答",
+   "window": [
+    5.44,
+    6.76
+   ],
+   "asr": "不用你硬撑着打",
+   "raw_ratio": 0.6,
+   "verdict": "同音误识 答→打；句在，裁定true"
+  },
+  {
+   "line": "用这只WaluluAI毛绒玩具就行了",
+   "window": [
+    8.28,
+    10.32
+   ],
+   "asr": "用这只WALULU AI 茅荣玩具就行了",
+   "raw_ratio": 0.615,
+   "verdict": "大小写WALULU＋同音 毛绒→茅荣；句在，裁定true"
+  },
+  {
+   "line": "上班也能小程序喂它陪它",
+   "window": [
+    11.96,
+    13.72
+   ],
+   "asr": "上班也能小程序为它陪它",
+   "raw_ratio": 0.714,
+   "verdict": "同音误识 喂→为；句在，裁定true"
+  }
+ ],
+ "final_asr_beat_check": "13.72-15.16 beat窗无ASR段＝产品实机发声beat上无幻听旁白",
+ "final_asr_lines_covered": 12,
+ "visual_qc_v3": "U4变焦三帧v3z_17.8/19.4/21.2无烧录字幕、脸嘴入画；全片宫格无字幕无水印；实拍/beat原色调明亮；U2镜6妈妈左侧自然距离(v1构图)"
+}

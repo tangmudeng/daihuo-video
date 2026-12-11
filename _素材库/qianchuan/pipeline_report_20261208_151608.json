@@ -1,0 +1,24 @@
+{
+ "ts": "2026-12-08 15:16:08",
+ "material_id": "LOCAL-USMILE-B",
+ "dry_run": false,
+ "steps": [
+  {
+   "step": "1.采集入库",
+   "status": "ok"
+  },
+  {
+   "step": "2.排序导出",
+   "status": "ok"
+  },
+  {
+   "step": "3.对标拆解",
+   "status": "ok"
+  },
+  {
+   "step": "4.模仿分镜",
+   "status": "ok"
+  }
+ ],
+ "next": "台词定稿 → .comfy/prompts.py 精修英文视觉段 → python comfy_driver.py unit UXX → python assemble.py 合成（生成需局域网 ComfyUI 192.168.6.246:8188 在线）"
+}

@@ -1,0 +1,282 @@
+[
+ {
+  "unit": "U01",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U01.mp4",
+    "server_filename": "walulu_U01_00003-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 481.4511048793793,
+  "prompt_id": "de26e8ac-35b0-46a3-9546-106b71783337"
+ },
+ {
+  "unit": "U02",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U02.mp4",
+    "server_filename": "walulu_U02_00006-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 470.7290940284729,
+  "prompt_id": "2f7459b2-ad3a-41eb-a357-931551f4bedd"
+ },
+ {
+  "unit": "U03",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U03.mp4",
+    "server_filename": "walulu_U03_00003-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.4029588699341,
+  "prompt_id": "d68325a3-e341-4758-b8af-ad751256d0b7"
+ },
+ {
+  "unit": "U04",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U04.mp4",
+    "server_filename": "walulu_U04_00006-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 470.91239857673645,
+  "prompt_id": "81b6e35b-1dad-41a7-9e54-9e2d0bc95d00"
+ },
+ {
+  "unit": "U05",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U05.mp4",
+    "server_filename": "walulu_U05_00003-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 492.61896777153015,
+  "prompt_id": "53118c9a-db25-4eea-a06f-05485b7e9a5a"
+ },
+ {
+  "unit": "U06",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U06.mp4",
+    "server_filename": "walulu_U06_00003-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 470.98450684547424,
+  "prompt_id": "1fdb3b7e-fc9a-4a42-b233-416601d0e18b"
+ },
+ {
+  "unit": "U07",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U07.mp4",
+    "server_filename": "walulu_U07_00004-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 461.73350644111633,
+  "prompt_id": "2c4b769b-0f2f-4519-8155-04616fcb85de"
+ },
+ {
+  "unit": "U08",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U08.mp4",
+    "server_filename": "walulu_U08_00006-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 502.19537711143494,
+  "prompt_id": "b79157c1-514f-42ca-a817-c58fcbdc91f0"
+ },
+ {
+  "unit": "U09",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U09.mp4",
+    "server_filename": "walulu_U09_00003-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.5131621360779,
+  "prompt_id": "3babecc7-4a73-405f-bcaa-860e2e17c98c"
+ },
+ {
+  "unit": "U10",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U10.mp4",
+    "server_filename": "walulu_U10_00004-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.2690496444702,
+  "prompt_id": "406fda2b-4fe2-44b7-9176-80fe36ce6808"
+ },
+ {
+  "unit": "U11",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U11.mp4",
+    "server_filename": "walulu_U11_00004-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.15563774108887,
+  "prompt_id": "4afb0b28-9cb7-4166-b92e-b62431255c69"
+ },
+ {
+  "unit": "U12",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U12.mp4",
+    "server_filename": "walulu_U12_00004-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.0397505760193,
+  "prompt_id": "c9e2f4e6-48e7-49e6-a6d8-4878fafc67f3"
+ },
+ {
+  "unit": "U13",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U13.mp4",
+    "server_filename": "walulu_U13_00002-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 501.8405728340149,
+  "prompt_id": "7f3015d4-2902-411d-87ce-4f43d3cd1025"
+ },
+ {
+  "unit": "U14",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U14.mp4",
+    "server_filename": "walulu_U14_00002-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 501.6506097316742,
+  "prompt_id": "02091473-9049-481f-ab0b-9598ee7dce3b"
+ }
+]

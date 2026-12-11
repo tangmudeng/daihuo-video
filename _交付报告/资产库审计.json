@@ -1,0 +1,100 @@
+[
+ {
+  "id": "ROLE-MOM-30",
+  "kind": "role",
+  "name": "妈妈·30岁上下·真实口播型",
+  "status": "可用",
+  "have": [
+   "ROLE-MOM-30_front.jpg",
+   "ROLE-MOM-30_side.jpg"
+  ],
+  "missing": [],
+  "fit": "单人口播／妈妈自主决策／省妈痛点；对标视频为成年女性单人出镜时选此角",
+  "note": "2026-12-09 用 sunburst 重出：真实毛孔细纹、读作30出头、低马尾、住家杂物背景；已弃用 H3 的 R1_mom_turnaround.jpg（棚拍渲染质感、年龄偏大）"
+ },
+ {
+  "id": "ROLE-MOM-40",
+  "kind": "role",
+  "name": "妈妈·40岁上下·祖辈同框型",
+  "status": "未建",
+  "have": [],
+  "missing": [
+   "ROLE-MOM-40_front.jpg",
+   "ROLE-MOM-40_side.jpg"
+  ],
+  "fit": "代际对比／送礼决策；对标视频出现祖辈时选此角",
+  "note": "JC-EX-28 代际对比类对标需要"
+ },
+ {
+  "id": "ROLE-ALIEN",
+  "kind": "role",
+  "name": "外星人·科普者",
+  "status": "可用",
+  "have": [
+   "R2_alien_turnaround.jpg"
+  ],
+  "missing": [],
+  "fit": "仅限「外星人科普」叙事线（H3 项目 v05–v07）；千川换皮线默认不使用",
+  "note": "P1 已正确删除该资产接线，此资产保留给原叙事线"
+ },
+ {
+  "id": "ROLE-KID",
+  "kind": "role",
+  "name": "孩子·使用者",
+  "status": "禁用于AI线",
+  "have": [],
+  "missing": [
+   "ROLE-KID_front.jpg",
+   "ROLE-KID_side.jpg"
+  ],
+  "fit": "仅实拍线可用，且需监护人授权；AI 生成线一律不出儿童形象",
+  "note": "AI 线孩子只存在于大人口中"
+ },
+ {
+  "id": "PROD-WALULU",
+  "kind": "product",
+  "name": "Walulu 白猫·标准形态",
+  "status": "可用",
+  "have": [
+   "R3_walulu_turnaround.jpg",
+   "PROD-WALULU_table.jpg",
+   "PROD-WALULU_held.jpg",
+   "PROD-WALULU_touch.jpg"
+  ],
+  "missing": [],
+  "fit": "全部 Walulu 片；必须按镜头姿态额外喂对应 pose 图",
+  "note": "2026-12-09 四姿态补齐并逐张核查：loaf 无四肢、哑光布面小黑眼无高光、灰斑在观看者左侧、闭合嘴缝、短绒。微距图专治『特写眼睛变玻璃球』；抱姿图专治『一被抱起就长前爪和腿』。原 turnaround 为灰底棚拍图，不再喂"
+ },
+ {
+  "id": "PROD-WALULU-TOFU",
+  "kind": "product",
+  "name": "Walulu 黑猫 Tofu",
+  "status": "未建",
+  "have": [],
+  "missing": [],
+  "fit": "情绪树洞／内向治愈人群",
+  "note": "5个灵魂1个大脑，按人群选角色"
+ },
+ {
+  "id": "SCENE-LIVING",
+  "kind": "scene",
+  "name": "客厅·真实住家",
+  "status": "可用",
+  "have": [
+   "SCENE-LIVING_wide_v2.jpg"
+  ],
+  "missing": [],
+  "fit": "妈妈口播／亲子陪伴；默认场景",
+  "note": "2026-12-09 重出：无人空镜，含叠毯/遥控器/信件/半杯茶/充电线/儿童画/拖鞋/洗衣篮，窗光一侧过曝＋吸顶灯暖斑，与人物图同一间屋"
+ },
+ {
+  "id": "SCENE-DESK",
+  "kind": "scene",
+  "name": "工位·上班族",
+  "status": "未建",
+  "have": [],
+  "missing": [],
+  "fit": "打工人减压（Mochi 灰猫）",
+  "note": ""
+ }
+]

@@ -1,0 +1,405 @@
+{
+ "339": {
+  "inputs": {
+   "value": "integrated_multimodal_description: [Shot 1] Cinematic live-action. Use R1 for the woman's facial features, hairstyle, and clothing; use R2 for the alien's proportions, silver-gray skin, head-fin shape, and clothing; use R3 for the living room, character positions, and balance between the warm floor lamp and the cool dusk light outside the window. Preserve these details throughout.\n\nA locked-off vertical medium two-shot frames the alien on the left third and a Chinese woman around thirty on the right third. They stand about a pace and a half apart, turned toward each other so both mouths are visible in profile. The alien's hands rest loosely at his sides. The woman holds a ribbon-tied gift box in both hands, visible at the bottom of the shot. Leave the upper third as uncluttered background for subtitles to be added later; render no text or subtitle bars. The warm yellow floor lamp remains the key light, with a faint cool rim along the alien's silhouette. Use shallow depth of field, but keep the listener's reaction readable. No cuts, zoom, or camera movement.\n\nThe woman (S1) speaks from the opening frame. Her gaze rests just below the alien's face, as if recalling the moment. In her own adult voice throughout, she says in clear Mandarin: <d>[Mandarin Chinese] 他以前蹲在门口问我：妈妈，月亮为什么跟着我走？</d> Her lips follow each syllable. The alien listens with his mouth closed, blinks once, and tilts his head slightly. Stay in the living room; no flashback, child, or third voice.\n\nAfter her final syllable, leave one brief beat as focus shifts gently from her face to his. The alien (S2) answers in a low, calm male voice, his lips moving in sync with the Mandarin: <d>[Mandarin Chinese] 他要的不是答案。他问的是：有人在吗。</d> As he speaks, the woman raises her eyes to meet his. Her fingers tighten slightly around the box; she neither lowers nor releases it. Her lips remain closed. Neither character steps forward or touches the other.\n\nFinish the alien's line by the nine-second mark. Hold the same composition for the final full second: both mouths closed, no gesture, only the slight movement of breathing. No additional characters appear.\n\noverall_soundscape: Quiet living-room tone stays low beneath the two voices. There are no other voices; the final second contains only room tone and faint breathing.\n\nnon_diegetic_music: N/A\n"
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Input Text (Prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "340": {
+  "inputs": {
+   "aspect_ratio": "9:16 (Portrait Widescreen)",
+   "megapixels": 0.9,
+   "multiple": 32
+  },
+  "class_type": "ResolutionSelector",
+  "_meta": {
+   "title": "Resolution Selector (Size)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "343": {
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+   "type": "minimax",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "加载CLIP",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "345": {
+  "inputs": {
+   "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "346": {
+  "inputs": {
+   "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "加载VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "347": {
+  "inputs": {
+   "model": [
+    "357",
+    0
+   ],
+   "conditioning": [
+    "363",
+    0
+   ]
+  },
+  "class_type": "BasicGuider",
+  "_meta": {
+   "title": "基本引导器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "348": {
+  "inputs": {
+   "noise_seed": 868267746428023
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "随机噪波",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "349": {
+  "inputs": {
+   "noise": [
+    "348",
+    0
+   ],
+   "guider": [
+    "347",
+    0
+   ],
+   "sampler": [
+    "357",
+    1
+   ],
+   "sigmas": [
+    "357",
+    2
+   ],
+   "latent_image": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "自定义采样器（高级）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "350": {
+  "inputs": {
+   "value": 10.0
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Float (Duration)",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "351": {
+  "inputs": {
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+   "values.a": [
+    "350",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "数学表达式",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "352": {
+  "inputs": {
+   "num_blocks": -1,
+   "model": [
+    "358",
+    0
+   ]
+  },
+  "class_type": "UniBlockSwap",
+  "_meta": {
+   "title": "UniBlockSwap",
+   "cnr_id": "uniblockswap",
+   "aux_id": "smthemex/ComfyUI_UniBlockSwap",
+   "ver": "a019e82c45185beb5f3a2273a6b47b9f88e001b9"
+  }
+ },
+ "353": {
+  "inputs": {
+   "model": [
+    "355",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "_meta": {
+   "title": "MiniMax H3 Mem Eff Sage Attention Patch",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "8692bc8ef8beaaeee80fd52ba80477dc9e61547b"
+  }
+ },
+ "354": {
+  "inputs": {
+   "lora_name": "minimax_h3_turbo_4STEPS_comfyui.safetensors",
+   "strength_model": 1.0,
+   "model": [
+    "373",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "LoRA加载器（仅模型）",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "355": {
+  "inputs": {
+   "reserved": 1.0,
+   "mode": "manual",
+   "seed": 569483878053562,
+   "auto_max_reserved": 0.0,
+   "clean_gpu_before": true,
+   "anything": [
+    "352",
+    0
+   ]
+  },
+  "class_type": "ReservedVRAMSetter",
+  "_meta": {
+   "title": "Set Reserved VRAM(GB) ⚙️",
+   "cnr_id": "reservedvram",
+   "ver": "1.0.0"
+  }
+ },
+ "356": {
+  "inputs": {
+   "av_latent": [
+    "349",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AVDecodeT8",
+  "_meta": {
+   "title": "MiniMax H3 AV Decode (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "357": {
+  "inputs": {
+   "video_steps": 8,
+   "audio_steps": 10,
+   "shift_video": 12.0,
+   "shift_audio": 3.0,
+   "model": [
+    "354",
+    0
+   ],
+   "av_latent": [
+    "363",
+    1
+   ]
+  },
+  "class_type": "MiniMaxH3MultiRateSamplerEXPT8",
+  "_meta": {
+   "title": "EXP 4 video / 10 audio (10 full H3 calls)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "358": {
+  "inputs": {
+   "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "UNet加载器",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "360": {
+  "inputs": {
+   "frame_rate": 24.0,
+   "loop_count": 0,
+   "filename_prefix": "MiniMaxH3/exp_4v10a",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false,
+   "pingpong": false,
+   "save_output": true,
+   "images": [
+    "356",
+    0
+   ],
+   "audio": [
+    "356",
+    1
+   ]
+  },
+  "class_type": "VHS_VideoCombine",
+  "_meta": {
+   "title": "Video Combine 🎥🅥🅗🅢",
+   "cnr_id": "comfyui-videohelpersuite",
+   "ver": "993082e4f2473bf4acaf06f51e33877a7eb38960"
+  }
+ },
+ "363": {
+  "inputs": {
+   "prompt": [
+    "339",
+    0
+   ],
+   "width": [
+    "340",
+    0
+   ],
+   "height": [
+    "340",
+    1
+   ],
+   "length": [
+    "351",
+    1
+   ],
+   "task_type": "auto",
+   "audio_mode": "native",
+   "audio_denoise_strength": 1.0,
+   "add_source_as_reference": false,
+   "prompt_primary_audio_ordinal": 0,
+   "strict_prompt_tags": true,
+   "ref_image_size": "match",
+   "reference_video_policy": "official_2_to_15s",
+   "clip": [
+    "343",
+    0
+   ],
+   "video_vae": [
+    "345",
+    0
+   ],
+   "audio_vae": [
+    "346",
+    0
+   ],
+   "ref_images.ref_image_1": [
+    "364",
+    0
+   ],
+   "ref_images.ref_image_2": [
+    "365",
+    0
+   ]
+  },
+  "class_type": "MiniMaxH3AudioConditioningT8",
+  "_meta": {
+   "title": "MiniMax H3 Audio Conditioning (T8)",
+   "cnr_id": "minimax-h3-audio-t8",
+   "aux_id": "T8mars/comfyui-minimax-h3-audio-T8",
+   "ver": "a9e86b7810693055dc19861ff954911fc7a6098a"
+  }
+ },
+ "364": {
+  "inputs": {
+   "image": "d21ec03c-c39f-4825-bb8f-15da7ff13044.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "365": {
+  "inputs": {
+   "image": "7d924fbc-8405-4262-bed0-742254929761.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "加载图像",
+   "cnr_id": "comfy-core",
+   "ver": "0.30.0"
+  }
+ },
+ "372": {
+  "inputs": {
+   "head_chunks": 16,
+   "model": [
+    "353",
+    0
+   ]
+  },
+  "class_type": "MiniMaxLowVRAMAttention",
+  "_meta": {
+   "title": "MiniMax H3 Low VRAM Attention",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ },
+ "373": {
+  "inputs": {
+   "chunks": 8,
+   "seq_threshold": 4096,
+   "model": [
+    "372",
+    0
+   ]
+  },
+  "class_type": "MiniMaxChunkFeedForward",
+  "_meta": {
+   "title": "MiniMax H3 Chunk FeedForward",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "35e5956193769d18a13136cdedb73a36a05c73e6"
+  }
+ }
+}

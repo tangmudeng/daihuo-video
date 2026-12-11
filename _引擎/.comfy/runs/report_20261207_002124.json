@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "U07",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\U07.mp4",
+    "server_filename": "walulu_U07_00005-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 10.125,
+     "fps": 24.0,
+     "frame_count": 243
+    }
+   }
+  ],
+  "elapsed": 471.14134669303894,
+  "prompt_id": "63195b71-c230-4205-88e6-2b4073371845"
+ }
+]

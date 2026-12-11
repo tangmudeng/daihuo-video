@@ -1,0 +1,77 @@
+{
+ "probes": [
+  {
+   "idx": 1,
+   "t": 1.0,
+   "check": "抱姿·产品有无四肢",
+   "v1_issue": "首轮长出前爪与腿，身体竖立",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p01_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p01_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_01.jpg"
+  },
+  {
+   "idx": 2,
+   "t": 7.0,
+   "check": "膝上姿·loaf 是否保持",
+   "v1_issue": "首轮身体轮廓不稳",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p02_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p02_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_02.jpg"
+  },
+  {
+   "idx": 3,
+   "t": 12.0,
+   "check": "妈妈面部·皮肤纹理与年龄感",
+   "v1_issue": "首轮渲染感、读作40+",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p03_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p03_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_03.jpg"
+  },
+  {
+   "idx": 4,
+   "t": 14.5,
+   "check": "裸手微距·触摸同镜",
+   "v1_issue": "首轮绒毛变长",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p04_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p04_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_04.jpg"
+  },
+  {
+   "idx": 5,
+   "t": 18.0,
+   "check": "玩具特写·眼睛材质与直径",
+   "v1_issue": "首轮眼睛放大成反光玻璃球",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p05_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p05_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_05.jpg"
+  },
+  {
+   "idx": 6,
+   "t": 22.0,
+   "check": "桌面姿·灰斑面积",
+   "v1_issue": "首轮此镜合格，作为基准",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p06_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p06_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_06.jpg"
+  },
+  {
+   "idx": 7,
+   "t": 27.0,
+   "check": "抱回胸前·产品有无四肢",
+   "v1_issue": "首轮再次长腿",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p07_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p07_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_07.jpg"
+  },
+  {
+   "idx": 8,
+   "t": 29.5,
+   "check": "收尾·场景生活痕迹",
+   "v1_issue": "首轮样板间感",
+   "v1": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p08_v1.jpg",
+   "v2": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\p08_v2.jpg",
+   "pair": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\pair_08.jpg"
+  }
+ ],
+ "sheet": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\toufang\\work\\p1_compare\\compare_sheet.jpg"
+}

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "带背景音_20260512-094839",
+  "before_rms": -20.6,
+  "after_rms": -21.3,
+  "before_act": 0.948,
+  "after_act": 0.944,
+  "before_crest": 20.6,
+  "after_crest": 21.3
+ },
+ {
+  "id": "带背景音_20260512-094843",
+  "before_rms": -12.7,
+  "after_rms": -14.9,
+  "before_act": 0.944,
+  "after_act": 0.763,
+  "before_crest": 12.7,
+  "after_crest": 14.4
+ },
+ {
+  "id": "带背景音_20260512-094848",
+  "before_rms": -25.9,
+  "after_rms": -28.2,
+  "before_act": 0.951,
+  "after_act": 0.871,
+  "before_crest": 15.2,
+  "after_crest": 15.4
+ },
+ {
+  "id": "带背景音_20260512-094852",
+  "before_rms": -19.9,
+  "after_rms": -35.4,
+  "before_act": 0.925,
+  "after_act": 0.128,
+  "before_crest": 19.9,
+  "after_crest": 22.3
+ },
+ {
+  "id": "带背景音_20260512-094856",
+  "before_rms": -14.6,
+  "after_rms": -14.8,
+  "before_act": 0.934,
+  "after_act": 0.929,
+  "before_crest": 14.6,
+  "after_crest": 14.5
+ },
+ {
+  "id": "带背景音_20260512-102624",
+  "before_rms": -20.4,
+  "after_rms": -25.4,
+  "before_act": 0.955,
+  "after_act": 0.675,
+  "before_crest": 19.1,
+  "after_crest": 20.2
+ },
+ {
+  "id": "带背景音_20260512-102631",
+  "before_rms": -18.6,
+  "after_rms": -28.1,
+  "before_act": 0.931,
+  "after_act": 0.663,
+  "before_crest": 18.6,
+  "after_crest": 22.0
+ },
+ {
+  "id": "带背景音_20260512-102635",
+  "before_rms": -21.4,
+  "after_rms": -26.6,
+  "before_act": 0.949,
+  "after_act": 0.673,
+  "before_crest": 19.8,
+  "after_crest": 18.6
+ },
+ {
+  "id": "带背景音_20260512-104932",
+  "before_rms": -18.8,
+  "after_rms": -24.4,
+  "before_act": 0.987,
+  "after_act": 0.614,
+  "before_crest": 18.8,
+  "after_crest": 18.0
+ },
+ {
+  "id": "带背景音_20260512-104936",
+  "before_rms": -20.4,
+  "after_rms": -21.7,
+  "before_act": 0.984,
+  "after_act": 0.982,
+  "before_crest": 15.2,
+  "after_crest": 15.5
+ },
+ {
+  "id": "带背景音_20260512-105115",
+  "before_rms": -17.2,
+  "after_rms": -24.8,
+  "before_act": 0.981,
+  "after_act": 0.398,
+  "before_crest": 15.7,
+  "after_crest": 21.0
+ }
+]

@@ -1,0 +1,492 @@
+[
+ {
+  "id": "带背景音_20260512-094839",
+  "dur": 8.68,
+  "muted_sec": 0,
+  "muted_ratio": 0.0,
+  "windows": [],
+  "risk": "无静音",
+  "note": "无人声，纯环境宽带噪声",
+  "product_sig": [],
+  "deleted_sig": [],
+  "audio_after": "C",
+  "use": "画面可用；全程仅环境宽带噪声、无产品音签名 → 音频建议替换或静音",
+  "need_listen": false,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-094843",
+  "dur": 9.22,
+  "muted_sec": 1.68,
+  "muted_ratio": 0.182,
+  "windows": [
+   {
+    "span": [
+     7.32,
+     9.0
+    ],
+    "sec": 1.68,
+    "peak_db": -4.4,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "低",
+  "note": "产品拟声谐波明显(约1kHz滑音)，人声仅后段",
+  "product_sig": [
+   [
+    0.6,
+    7.3,
+    "约800–1200Hz短滑音连发＝产品拟声"
+   ]
+  ],
+  "deleted_sig": [],
+  "audio_after": "A",
+  "use": "去背景音版整条可用：产品滑音0.6–7.3s全保留，人声7.4–8.9s已除",
+  "need_listen": false,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-094848",
+  "dur": 9.24,
+  "muted_sec": 0.78,
+  "muted_ratio": 0.084,
+  "windows": [
+   {
+    "span": [
+     1.18,
+     1.96
+    ],
+    "sec": 0.78,
+    "peak_db": -26.0,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "低",
+  "note": "环境噪声为主",
+  "product_sig": [],
+  "deleted_sig": [],
+  "audio_after": "C",
+  "use": "画面可用；无清晰产品音签名 → 不作发声镜实证",
+  "need_listen": false,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-094852",
+  "dur": 6.04,
+  "muted_sec": 4.8,
+  "muted_ratio": 0.795,
+  "windows": [
+   {
+    "span": [
+     1.16,
+     5.96
+    ],
+    "sec": 4.8,
+    "peak_db": -11.3,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "高·产品签名窗被静音连带删除",
+  "note": "人声占前中段",
+  "product_sig": [
+   [
+    2.9,
+    3.4,
+    "800–3200Hz宽带强瞬态(性质待听)"
+   ],
+   [
+    4.0,
+    4.3,
+    "400–800Hz短瞬态"
+   ]
+  ],
+  "deleted_sig": [
+   [
+    2.9,
+    3.4
+   ],
+   [
+    4.0,
+    4.3
+   ]
+  ],
+  "audio_after": "B",
+  "use": "静音占80%且删掉2.9–3.4s瞬态 → 用仅降噪版；或只取0–1.16s",
+  "need_listen": true,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-094856",
+  "dur": 6.8,
+  "muted_sec": 0,
+  "muted_ratio": 0.0,
+  "windows": [],
+  "risk": "无静音",
+  "note": "ASR时码不可靠(4字/6.18s)，且产品喵叫谐波贯穿→不静音，仅降噪，待火娃听",
+  "product_sig": [
+   [
+    0.0,
+    6.8,
+    "产品喵叫谐波贯穿"
+   ]
+  ],
+  "deleted_sig": [],
+  "audio_after": "B",
+  "use": "仅降噪版（ASR时码不可靠未静音）；产品音保留，待抽听确认残留人声",
+  "need_listen": true,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-102624",
+  "dur": 9.98,
+  "muted_sec": 3.12,
+  "muted_ratio": 0.313,
+  "windows": [
+   {
+    "span": [
+     0.22,
+     1.3
+    ],
+    "sec": 1.08,
+    "peak_db": -12.4,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     7.84,
+     9.88
+    ],
+    "sec": 2.04,
+    "peak_db": -11.1,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "高·产品签名窗被静音连带删除",
+  "note": "",
+  "product_sig": [
+   [
+    0.8,
+    1.2,
+    "400–1600Hz滑音(疑产品)"
+   ],
+   [
+    3.2,
+    3.4,
+    "800–1600Hz短瞬态"
+   ],
+   [
+    4.8,
+    5.0,
+    "短瞬态"
+   ],
+   [
+    6.4,
+    6.6,
+    "短瞬态"
+   ],
+   [
+    7.0,
+    7.2,
+    "短瞬态"
+   ],
+   [
+    8.0,
+    9.0,
+    "谐波梯(与人声重叠,性质待听)"
+   ]
+  ],
+  "deleted_sig": [
+   [
+    0.8,
+    1.2
+   ],
+   [
+    8.0,
+    9.0
+   ]
+  ],
+  "audio_after": "B",
+  "use": "去背景音版只取1.3–7.8s（4处产品瞬态保留）；需头部滑音或8–9s段时用仅降噪版",
+  "need_listen": true,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-102631",
+  "dur": 6.5,
+  "muted_sec": 1.98,
+  "muted_ratio": 0.305,
+  "windows": [
+   {
+    "span": [
+     0.24,
+     2.22
+    ],
+    "sec": 1.98,
+    "peak_db": -9.1,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "低",
+  "note": "商场/游乐区环境",
+  "product_sig": [
+   [
+    0.5,
+    2.1,
+    "谐波梯＝倒计时人声(非产品,被除属预期)"
+   ]
+  ],
+  "deleted_sig": [],
+  "audio_after": "C",
+  "use": "去背景音版画面可用（倒计时已除）；2.2s后无产品音签名 → 不作发声镜",
+  "need_listen": false,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-102635",
+  "dur": 8.26,
+  "muted_sec": 2.64,
+  "muted_ratio": 0.319,
+  "windows": [
+   {
+    "span": [
+     0.16,
+     1.6
+    ],
+    "sec": 1.44,
+    "peak_db": -12.5,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     6.94,
+     8.14
+    ],
+    "sec": 1.2,
+    "peak_db": -19.0,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "低",
+  "note": "",
+  "product_sig": [
+   [
+    4.5,
+    4.8,
+    "低频弱瞬态(产品音弱)"
+   ]
+  ],
+  "deleted_sig": [],
+  "audio_after": "C",
+  "use": "去背景音版画面可用（头尾人声已除）；产品音弱 → 发声镜实证不足",
+  "need_listen": false,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-104932",
+  "dur": 20.34,
+  "muted_sec": 7.68,
+  "muted_ratio": 0.378,
+  "windows": [
+   {
+    "span": [
+     4.98,
+     8.1
+    ],
+    "sec": 3.12,
+    "peak_db": -14.4,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     8.02,
+     12.58
+    ],
+    "sec": 4.56,
+    "peak_db": -8.1,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "高·产品签名窗被静音连带删除",
+  "note": "现场指导人声，商场嘈杂",
+  "product_sig": [
+   [
+    6.5,
+    9.7,
+    "高次谐波梯(与指导人声重叠,性质待听)"
+   ],
+   [
+    16.3,
+    17.9,
+    "3200–4800Hz离散短带＝产品音"
+   ]
+  ],
+  "deleted_sig": [
+   [
+    6.5,
+    9.7
+   ]
+  ],
+  "audio_after": "B",
+  "use": "去背景音版取12.6–20.3s（产品音16.3–17.9s保留）；需6.5–9.7s段时用仅降噪版",
+  "need_listen": true,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-104936",
+  "dur": 15.97,
+  "muted_sec": 0,
+  "muted_ratio": 0.0,
+  "windows": [],
+  "risk": "无静音",
+  "note": "ASR时码不可靠(1字/15.8s)→不静音，仅降噪，待火娃听",
+  "product_sig": [
+   [
+    8.9,
+    9.3,
+    "约800Hz弯曲滑音＝产品拟声"
+   ],
+   [
+    10.2,
+    10.6,
+    "滑音"
+   ],
+   [
+    11.0,
+    11.6,
+    "滑音"
+   ],
+   [
+    12.2,
+    12.6,
+    "滑音"
+   ],
+   [
+    13.8,
+    14.4,
+    "滑音"
+   ]
+  ],
+  "deleted_sig": [],
+  "audio_after": "B",
+  "use": "仅降噪版可用：产品滑音8.9–14.4s保留；频谱未见持续人声结构，待抽听确认",
+  "need_listen": true,
+  "has_denoise_only": true
+ },
+ {
+  "id": "带背景音_20260512-105115",
+  "dur": 13.23,
+  "muted_sec": 8.22,
+  "muted_ratio": 0.621,
+  "windows": [
+   {
+    "span": [
+     0.04,
+     0.58
+    ],
+    "sec": 0.54,
+    "peak_db": -13.7,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     2.44,
+     4.84
+    ],
+    "sec": 2.4,
+    "peak_db": -10.3,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     6.18,
+     6.96
+    ],
+    "sec": 0.78,
+    "peak_db": -10.9,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     8.54,
+     10.28
+    ],
+    "sec": 1.74,
+    "peak_db": -10.1,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   },
+   {
+    "span": [
+     10.22,
+     12.98
+    ],
+    "sec": 2.76,
+    "peak_db": -12.0,
+    "tonal_frames": 0,
+    "tonal_runs": 0,
+    "risk": "低"
+   }
+  ],
+  "risk": "高·产品签名窗被静音连带删除",
+  "note": "现场配置网络对话，人声多",
+  "product_sig": [
+   [
+    0.5,
+    1.0,
+    "约800Hz弯曲滑音＝产品拟声"
+   ],
+   [
+    3.2,
+    4.2,
+    "谐波梯(与'八月份到期'人声重叠,待听)"
+   ],
+   [
+    6.5,
+    6.7,
+    "短瞬态"
+   ],
+   [
+    7.4,
+    7.6,
+    "短瞬态"
+   ]
+  ],
+  "deleted_sig": [
+   [
+    3.2,
+    4.2
+   ]
+  ],
+  "audio_after": "B",
+  "use": "去背景音版可用（0.5–1.0s产品滑音保留、配置网络人声已除）；3.2–4.2s待听",
+  "need_listen": true,
+  "has_denoise_only": true
+ }
+]

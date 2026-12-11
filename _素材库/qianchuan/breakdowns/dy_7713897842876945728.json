@@ -1,0 +1,214 @@
+{
+ "key": "dy:7713897842876945728",
+ "material": {
+  "dedup_key": "dy:7713897842876945728",
+  "material_id": "7713897842876945728",
+  "title": "已驯服 #超大号团子  #团子 #团子毛绒玩具",
+  "url": "https://www.douyin.com/video/7713897842876945728",
+  "author": "铭创优趣",
+  "category": "AI玩具",
+  "duration_sec": 16.0,
+  "likes": 125771,
+  "comments": 2150,
+  "shares": 85546,
+  "play_cnt": 2163143,
+  "ctr": null,
+  "cvr": null,
+  "roi": null,
+  "cost": null,
+  "show_cnt": null,
+  "click_cnt": null,
+  "pay_cnt": null,
+  "rank_pos": 1,
+  "rank_heat": 147757.0,
+  "source": "douyin_billboard_ae",
+  "publish_time": "2026-11-30 17:43:20",
+  "collected_at": "2026-12-08 16:18:59",
+  "last_seen_at": "2026-12-08 16:23:20",
+  "seen_count": 3,
+  "has_goods": 1,
+  "tags": "超大号团子,团子,团子毛绒玩具",
+  "hit_reason": "生态侧榜单:人工判定Walulu相关",
+  "local_video": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_素材库\\qianchuan\\media\\7713897842876945728.mp4",
+  "data_quality": "ctr,cvr,roi",
+  "heat_score": 86.5,
+  "extra_json": "{\"_extra\": {\"dedup_key\": \"dy:7713897842876945728\", \"favorites\": 14951, \"enriched_by\": \"molidata\", \"molidata_collected_at\": \"2026-12-08 16:21\", \"metric_basis\": \"cumulative(MoliData累计)\", \"ae_snapshot_like_cnt\": 120888, \"ae_snapshot_play_cnt\": 2163143, \"transcript_status\": \"有人声(极短口播)\", \"transcript\": \"要个能骑的等我一下。\", \"transcript_note\": \"★16s/点赞12.58万/收藏1.50万/转发8.55万。『已驯服』标题＋一句极短口播，把超大号毛绒当活物驯服的拟人整活；收藏率高＝实用/情绪价值被存档。Walulu可替换为『它记住我了』的驯服→记忆反转\", \"video_proxy_url\": \"https://api.moxiaoliai.cn/media/proxy?src=PXpVTTpMth0XdrLHqhgP44QlJLPD5s94MbSkRHf6QJR36bWG7jz3rRaB35jEiS-JTUgDPTvNGFvhgPi_58tz8uzaPbUQZB28o0BXc0IM0cvCcEtmk7AtmbTWpGn9PIPMpOoizcDSnqqh_NdMjPLZSs_pMQNwS2gaBh6JEBPypRu5qwqtmum8eqeYA44to3QMYo4k9g7MSAZFbVp-AFVgv938RNAyrCcip2fsQBYs6i6Va25_PQWW02h_HmFoAFyFO94U8QOUDJU1bb2Ed4-_MYEu7aoDJN79At0-8D_BO_wuDBCOiT-o4UrM8s1JufxDWg&exp=1797322842&sig=172a1189d2b7f791d0caaec19983ce1d\"}, \"link_checked_at\": \"2026-12-08 19:57:40\", \"link_local\": \"C:\\\\Users\\\\root\\\\WorkBuddy\\\\2026-10-28-13-44-43\\\\video-breakdown\\\\qianchuan\\\\media\\\\7713897842876945728.mp4\", \"link_status\": \"permalink\", \"link_note\": \"抖音公开单视频永久链接，免登录可点，与素材一一对应（ID 与去重键一致）。 原片已本地化：C:\\\\Users\\\\root\\\\WorkBuddy\\\\2026-10-28-13-44-43\\\\video-breakdown\\\\qianchuan\\\\media\\\\7713897842876945728.mp4 ⚠该源播放/点赞为入榜时快照，链接内容可能已更新，指标以采集时点为准。\", \"link_label\": \"公开永久链接\", \"link_scope\": \"单条视频\", \"link_login\": false, \"link_one2one\": true, \"link_locate\": \"\"}"
+ },
+ "video": "media\\7713897842876945728.mp4",
+ "generated_at": "2026-12-08 21:01:01",
+ "asr_source": "whisper-small:C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_素材库\\qianchuan\\breakdowns\\asr\\dy_7713897842876945728.json",
+ "cuts_threshold": 0.36,
+ "duration": 16.1,
+ "cuts": [
+  1.96667,
+  4.66667,
+  14.3667,
+  16.0667
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.0,
+   "text": "叭叭",
+   "speaker": null,
+   "chars": 2
+  },
+  {
+   "start": 2.0,
+   "end": 3.6,
+   "text": "要个能洗的",
+   "speaker": null,
+   "chars": 5
+  },
+  {
+   "start": 3.6,
+   "end": 4.6000000000000005,
+   "text": "等我一下",
+   "speaker": null,
+   "chars": 4
+  }
+ ],
+ "shots": [
+  {
+   "no": 1,
+   "s": 0.0,
+   "e": 1.967,
+   "dur": 1.967,
+   "text": "叭叭",
+   "speaker": null,
+   "func": [
+    "黄金3秒"
+   ]
+  },
+  {
+   "no": 2,
+   "s": 1.967,
+   "e": 4.667,
+   "dur": 2.7,
+   "text": "要个能洗的 等我一下",
+   "speaker": null,
+   "func": [
+    "黄金3秒"
+   ]
+  },
+  {
+   "no": 3,
+   "s": 4.667,
+   "e": 14.367,
+   "dur": 9.7,
+   "text": "",
+   "speaker": null,
+   "func": [
+    "呼吸口"
+   ]
+  },
+  {
+   "no": 4,
+   "s": 14.367,
+   "e": 16.067,
+   "dur": 1.7,
+   "text": "",
+   "speaker": null,
+   "func": [
+    "铺垫/过渡"
+   ]
+  },
+  {
+   "no": 5,
+   "s": 16.067,
+   "e": 16.1,
+   "dur": 0.033,
+   "text": "",
+   "speaker": null,
+   "func": [
+    "铺垫/过渡"
+   ]
+  }
+ ],
+ "metrics": {
+  "total_duration": 16.1,
+  "cut_count": 4,
+  "avg_shot_len": 3.22,
+  "line_count": 3,
+  "total_chars": 11,
+  "avg_speed": 2.39,
+  "chars_per_cut": 2.8,
+  "avg_cuts_per_line": null,
+  "speech_coverage": 0.286,
+  "density_windows": [
+   {
+    "win": "0-10s",
+    "cuts": 2,
+    "avg_shot": 3.33
+   },
+   {
+    "win": "10-20s",
+    "cuts": 2,
+    "avg_shot": 3.33
+   }
+  ],
+  "breathing_shots": [
+   {
+    "s": 4.667,
+    "e": 14.367,
+    "dur": 9.7
+   }
+  ],
+  "short_question_lines": 3,
+  "speaker_alternations": 0,
+  "pingpong_ratio": 1.0
+ },
+ "hook": {
+  "first3s_text": "叭叭 要个能洗的",
+  "types": [
+   {
+    "type": "画面冲击(文本未命中词池)",
+    "hits": []
+   }
+  ],
+  "retain_mechanism": "待人工判读"
+ },
+ "selling": {
+  "selling_points_in_order": [],
+  "sell_shot_density": null,
+  "other_shot_density": 0.311,
+  "trust_markers": []
+ },
+ "cta": {
+  "cta_lines": [],
+  "tail_lines": [],
+  "has_explicit_cta": false
+ },
+ "structure_chain": [
+  {
+   "func": "黄金3秒",
+   "s": 0.0,
+   "e": 4.667
+  }
+ ],
+ "redlines": [],
+ "data_verdict": "投放数据未提供：以下为纯内容分析；补充消耗/CTR/CVR/ROI 后可给出流量成因判断。",
+ "reusable": {
+  "hook_type": "画面冲击(文本未命中词池)",
+  "structure_chain": "黄金3秒",
+  "rhythm_targets": {
+   "avg_shot_len": 3.22,
+   "avg_cuts_per_line": null,
+   "chars_per_cut": 2.8,
+   "avg_speed": 2.39
+  },
+  "pingpong": {
+   "short_lines": 3,
+   "alternations": 0
+  },
+  "breathing_shots": [
+   {
+    "s": 4.667,
+    "e": 14.367,
+    "dur": 9.7
+   }
+  ],
+  "trust_markers": [],
+  "cta_style": "金句收尾/无显性CTA"
+ }
+}

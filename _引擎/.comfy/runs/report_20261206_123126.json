@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "probe",
+  "ok": true,
+  "files": [
+   {
+    "local": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\ai-preview\\units\\probe.mp4",
+    "server_filename": "walulu_probe_00001-audio.mp4",
+    "metadata": {
+     "kind": "video",
+     "width": 1280,
+     "height": 736,
+     "duration": 5.166666666666667,
+     "fps": 24.0,
+     "frame_count": 124
+    }
+   }
+  ],
+  "elapsed": 221.35163187980652,
+  "prompt_id": "872b7b7c-8da8-4cc4-b761-e48c2b35e3f3"
+ }
+]
