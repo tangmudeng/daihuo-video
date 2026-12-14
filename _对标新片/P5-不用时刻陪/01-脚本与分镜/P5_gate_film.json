@@ -115,22 +115,22 @@
  "shots": [
   {
    "no": 1,
-   "duration_sec": 1.7222,
-   "shot_size": "中景双人",
-   "visual": "水管工叔侧身朝妈妈，掌心朝上开口；妈妈右手撑开透明伞倾听、左手自然垂放",
+   "duration_sec": 2.5,
+   "shot_size": "全景双人·固定",
+   "visual": "对标A开场：水管工蹲姿在左墙铬龙头明管处、双手白手套握转管节正在修理，边修边转头朝妈妈开口；妈妈站立右手撑开透明伞、左手持手机于胸前，先低头看手机约0.8s再抬头看他倾听",
    "camera": "固定",
    "voiceover_ids": [
     "L1"
    ],
-   "sfx": "巷景环境声、远车流",
+   "sfx": "巷景环境声、远车流、管节金属轻响",
    "transition": "硬切",
    "gaze": "C2"
   },
   {
    "no": 2,
-   "duration_sec": 1.7222,
-   "shot_size": "近景",
-   "visual": "妈妈眉头微皱坦白疲惫，左手轻摆；叔在画缘点头",
+   "duration_sec": 1.4,
+   "shot_size": "中近景",
+   "visual": "妈妈从手机抬头坦白疲惫、眉头微皱，持手机左手小幅度疲摆；叔画缘蹲姿修管不停",
    "camera": "固定",
    "voiceover_ids": [
     "L2"
@@ -141,9 +141,9 @@
   },
   {
    "no": 3,
-   "duration_sec": 1.7222,
+   "duration_sec": 1.2667,
    "shot_size": "近景",
-   "visual": "妈妈右手稳伞、左手一摊质问；叔接话前倾",
+   "visual": "妈妈不耐质问、持手机左手摊掌；叔画缘前倾接话",
    "camera": "固定",
    "voiceover_ids": [
     "L3"
@@ -154,9 +154,9 @@
   },
   {
    "no": 4,
-   "duration_sec": 1.7222,
-   "shot_size": "中景双人",
-   "visual": "叔抬右手食指温和推荐；妈妈左手半抬怀疑",
+   "duration_sec": 1.625,
+   "shot_size": "近景·蹲高",
+   "visual": "对标B：叔蹲高近景抬右手食指温和推荐；妈妈持手机的左手从右画缘入画于胸高",
    "camera": "固定",
    "voiceover_ids": [
     "L4"
@@ -167,9 +167,9 @@
   },
   {
    "no": 5,
-   "duration_sec": 1.7222,
-   "shot_size": "近景",
-   "visual": "妈妈挑眉反问不信；叔在画缘摊掌",
+   "duration_sec": 1.6667,
+   "shot_size": "全景双人·固定",
+   "visual": "对标C：回全景，叔蹲姿一手扶管节、妈妈持手机左手半抬挑眉反问不信",
    "camera": "固定",
    "voiceover_ids": [
     "L5"
@@ -180,8 +180,8 @@
   },
   {
    "no": 6,
-   "duration_sec": 1.7222,
-   "shot_size": "近景",
+   "duration_sec": 1.875,
+   "shot_size": "近景·蹲高",
    "visual": "叔抛出记忆卖点、眼神笃定；妈妈画缘侧耳",
    "camera": "固定",
    "voiceover_ids": [
@@ -193,9 +193,9 @@
   },
   {
    "no": 7,
-   "duration_sec": 1.7222,
+   "duration_sec": 1.6667,
    "shot_size": "近景",
-   "visual": "妈妈升级质疑、嘴角下压；叔不急着反驳",
+   "visual": "对标D反应镜：妈妈升级质疑、嘴角下压；手机仍在左手胸前",
    "camera": "固定",
    "voiceover_ids": [
     "L7"
@@ -206,9 +206,9 @@
   },
   {
    "no": 8,
-   "duration_sec": 1.7222,
-   "shot_size": "近景",
-   "visual": "叔邀请验证、掌心朝下轻压示意仔细看；妈妈盯住",
+   "duration_sec": 1.7083,
+   "shot_size": "全景双人·固定",
+   "visual": "对标E：回全景，叔蹲姿掌心朝下轻压邀请验证、另手扶管节；妈妈手机放低盯住",
    "camera": "固定",
    "voiceover_ids": [
     "L8"
@@ -219,9 +219,9 @@
   },
   {
    "no": 9,
-   "duration_sec": 1.7222,
+   "duration_sec": 1.7917,
    "shot_size": "近景",
-   "visual": "妈妈催促演示、身体前倾盯着；叔侧身让出巷侧空间（v6：空桌指令，无毛绒无物）",
+   "visual": "妈妈催促演示、身体前倾盯着；叔画缘侧身让出巷侧空间（空景指令：无毛绒无物）",
    "camera": "固定",
    "voiceover_ids": [
     "L9"
@@ -232,10 +232,10 @@
   },
   {
    "no": 10,
-   "duration_sec": 1.4,
-   "shot_size": "实拍微距",
-   "visual": "实拍插入：裸手手背逆毛流刮白猫背→灰尾慢摆卷起（源11补充3[0.10,1.50]，逆摸裁定v3：有人手逆摸即可；黄格桌布）",
-   "camera": "固定侧机位",
+   "duration_sec": 1.4167,
+   "shot_size": "实拍近景",
+   "visual": "实拍插入：掌压头顶→猫头舵机抬起同镜因果（源带背景音_20260512-105115原片[2.6,4.0167]静音，裁定v4 servo成立；木纹隔断＋金属横杆新场景）",
+   "camera": "固定",
    "voiceover_ids": [
     "L10"
    ],
@@ -245,20 +245,20 @@
   },
   {
    "no": 11,
-   "duration_sec": 1.68,
-   "shot_size": "实拍近景",
-   "visual": "实拍插入：白猫机身喇叭真同期声喵叫（源带背景音_20260512-104936[10.2,11.6]仅降噪，产品滑音窗10.2–10.6/11.0–11.6，红沙发）",
+   "duration_sec": 1.6667,
+   "shot_size": "实拍中景",
+   "visual": "实拍插入：白裙成人抱猫膝上、白猫机身喇叭真同期声（源带背景音_20260512-104932去背景音[16.2,17.8667]原速，产品音16.3–17.9离散短带频谱自证；红沙发仅边缘、白裙主导新构图）",
    "camera": "固定",
    "voiceover_ids": [
     "L11"
    ],
-   "sfx": "产品真同期声喵叫（104936仅降噪源音）",
+   "sfx": "产品真同期声（104932去背景音源音）",
    "transition": "硬切",
    "gaze": "none"
   },
   {
    "no": 12,
-   "duration_sec": 1.7222,
+   "duration_sec": 1.7083,
    "shot_size": "产品特写",
    "visual": "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证）",
    "camera": "固定",
@@ -271,9 +271,9 @@
   },
   {
    "no": 13,
-   "duration_sec": 1.7222,
+   "duration_sec": 1.6667,
    "shot_size": "中景双人",
-   "visual": "AI中景：叔摊双掌枚举敞开、再竖一指说边界；妈妈左手扶猫背、右手撑开透明伞、白猫在桌右下",
+   "visual": "对标F→揭示后：叔已站起摊双掌枚举敞开、再竖一指说边界；妈妈手机入袋、左手扶猫背、右手撑开透明伞、白猫在桌右下",
    "camera": "固定",
    "voiceover_ids": [
     "L13a",
@@ -285,9 +285,9 @@
   },
   {
    "no": 14,
-   "duration_sec": 1.7222,
-   "shot_size": "近景",
-   "visual": "妈妈决定行动、嘴角上扬前倾如要去搜",
+   "duration_sec": 1.7917,
+   "shot_size": "中近景",
+   "visual": "对标G反应收束：妈妈决定行动、嘴角上扬前倾如要去搜；叔画缘站姿点头",
    "camera": "固定",
    "voiceover_ids": [
     "L14"
@@ -301,12 +301,12 @@
   [
    "C1",
    "水管工叔",
-   "a Chinese male plumber around 45 (Use R2 to preserve his face and look: weathered friendly round face, short black hair with slight gray at the temples, white safety helmet, blue denim work overalls with shoulder straps over a navy long-sleeve work shirt, white cotton work gloves); his steel pipe wrench is tucked into the bib chest pocket so both hands are free for gestures"
+   "a Chinese male plumber around 45 (Use R2 to preserve his face and look: weathered friendly round face, short black hair with slight gray at the temples, white safety helmet, blue denim work overalls with shoulder straps over a navy long-sleeve work shirt, white cotton work gloves); his steel pipe wrench is tucked into the bib chest pocket; before the product reveal he SQUATS on his heels at the left-wall chrome faucet and exposed pipe, both gloved hands gripping and turning the pipe joint, repairing it while he talks, head turned toward the woman; he stands up only after the cat appears"
   ],
   [
    "C2",
    "妈妈",
-   "a Chinese mother around 32 (Use R1 to preserve her face and look: oval face, gentle tired warmth, long black hair in a low loose ponytail with face-framing strands, soft pink midi dress under a light pink open coat); her right hand holds an OPEN transparent vinyl umbrella (clear canopy, visible metal ribs, black handle) above her head tilted slightly back so her face and mouth stay fully visible; her smartphone is put away in her coat pocket and her left hand is free for small gestures"
+   "a Chinese mother around 32 (Use R1 to preserve her face and look: oval face, gentle tired warmth, long black hair in a low loose ponytail with face-framing strands, soft pink midi dress under a light pink open coat); her right hand holds an OPEN transparent vinyl umbrella (clear canopy, visible metal ribs, black handle) above her head tilted slightly back so her face and mouth stay fully visible; her left hand holds her smartphone at chest height like the benchmark street drama, she glances down at it only in the opening beat and then keeps her eyes on the plumber; small gestures stay around the phone-holding left hand; only in the final street shot the phone is put away in her coat pocket so her left hand can rest on the cat's back"
   ],
   [
    "C3",
@@ -314,7 +314,7 @@
    "the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion)"
   ]
  ],
- "scene": "雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）",
+ "scene": "雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）；U01 构图ref＝同源裁切 SCENE_RAINLANE_wallcrop.png（crop=640:640:0:0 墙面+龙头无地面，MD5 68e962843149c0efe796179961e63e9d，继承12-14 15:00场景裁定lineage派生非新生）",
  "asset_reuse": {
   "ruling": "火娃12-14 15:00 AskUserQuestion答复：仅延用产品锁R3；角色/场景按对标新生（工作流_v2 §9强制反问）",
   "reused": [
@@ -340,7 +340,10 @@
   "v6对标重核纠正（bench_recheck_8f.jpg）：男＝水管工、女＝撑开透明伞＋粉裙＋手机、场景＝雨后居民巷；旧「安全帽叔→骑手R10」误识与「收拢粉折叠伞」自批偏离作废。",
   "v6资产复用裁定（火娃12-14 15:00答复）：仅延用产品锁R3；C1/C2/场景按对标新生R11/R12/SCENE_RAINLANE（gpt-image-2.6-sunburst）；handedness适配见asset_reuse。",
   "v6范围：仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/实拍插入/不调色/无UI全部不变。",
-  "v6 U03教训链：v6a烧字幕带消失但语境具现化非品牌毛绒熊(右下桌上)；v6b空桌指令点名table反召唤回桌(S9熊仍在0.62–0.80H)＋手机入妈手；v6c不提桌/手机只声明巷侧空景＋禁毛绒；若再犯回退v6a+U03_CROP=True等比裁除(v6a熊在0.71H以下)。",
+  "v6 U03教训链：v6a烧字幕带消失但语境具现化非品牌毛绒熊(右下桌上)；v6b空桌指令点名table反召唤回桌(S9熊仍在0.62–0.80H)；v6c不提桌/手机只声明巷侧空景＋禁毛绒＝熊/桌全消、无烧字幕→U03_CROP=False全帧。v6c右缘复制女人侧脸＋领夹麦＝**硬缺陷**（火娃12-14 16:06推翻v6「非硬否决」自批）→v7 FRAME全局仅两人/无路人/无复制人/无领夹麦，重生成自查见缺陷即再重生成。",
+  "v7对标开头密集重核（火娃12-14 16:06指控①②整改）：0–6s 4fps＋全分辨率单帧转录＝A镜固定全景蹲姿双手修管节边修边说、妈先低头看手机再抬头；v6站着说话开场/手机入袋/13切快切结构作废；v7景别时长按A–G链重映射（开场全景2.5s修理breath、B叔近景＋妈手机手入画、C/E全景、D/G反应镜），切点13＝一句一说话人铁律所迫非对标6切照搬。",
+  "v7实拍主动轮换（火娃12-14 16:06 standing指令：不等指定、不复用同批）：S10=105115[2.6,4.0167]原片静音（掌压头顶→猫头抬同镜因果,裁定v4,木纹隔断新场景）；S11=104932去背景音[16.2,17.8667]原速（产品音16.3–17.9频谱自证,白裙抱猫中景新构图）；旧11补充3/104936/15/094843全部排除。",
+  "v7资产继承登记：延用v6已裁定ref集合R11/R12/SCENE_RAINLANE＋R3（出处火娃12-14 15:00答复），本轮不重复反问；handedness按对标修正＝手机左手持握贯穿街剧镜（S13入袋扶猫背）、伞右手不变。",
   "语速10.06字/s（232字/23.05s），单元字数51/50/50/53＋音频单元28，均≤62且≥T×10。",
   "S12记忆＝裁定v3允许的旁白演绎（固定合成声线），标演绎非实证；实证由S10/S11实拍承担。"
  ],

@@ -372,6 +372,16 @@ def run_unit(unit_id, prompt_text, duration, client_id, dry_run=False, seed=None
                 print("  上传参考图 %s -> %s" % (local.name, r.get("name")))
             except Exception as e:
                 print("  [warn] 上传 %s 失败（可能已存在）: %s" % (local.name, e))
+    # v7r6 根因修复：ref_files 覆盖项（如 U01 墙面裁切ref）此前不在上传循环→服务器404→
+    # LoadImage 悬空→执行器静默跳过（0.2s success＋outputs空）。覆盖项必须确保在服务器：
+    for name in (ref_files or {}).values():
+        local = ASSETS / name
+        if local.exists():
+            try:
+                r = upload_image(local)
+                print("  上传覆盖ref %s -> %s" % (local.name, r.get("name")))
+            except Exception as e:
+                print("  [warn] 上传覆盖ref %s 失败: %s" % (local.name, e))
 
     if dry_run:
         print("  [dry-run] 已存档，不提交")
@@ -391,6 +401,12 @@ def run_unit(unit_id, prompt_text, duration, client_id, dry_run=False, seed=None
     rec = r["record"]
     print("  生成完成，用时 %.0fs" % r.get("elapsed", 0))
     files = collect_outputs(rec, unit_id)
+    if not files:
+        # v7r6 实证：服务器偶发 execution_cached＋0.2s success＋outputs 空＝静默假成功；
+        # 必须 fail-loud 让 submit2 报错重试，不得无下载报 DONE。
+        return {"unit": unit_id, "ok": False,
+                "reason": "success but empty outputs (server cached anomaly)",
+                "prompt_id": pid}
     for f in files:
         md = f.get("metadata") or {}
         print("  下载 -> %s  (%sx%s, %ss, %s帧)" % (

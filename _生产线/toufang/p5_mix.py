@@ -1,27 +1,28 @@
 # -*- coding: utf-8 -*-
-"""P5《不用时刻陪》正式混剪 v6：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC（无UI叠画）。
+"""P5《不用时刻陪》正式混剪 v7：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC（无UI叠画）。
 
-v6（火娃12-14 15:00裁定）：仅 U01–U04 视频换对标纠正重生成件（水管工/撑透明伞妈/雨后巷，
-仅延用产品锁R3）；U05 音频/15句口播/时间轴/SRT工艺/实拍插入/不调色/无UI 全部沿用 v5。
-U03_CROP 开关：新 U03 全分辨率复查烧字幕带后定夺（有带→等比crop去带；无带→全帧不crop）。
+v7（火娃12-14 16:06四条指控整改）：U01–U04 换 v7 重生成件（蹲姿修理开场/妈手机beat/
+仅两人无领夹麦）；实拍插入**主动轮换新源**：S10=105115原片[2.6,2.6+ins10]静音、
+S11=104932去背景音[16.2,17.8667]原速（slow≈1.0）；U05 音频/15句口播/时间轴/SRT工艺/
+不调色/无UI 沿用。U03_CROP 开关：v7 新 U03 全分辨率复查烧字幕带后定夺。
 
 口径（分镜脚本§5/§6＋ASR校准节＋火娃12-14请求48四条整改裁定）：
 - 时码＝asr_cal.line_spans 字符级校准（whisper 分段数≠句数，不能按下标对应，P4教训）。
-- 插入刀窗跟随画外实声：S10=U05 L10 实长(≈1.4s)；S11=L11 实长(≈1.68s)，画面源窗[10.2,11.6]
-  以 ≈1.19x 慢放强调产品滑音（slow-mo＝有意强调beat）；总时长≈23.75s、语速≈9.8字/s＝
-  稀疏镜像口径（P4先例5.9字/s、对标5.9字/s；单元内仍≥10字/s）。
+- 插入刀窗跟随画外实声：S10=U05 L10 实长(≈1.4167s)源窗[2.6,2.6+ins10]；S11=L11 实长
+  (≈1.6667s)源窗[16.2,17.8667]**原速 slow≈1.0**（v7 不再慢放）；总时长≈23.75s、
+  语速≈9.8字/s＝稀疏镜像口径（P4先例5.9字/s、对标5.9字/s；单元内仍≥10字/s）。
 - 帧精确 trim 保切点/时长；concat 各段 setsar=1＋aresample=48000/aformat 立体声（P4教训）。
 - **不调色（全局裁定，请求48①）**：AI 与实拍各自保持原生色彩，整条 colorchannelmixer/curves
   移除（推翻我此前"P4专属不扩大"的错误解读；v4 高光保护curve随之作废）。
 - **等比缩放（请求48②）**：U03 去烧字幕带＝crop 顶69% 后 scale=-2:H 等比放大＋crop=W:H 中心裁
   （旧 scale=W:H 非等比致垂直拉伸1.449×脸变长；非分辨率问题）。所有 live 插入 norm 亦等比。
-- **实拍轮换（请求48③）**：S10=11（补充3）[0.10,0.10+ins10] 逆摸段（裁定v3 f1–f5掌尾根→颈）；
-  S11=104936 仅降噪版[10.2,11.6]（产品滑音10.2–10.6/11.0–11.6，频谱确认无持续人声）。
-  两源均未被 P4 成片使用（P4 只用 15/094843）；跨片复用源禁用。
+- **实拍主动轮换（v7，火娃12-14 16:06 standing指令）**：S10=105115原片[2.6,2.6+ins10]静音
+  （掌压头顶→猫头抬同镜因果,裁定v4,木纹隔断新场景）；S11=104932去背景音[16.2,17.8667]
+  （产品音16.3–17.9离散短带频谱自证,白裙抱猫中景新构图）。旧11补充3/104936/15/094843排除。
 - **UI叠画移除（请求48④）**：本片分镜无 app 玩法口播→UI 无叙事动机；中心竖切片亦残字。
   角标四路 overlay 整体移除（角落叠画硬约束仅适用于"有玩法口播"的片，如对标原片）。
-- S10 音＝U05 L10 全句；S11 音＝源同期声[10.2,11.6]＋U05 L11 全句叠铺
-  （产品滑音非语言声，P1镜3先例）；c0 volume=0.40 垫画外下。
+- S10 音＝U05 L10 全句（源音静音）；S11 音＝源同期声[16.2,17.8667]＋U05 L11 全句叠铺
+  （产品音非语言声，P1镜3先例）；c0 volume=0.40 垫画外下。
 - C3 固定声线替换：--voice <mp3/wav> 可选；未提供时保留 H3 U04 原声兜底（待核验项#2）。
 - v4 自审保留修：①amix normalize=0＋limiter（默认减半致S11凹-3dB）②全链路帧精确（单元nb_frames/
   插入round(ins*FPS)/音轨atrim/apad；容器时长双网格曾致跳角1帧+CTA泄漏2帧+音画≤52ms）
@@ -49,12 +50,12 @@ FF = "ffmpeg"
 FPS = 24
 TAG = json.loads((ROOT / "_实拍素材" / "标签.json").read_text(encoding="utf-8"))
 IDX = json.loads((ROOT / "_实拍素材" / "索引.json").read_text(encoding="utf-8"))
-# v5 实拍轮换（请求48③）：P4 成片只用 15/094843，本片换未用源
-LIVE10 = Path(IDX["11（补充3）"]["file"])                    # S10 逆摸（裁定v3 f1–f5），1080x1920
-LIVE36 = Path(TAG["带背景音_20260512-104936"]["file_use"])   # S11 仅降噪版：滑音保留+无持续人声确认
-S10_START = 0.10                   # 逆摸段起（f1掌尾根已入画）
-S11_SRC = (10.2, 11.6)             # 慢放前源窗＝两段完整产品滑音10.2–10.6/11.0–11.6
-CROP36 = (0.10, 0.22, 0.66, 0.52)  # 104936 猫脸+双手接触取景（八帧专扫 f6≈11s 脸正对镜头）
+# v7 实拍主动轮换（火娃12-14 16:06 standing指令：自己找/不复用同批；旧11补充3/104936/15/094843排除）
+LIVE10 = Path(IDX["带背景音_20260512-105115"]["file"])        # S10 原片静音：掌压头顶→猫头抬同镜(裁定v4)，720x1280
+LIVE36 = Path(TAG["带背景音_20260512-104932"]["file_use"])    # S11 去背景音版：产品音16.3–17.9保留+人声已避让
+S10_START = 2.6                    # 掌压头顶段起（刀窗自证 v7_live/s10_win_2.6_4.0.jpg）
+S11_SRC = (16.2, 17.8667)          # 原速源窗＝产品音16.3–17.9离散短带（频谱自证 v7_live/s11_spec）
+CROP36 = None                      # v7 S11 白裙抱猫中景＝全帧取景（猫头+膝上构图完整），不zoom
 # v6：U03 烧字幕带开关——v6c 全分辨率单帧复查＝无烧字幕带＋无毛绒熊→全帧不crop（zoom景别跳记录项消解）
 U03_CROP = False
 
@@ -75,6 +76,12 @@ def crop_expr(c):
 
 
 def unit_file(uid):
+    # v7r6：U01 定稿＝S1 物理裁切派生件（猫生态位出画:crop=636:1130:60:0 仅前2.5s＋
+    # lanczos 等比放大回736×1280；S2/S3 与音轨不动）；raw r6 件留证不用。
+    if uid == "P5-U01":
+        c = UNITS / "P5-U01_crop.mp4"
+        if c.exists():
+            return c
     ex = UNITS / ("%s.mp4" % uid)
     return ex if ex.exists() else sorted(UNITS.glob("%s_*.mp4" % uid))[-1]
 
@@ -153,8 +160,9 @@ def main():
     # S10 逆摸段=[0.10,0.10+ins10]（裁定v3：f1–f5掌尾根→颈＝逆摸；黄格桌布新场景）；全帧不裁
     fc.append("[5:v]trim=start=%.4f:end=%.4f,setpts=PTS-STARTPTS,%s,fps=%d,setsar=1[vb];"
               % (S10_START, S10_START + ins10, norm, FPS))
-    fc.append("[6:v]trim=start=%.3f:end=%.3f,setpts=(PTS-STARTPTS)*%.4f,%s,%s,fps=%d,setsar=1[vc];"
-              % (S11_SRC[0], S11_SRC[1], slow, crop_expr(CROP36), norm, FPS))
+    c36 = (crop_expr(CROP36) + ",") if CROP36 else ""
+    fc.append("[6:v]trim=start=%.3f:end=%.3f,setpts=(PTS-STARTPTS)*%.4f,%s%s,fps=%d,setsar=1[vc];"
+              % (S11_SRC[0], S11_SRC[1], slow, c36, norm, FPS))
     fc.append("[3:v]setpts=PTS-STARTPTS,fps=%d,setsar=1[vd];" % FPS)
     fc.append("[va][vb][vc][vd]concat=n=4:v=1:a=0[vcat];")
     # v5（请求48④）：无 app 玩法口播→UI 无叙事动机，角标四路 overlay 整体移除
@@ -249,8 +257,8 @@ def main():
               frame_grid=dict(units=nf, ins_frames=[fpb, fpc], u04_cuts=f4),
               grade="none(v5全局裁定:AI与实拍各保原生色)",
               ui_overlay=False,
-              live_s10="11（补充3）", live_s10_src=[round(S10_START, 4), round(S10_START + ins10, 4)],
-              live_s11="带背景音_20260512-104936(仅降噪)", live_s11_src=list(S11_SRC),
+              live_s10="带背景音_20260512-105115(原片静音)", live_s10_src=[round(S10_START, 4), round(S10_START + ins10, 4)],
+              live_s11="带背景音_20260512-104932(去背景音)", live_s11_src=list(S11_SRC),
               u03_zoom=("crop顶69%+scale=-2:H+crop=W:H(等比)" if U03_CROP
                         else "none(v6新U03无烧字幕带,全帧)"),
               voice_replaced=bool(voice),

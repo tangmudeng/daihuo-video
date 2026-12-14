@@ -9,15 +9,38 @@ v6 接线裁定（2026-12-14 火娃 15:00 答复＋对标重核纠正，工作�
 - 资产复用强制反问（§9）裁定＝**仅延用产品锁 R3**；C1/C2/场景按对标新生＝
   R11_plumber_turnaround.png / R12_mom_umbrella_turnaround.png / SCENE_RAINLANE_wide.png
   （gpt-image-2.6-sunburst，1536×1024，入库 MD5 与生成件一致）。
-- handedness 适配（prompt 层收敛、不重生成 ref）：R12 伞在右手（同对标）、手机左手→
-  口播期手机入外套袋、左手做手势、右手撑伞（伞面后倾不遮脸）；R11 管钳 ref 握右手→
-  视频里入背带裤胸袋、双手自由做手势。
-- v6 范围：仅 U01–U04 视频重生成（submit2 only）；U05 音频/15 句口播/时间轴/SRT/
-  实拍插入（S10=11补充3[0.10,1.50] / S11=104936[10.2,11.6]仅降噪）/不调色/无UI 全部不变。
-- v5 裁定仍有效：全局不调色；UI 四路 overlay 整层移除（无 app 玩法口播＝无叠画动机）；
-  U03 等比 crop（新 U03 烧字幕带有无待 #56 检查后由 p5_mix U03_CROP 开关决定）。
-- 4 叙事单元×5s×3镜=12镜 ＋ 2 实拍插入(S10≈1.4s / S11≈1.68s慢放强调) = 14镜13切；
-  总≈23.75s（ASR实声定刀窗）。实物产品 65.9% 介入（S10 @15.1875s）作反转手段。
+- handedness（v7 按对标修正，prompt 层收敛、不重生成 ref）：R12 伞右手（同对标）、
+  手机左手持握于胸前贯穿街剧镜（对标妈持手机 beat），仅 S13 入袋扶猫背；R11 管钳入
+  背带裤胸袋、reveal 前蹲姿双手白手套修管节（同对标 A 镜）。
+- v7 范围（火娃 12-14 16:06 四条指控整改）：仅 U01–U04 视频重生成（submit2 only）；
+  U05 音频/15 句口播/时间轴/SRT/不调色/无UI 不变；实拍插入轮换为新源
+  （S10=105115[2.6,4.0167]原片静音 / S11=104932去背景音[16.2,17.8667]原速）。
+- v7 对标开头密集重核（验收/v7_bench/，0–6s 4fps＋全分辨率单帧）：对标 A 镜 0–6.167s
+  ＝**固定全景·水管工蹲姿双手修左墙管节**边修边说，妈妈站立先低头看手机再抬头看他；
+  B 6.167–7.833 叔近景＋妈持手机手右入画；C 7.833–12 全景；D 12–13.9 妈反应近景；
+  E 13.9–15.833 全景；F 15.833–21.233 叔近景；G 21.233–22.9 反应全景。v6「站着说话开场＋
+  手机入袋」作废；v7 蹲姿修理贯穿reveal前全景、手机左手持握贯穿街剧镜（S13 入袋扶猫背）。
+- v7 硬缺陷零自批：U03 v6c 右缘复制女人侧脸＋领夹麦＝硬缺陷（火娃推翻 v6「非硬否决」自批）；
+  FRAME 全局加「仅两人/无路人/无复制人/无领夹麦无可见麦克风」；自查见缺陷即再重生成。
+- v7r4 根因轮：FRAME「leave the bottom fifth clear」＋EMPTY_GROUND 显式要求空地带→流浪猫
+  先验填空生态位（U01 跨 r1/r2/r3 三种子稳定；r3 工具箱占左生态位、猫迁右生态位，且工具箱
+  与 U02/U03 全景空地构成连续性硬缺陷）。r4 删空需求句、改共享 GROUND_PROPS 正向全覆盖
+  占位（叔脚边工具箱＋妈脚边红桶＋中央生态位盘管＋ spare 管节靠墙），U01–U03 同步重生成
+  保道具连续；S5 强化双手拧管节静默（对标 C「仍蹲修」）；U04 保留 r2 件（无地面镜）。
+- v7r5：r4 自查＝U03✓保留；U01✗猫坐盘管上（占位无效,先验锁定单元开场 establishing 全景,
+  U02/U03 中段全景跨轮无猫）→U01 改**膝上中全景地面出画**（U01_ABOVE_KNEES,动作链/时长/
+  固定机位不变,景别偏差登记报火娃）；U02✗全镜丢白安全帽＋S5 蹲位漂巷心→单元级 HELMET_KEEP
+  正向锁＋S5 拉回左墙双手拧墙上管节。U03 保留 r4、U04 保留 r2。r4 U01/U02 备份＝单元/v7r4_backup/。
+- v7r6：r5 U02✓保留（helmet全镜/S5左墙双手/道具连续）；r5 U01✗地面仍入画猫仍在＝根因**铁律②再犯**
+  （U01_ABOVE_KNEES 旧版 "no pavement or ground is visible" 负向点名地面反召唤）。r6＝纯正向
+  取景句（只写画内:膝上/墙面/龙头/窗/天空）＋**同源裁切墙面构图ref** SCENE_RAINLANE_wallcrop
+  （crop=640:640:0:0,地面全出框,继承场景裁定lineage登记派生）双保险,仅重生成 U01。
+  r5 U01 备份＝单元/v7r5_backup/。
+- v5 裁定仍有效：全局不调色；UI 四路 overlay 整层移除（无 app 玩法口播＝无叠画动机）。
+- 4 叙事单元×(2–3镜)=12镜 ＋ 2 实拍插入(S10≈1.4167s / S11≈1.6667s原速) = 14镜13切；
+  切点数与 v6 同因「一句一说话人/同镜双声部必拆」铁律（对标 6 切含同镜换说话人，不可照搬）；
+  景别/时长/动作按对标 A–G 链重映射（开场全景 2.5s 修理 breath）。总≈23.75s。
+  实物产品 65.3% 介入（S10 @15.5s）作反转手段。
 - P5-U05 = 2.8s **音频-only 单元**：S10/S11 两句画外音音轨铺实拍插入，画面丢弃
   （v4 生成件沿用，v6 不重跑；submit2 合并 units.json 时保留旧 U05 条目）。
 - C3 台词（S12）H3 原声仅作兜底，后期替换为**固定合成声线**（声线锚 hibernation_10，
@@ -25,6 +48,7 @@ v6 接线裁定（2026-12-14 火娃 15:00 答复＋对标重核纠正，工作�
 用法: python p5_run.py emit | submit | submit2 [P5-U01,P5-U02,...] | assemble | all
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -53,6 +77,9 @@ ASSETS = ROOT / "_公共资产"
 PLUMBER_LOCAL = ASSETS / "R11_plumber_turnaround.png"   # v6 C1（对标水管工新生）
 MOM_LOCAL = ASSETS / "R12_mom_umbrella_turnaround.png"  # v6 C2（对标撑透明伞妈新生）
 SCENE_LOCAL = ASSETS / "SCENE_RAINLANE_wide.png"        # v6 场景（雨后居民巷新生）
+# v7r6 同源裁切构图ref（仅U01）：墙面＋龙头＋窗＋盆栽顶、地面全出框（crop=640:640:0:0，
+# MD5 68e962843149c0efe796179961e63e9d）；继承火娃12-14 15:00场景裁定 lineage，登记派生非新生。
+SCENE_WALL_LOCAL = ASSETS / "SCENE_RAINLANE_wallcrop.png"
 # R3 产品锁＝comfy_driver 默认 REF_WALULU，唯一延用资产（火娃 12-14 15:00 裁定）
 
 STYLE = ("Handheld smartphone-style live-action vertical 9:16 street drama, "
@@ -63,14 +90,20 @@ MOM = ("a Chinese mother around 32 (Use R1 to preserve her face and look: oval f
        "strands, soft pink midi dress under a light pink open coat); her right hand "
        "holds an OPEN transparent vinyl umbrella (clear canopy, visible metal ribs, "
        "black handle) above her head tilted slightly back so her face and mouth stay "
-       "fully visible; her smartphone is put away in her coat pocket and her left hand "
-       "is free for small gestures")
+       "fully visible; her left hand holds her smartphone at chest height like the "
+       "benchmark street drama, she glances down at it only in the opening beat and "
+       "then keeps her eyes on the plumber; small gestures stay around the phone-holding "
+       "left hand; only in the final street shot the phone is put away in her coat "
+       "pocket so her left hand can rest on the cat's back")
 PLUMBER = ("a Chinese male plumber around 45 (Use R2 to preserve his face and look: "
            "weathered friendly round face, short black hair with slight gray at the "
            "temples, white safety helmet, blue denim work overalls with shoulder straps "
            "over a navy long-sleeve work shirt, white cotton work gloves); his steel "
-           "pipe wrench is tucked into the bib chest pocket so both hands are free for "
-           "gestures")
+           "pipe wrench is tucked into the bib chest pocket; before the product reveal "
+           "he SQUATS on his heels at the left-wall chrome faucet and exposed pipe, "
+           "both gloved hands gripping and turning the pipe joint, repairing it while "
+           "he talks, head turned toward the woman; he stands up only after the cat "
+           "appears")
 STREET_PHOTO = ("in a narrow residential lane just after rain (Use R4 to preserve the "
                 "lane: two-story white-tiled houses, wet reflective asphalt with shallow "
                 "puddles, a chrome water faucet and exposed pipe on the left wall at "
@@ -86,13 +119,41 @@ CAT = ("the white plush cat Walulu (Use R3 to preserve its form: round soft whit
        "button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and "
        "tail may move with small smooth servo motion)")
 FRAME = (" Keep the same people, same clothes and same lane across all shots. Frame "
-         "faces in the upper two thirds and leave the bottom fifth of the frame clear. "
+         "faces in the upper two thirds. "
          "The umbrella canopy stays above and behind her head, never covering her face "
-         "or mouth. Render no text, captions, watermarks. ")
+         "or mouth. Exactly two adults appear in every shot: the plumber and the mother, "
+         "each appearing once; no passers-by, no bystanders, no duplicated or cloned "
+         "people, no extra faces at frame edges. Her coat collar and lapels are plain "
+         "smooth pink fabric with nothing attached; his overall bib and shoulder straps "
+         "are plain denim with nothing clipped on; the umbrella shaft is a single plain "
+         "black rod with only her hand gripping it and a smooth hook handle at its bottom "
+         "end. Render no text, captions, watermarks. ")
+# v7r2 教训：负向句点名 microphone 反召唤领夹麦/伞杆夹麦（铁律②实证：U01妈领口/U02叔背带/U03伞杆/U04妈胸口）；
+# 改纯正向状态描述（ bare lapels / plain denim / plain rod），麦克风名词全删。
+# v7r4 根因：FRAME 旧句 "leave the bottom fifth clear"＋EMPTY_GROUND 显式要求空地带，
+# 模型先验用流浪猫填空生态位（U01 跨 r1/r2/r3 三种子稳定）；r3 工具箱只占左生态位，猫迁右生态位。
+# r4：删空需求句，改共享正向全覆盖占位；同时修 r3 工具箱与 U02/U03 全景空地的连续性硬缺陷
+# （同巷同蹲姿全景必须道具一致）。U04 无地面镜不受影响（保留 r2 件）：
+GROUND_PROPS = (" On the wet pavement below and between them sit his open black metal toolbox "
+                "with wrenches visible inside beside his heel, a red plastic bucket standing "
+                "right beside the woman's shoes, and a coiled black rubber hose lying on the "
+                "pavement between the toolbox and the bucket; two spare silver pipe sections "
+                "lean against the left wall below the faucet. These tools and props fully "
+                "occupy the pavement strip between their feet. ")
+# v7r5：r4 实证猫先验锁定「单元开场 establishing 全景」（U02/U03 中段全景跨轮无猫），
+# 占位道具无效（r4 猫坐盘管上）→唯一剩余杠杆＝地面出画：U01 改膝上中全景（动作链/时长/固定机位不变）。
+# v7r6：r5 失败根因＝本句旧版 "no pavement or ground is visible" 负向点名地面反召唤（铁律②再犯）；
+# 改纯正向＝只写画内有什么（膝上/墙面/龙头/窗/天空），地面名词全删：
+U01_ABOVE_KNEES = (" Every shot of this unit is a thigh-up two-shot against the white-tiled lane "
+                   "wall; the bottom frame edge cuts across their thighs; the background shows "
+                   "only the white-tiled wall, the chrome faucet and pipe, the window and the "
+                   "overcast sky. ")
+# r4 U02 全镜丢白安全帽（角色标识硬缺陷,种子漂移）→单元级正向 helmet 锁定句：
+HELMET_KEEP = " The plumber wears his white safety helmet on his head in every shot of this unit. "
 # v6 U03 教训链：v6a 台词「毛绒」＋「桌面方向」语境具现化非品牌毛绒熊（右下角桌上）；
 # v6b「空桌」指令点名 table 反而召唤回桌子（S9 熊仍在且位置更高 0.62–0.80H）、手机被赶入手。
 # v6c：完全不提桌子/手机，只声明巷侧空景＋禁毛绒（场景状态指令，非 ref 吸引，文本可压）。
-U03_EMPTY = (" The lane side behind and beside them is only empty wet pavement and house "
+U03_EMPTY = (" The lane side behind them is only empty wet pavement and house "
              "walls: no table, no furniture, no plush toys, no stuffed animals. No plush "
              "toys or stuffed animals appear anywhere in this unit. ")
 GUARD = (" No children, no child figures. Ordinary plush toys are treated with respect. "
@@ -131,20 +192,22 @@ def SH(no, dur, size, visual, camera, ids, sfx, gaze):
 
 
 SHOTS = [
-    SH(1, 1.7222, "中景双人", "水管工叔侧身朝妈妈，掌心朝上开口；妈妈右手撑开透明伞倾听、左手自然垂放", "固定", [1], "巷景环境声、远车流", "C2"),
-    SH(2, 1.7222, "近景", "妈妈眉头微皱坦白疲惫，左手轻摆；叔在画缘点头", "固定", [2], "巷景环境声", "C1"),
-    SH(3, 1.7222, "近景", "妈妈右手稳伞、左手一摊质问；叔接话前倾", "固定", [3], "巷景环境声", "C1"),
-    SH(4, 1.7222, "中景双人", "叔抬右手食指温和推荐；妈妈左手半抬怀疑", "固定", [4], "巷景环境声", "C2"),
-    SH(5, 1.7222, "近景", "妈妈挑眉反问不信；叔在画缘摊掌", "固定", [5], "巷景环境声", "C1"),
-    SH(6, 1.7222, "近景", "叔抛出记忆卖点、眼神笃定；妈妈画缘侧耳", "固定", [6], "巷景环境声", "C2"),
-    SH(7, 1.7222, "近景", "妈妈升级质疑、嘴角下压；叔不急着反驳", "固定", [7], "巷景环境声", "C1"),
-    SH(8, 1.7222, "近景", "叔邀请验证、掌心朝下轻压示意仔细看；妈妈盯住", "固定", [8], "巷景环境声", "C2"),
-    SH(9, 1.7222, "近景", "妈妈催促演示、身体前倾盯着；叔侧身让出巷侧空间（v6：空桌指令，无毛绒无物）", "固定", [9], "巷景环境声", "C1"),
-    SH(10, 1.4, "实拍微距", "实拍插入：裸手手背逆毛流刮白猫背→灰尾慢摆卷起（源11补充3[0.10,1.50]，逆摸裁定v3：有人手逆摸即可；黄格桌布）", "固定侧机位", [10], "巷景环境声＋画外音", "none"),
-    SH(11, 1.68, "实拍近景", "实拍插入：白猫机身喇叭真同期声喵叫（源带背景音_20260512-104936[10.2,11.6]仅降噪，产品滑音窗10.2–10.6/11.0–11.6，红沙发）", "固定", [11], "产品真同期声喵叫（104936仅降噪源音）", "none"),
-    SH(12, 1.7222, "产品特写", "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证）", "固定", [12], "固定合成声线（后期替换H3兜底原声）", "none"),
-    SH(13, 1.7222, "中景双人", "AI中景：叔摊双掌枚举敞开、再竖一指说边界；妈妈左手扶猫背、右手撑开透明伞、白猫在桌右下", "固定", ["13a", "13b"], "巷景环境声", "C2"),
-    SH(14, 1.7222, "近景", "妈妈决定行动、嘴角上扬前倾如要去搜", "固定", [14], "巷景环境声、钢琴收束", "camera"),
+    # v7 对标 A–G 链重映射（验收/v7_bench/）：A 开场固定全景蹲姿修理→B 叔近景＋妈手机手入画→
+    # C 全景→D 妈反应近景→E 全景→F 叔近景→G 反应收束。切点数13＝一句一说话人铁律所迫（对标6切含同镜换声部）。
+    SH(1, 2.5, "全景双人·固定", "对标A开场：水管工蹲姿在左墙铬龙头明管处、双手白手套握转管节正在修理，边修边转头朝妈妈开口；妈妈站立右手撑开透明伞、左手持手机于胸前，先低头看手机约0.8s再抬头看他倾听", "固定", [1], "巷景环境声、远车流、管节金属轻响", "C2"),
+    SH(2, 1.4, "中近景", "妈妈从手机抬头坦白疲惫、眉头微皱，持手机左手小幅度疲摆；叔画缘蹲姿修管不停", "固定", [2], "巷景环境声", "C1"),
+    SH(3, 1.2667, "近景", "妈妈不耐质问、持手机左手摊掌；叔画缘前倾接话", "固定", [3], "巷景环境声", "C1"),
+    SH(4, 1.625, "近景·蹲高", "对标B：叔蹲高近景抬右手食指温和推荐；妈妈持手机的左手从右画缘入画于胸高", "固定", [4], "巷景环境声", "C2"),
+    SH(5, 1.6667, "全景双人·固定", "对标C：回全景，叔蹲姿一手扶管节、妈妈持手机左手半抬挑眉反问不信", "固定", [5], "巷景环境声", "C1"),
+    SH(6, 1.875, "近景·蹲高", "叔抛出记忆卖点、眼神笃定；妈妈画缘侧耳", "固定", [6], "巷景环境声", "C2"),
+    SH(7, 1.6667, "近景", "对标D反应镜：妈妈升级质疑、嘴角下压；手机仍在左手胸前", "固定", [7], "巷景环境声", "C1"),
+    SH(8, 1.7083, "全景双人·固定", "对标E：回全景，叔蹲姿掌心朝下轻压邀请验证、另手扶管节；妈妈手机放低盯住", "固定", [8], "巷景环境声", "C2"),
+    SH(9, 1.7917, "近景", "妈妈催促演示、身体前倾盯着；叔画缘侧身让出巷侧空间（空景指令：无毛绒无物）", "固定", [9], "巷景环境声", "C1"),
+    SH(10, 1.4167, "实拍近景", "实拍插入：掌压头顶→猫头舵机抬起同镜因果（源带背景音_20260512-105115原片[2.6,4.0167]静音，裁定v4 servo成立；木纹隔断＋金属横杆新场景）", "固定", [10], "巷景环境声＋画外音", "none"),
+    SH(11, 1.6667, "实拍中景", "实拍插入：白裙成人抱猫膝上、白猫机身喇叭真同期声（源带背景音_20260512-104932去背景音[16.2,17.8667]原速，产品音16.3–17.9离散短带频谱自证；红沙发仅边缘、白裙主导新构图）", "固定", [11], "产品真同期声（104932去背景音源音）", "none"),
+    SH(12, 1.7083, "产品特写", "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证）", "固定", [12], "固定合成声线（后期替换H3兜底原声）", "none"),
+    SH(13, 1.6667, "中景双人", "对标F→揭示后：叔已站起摊双掌枚举敞开、再竖一指说边界；妈妈手机入袋、左手扶猫背、右手撑开透明伞、白猫在桌右下", "固定", ["13a", "13b"], "巷景环境声", "C2"),
+    SH(14, 1.7917, "中近景", "对标G反应收束：妈妈决定行动、嘴角上扬前倾如要去搜；叔画缘站姿点头", "固定", [14], "巷景环境声、钢琴收束", "camera"),
 ]
 
 LINES = [dict(id=("L%s" % k), speaker=SPK[k], address=("camera" if k == 14 else ("C3" if k == 12 else ("C2" if SPK[k] == "C1" else "C1"))),
@@ -162,7 +225,9 @@ FILM_P5 = dict(
     key="P5", name="不用时刻陪", dur=23.7467, ratio="9:16", platform="douyin",
     model="minimax-h3", lines=LINES, shots=SHOTS,
     chars=[("C1", "水管工叔", PLUMBER), ("C2", "妈妈", MOM), ("C3", "瓦露露", CAT)],
-    scene="雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）",
+    scene="雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）；"
+          "U01 构图ref＝同源裁切 SCENE_RAINLANE_wallcrop.png（crop=640:640:0:0 墙面+龙头无地面，"
+          "MD5 68e962843149c0efe796179961e63e9d，继承12-14 15:00场景裁定lineage派生非新生）",
     asset_reuse=ASSET_REUSE,
     bench=["番茄小说·不用一集一集往下滑·街头问答录屏(20261214115452)"],
     formula="否定默认动作钩子 → 麻烦具象 → 问答乒乓球 → 65.9%实物介入反转(双实拍实证) → 记忆演绎 → 边界 → 行动CTA",
@@ -173,7 +238,10 @@ FILM_P5 = dict(
         "v6对标重核纠正（bench_recheck_8f.jpg）：男＝水管工、女＝撑开透明伞＋粉裙＋手机、场景＝雨后居民巷；旧「安全帽叔→骑手R10」误识与「收拢粉折叠伞」自批偏离作废。",
         "v6资产复用裁定（火娃12-14 15:00答复）：仅延用产品锁R3；C1/C2/场景按对标新生R11/R12/SCENE_RAINLANE（gpt-image-2.6-sunburst）；handedness适配见asset_reuse。",
         "v6范围：仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/实拍插入/不调色/无UI全部不变。",
-        "v6 U03教训链：v6a烧字幕带消失但语境具现化非品牌毛绒熊(右下桌上)；v6b空桌指令点名table反召唤回桌(S9熊仍在0.62–0.80H)；v6c不提桌/手机只声明巷侧空景＋禁毛绒＝熊/桌全消、无烧字幕→定稿v6c、U03_CROP=False全帧(zoom景别跳消解)。v6c轻微偏差记录：右缘路人侧脸/领夹麦/手机左手持握(仅U03，街头写实元素，非硬否决)。",
+        "v6 U03教训链：v6a烧字幕带消失但语境具现化非品牌毛绒熊(右下桌上)；v6b空桌指令点名table反召唤回桌(S9熊仍在0.62–0.80H)；v6c不提桌/手机只声明巷侧空景＋禁毛绒＝熊/桌全消、无烧字幕→U03_CROP=False全帧。v6c右缘复制女人侧脸＋领夹麦＝**硬缺陷**（火娃12-14 16:06推翻v6「非硬否决」自批）→v7 FRAME全局仅两人/无路人/无复制人/无领夹麦，重生成自查见缺陷即再重生成。",
+        "v7对标开头密集重核（火娃12-14 16:06指控①②整改）：0–6s 4fps＋全分辨率单帧转录＝A镜固定全景蹲姿双手修管节边修边说、妈先低头看手机再抬头；v6站着说话开场/手机入袋/13切快切结构作废；v7景别时长按A–G链重映射（开场全景2.5s修理breath、B叔近景＋妈手机手入画、C/E全景、D/G反应镜），切点13＝一句一说话人铁律所迫非对标6切照搬。",
+        "v7实拍主动轮换（火娃12-14 16:06 standing指令：不等指定、不复用同批）：S10=105115[2.6,4.0167]原片静音（掌压头顶→猫头抬同镜因果,裁定v4,木纹隔断新场景）；S11=104932去背景音[16.2,17.8667]原速（产品音16.3–17.9频谱自证,白裙抱猫中景新构图）；旧11补充3/104936/15/094843全部排除。",
+        "v7资产继承登记：延用v6已裁定ref集合R11/R12/SCENE_RAINLANE＋R3（出处火娃12-14 15:00答复），本轮不重复反问；handedness按对标修正＝手机左手持握贯穿街剧镜（S13入袋扶猫背）、伞右手不变。",
         "语速10.06字/s（232字/23.05s），单元字数51/50/50/53＋音频单元28，均≤62且≥T×10。",
         "S12记忆＝裁定v3允许的旁白演绎（固定合成声线），标演绎非实证；实证由S10/S11实拍承担。",
     ],
@@ -229,34 +297,52 @@ def spk(i, who, off=False):
 
 def build_units(mom_name, plumber_name, scene_name):
     us = []
-    # U1 镜1-3 无产品
+    # U1 镜1-3 无产品（v7：对标A开场蹲姿修理全景2.5s＋妈手机低头→抬头 beat）
     s = [
-        shot(1, None, "Medium two-shot, %s and %s %s; the plumber turns toward the woman, %s; "
-                      "the woman listens, her right hand keeping the open transparent umbrella "
-                      "steady above her head, her left hand relaxed at her side."
+        shot(1, None, "Static medium-wide two-shot framed from the thighs up at the squatting "
+                      "plumber's chest height, the white-tiled lane wall and chrome faucet "
+                      "filling the background, %s and %s %s; the plumber SQUATS on his heels at "
+                      "the left-wall chrome faucet and exposed pipe, both white-gloved hands "
+                      "gripping and turning the pipe joint, actively repairing it while he "
+                      "turns his head toward the woman and speaks, %s; the woman stands at "
+                      "right, her right hand keeping the open transparent umbrella steady "
+                      "above her head, her left hand holding her smartphone at chest height; "
+                      "she glances down at the phone for the first beat, then looks up at "
+                      "the plumber and listens, silent."
              % (PLUMBER, MOM, STREET_PHOTO, spk(1, "plumber"))),
-        shot(2, 1.667, "Close view of the woman, tired confession, %s, her left hand making a "
-                       "small weary gesture; the plumber nods at frame edge." % spk(2, "woman")),
-        shot(3, 3.333, "Close view of the woman, impatient challenge, %s, her left hand opening "
-                       "in a questioning gesture while her right hand keeps the umbrella steady; "
-                       "the plumber leans in to answer." % spk(3, "woman")),
+        shot(2, 2.5, "Medium close view of the woman, tired confession, %s, she lifts her eyes "
+                     "from the phone in her left hand, her phone-holding left hand making a "
+                     "small weary gesture; the plumber keeps squatting and working the pipe "
+                     "joint at frame edge, silent." % spk(2, "woman")),
+        shot(3, 3.9, "Close view of the woman, impatient challenge, %s, her phone-holding left "
+                     "hand opening palm-up in a questioning gesture while her right hand keeps "
+                     "the umbrella steady; the plumber leans in at frame edge to answer, silent."
+             % spk(3, "woman")),
     ]
     us.append(dict(unit_id="P5-U01", duration=5.0, refs=["R1", "R2", "R4"],
-                   ref_files={"R1": mom_name, "R2": plumber_name, "R4": scene_name},
+                   ref_files={"R1": mom_name, "R2": plumber_name,
+                              "R4": SCENE_WALL_LOCAL.name},  # v7r6 墙面裁切构图ref
                    spoken=[L[i] for i in (1, 2, 3)],
                    prompt=unit_prompt(s, ["(S1) plumber male warm assured", "(S2) woman tired",
                                           "(S3) woman impatient"],
                                       "the plumber says (S1) \"%s\", the woman says (S2) \"%s\", "
-                                      "(S3) \"%s\"" % (L[1], L[2], L[3]))))
-    # U2 镜4-6 无产品（方案口头命名）
+                                      "(S3) \"%s\"" % (L[1], L[2], L[3]),
+                                      frame=FRAME + U01_ABOVE_KNEES + HELMET_KEEP)))
+    # U2 镜4-6 无产品（v7：对标B叔近景＋妈手机手右入画→C全景→叔近景）
     s = [
-        shot(4, None, "Medium two-shot %s; the plumber raises one index finger, gentle "
-                      "recommendation, %s; the woman half-raises her left hand, doubtful."
+        shot(4, None, "Close view of the plumber at his squatting height, the lane wall behind "
+                      "him, %s; he raises one index finger, gentle recommendation, %s; the "
+                      "woman's left hand holding her smartphone enters from the right frame "
+                      "edge at chest height, she stays silent."
              % (STREET_TEXT, spk(4, "plumber"))),
-        shot(5, 1.667, "Close view of the woman, skeptical question, %s; the plumber opens a "
-                       "palm at frame edge." % spk(5, "woman")),
-        shot(6, 3.333, "Close view of the plumber, assured selling point, %s; the woman tilts "
-                       "her ear at frame edge." % spk(6, "plumber")),
+        shot(5, 1.625, "Wide static two-shot %s; the plumber keeps squatting close against the "
+                       "left wall, both white-gloved hands gripping and turning the chrome "
+                       "pipe joint mounted on the left wall, actively repairing, silent; "
+                       "the woman stands with the open transparent "
+                       "umbrella, skeptical question, %s, her phone-holding left hand "
+                       "half-raised, doubtful." % (STREET_TEXT, spk(5, "woman"))),
+        shot(6, 3.2917, "Close view of the plumber at squatting height, assured selling point, "
+                        "%s; the woman tilts her ear at frame edge, silent." % spk(6, "plumber")),
     ]
     us.append(dict(unit_id="P5-U02", duration=5.0, refs=["R1", "R2", "R4"],
                    ref_files={"R1": mom_name, "R2": plumber_name, "R4": scene_name},
@@ -264,15 +350,20 @@ def build_units(mom_name, plumber_name, scene_name):
                    prompt=unit_prompt(s, ["(S4) plumber male gentle", "(S5) woman skeptical",
                                           "(S6) plumber male assured"],
                                       "the plumber says (S4) \"%s\", the woman asks (S5) \"%s\", "
-                                      "the plumber says (S6) \"%s\"" % (L[4], L[5], L[6]))))
-    # U3 镜7-9 无产品（质疑升级→邀请验证）
+                                      "the plumber says (S6) \"%s\"" % (L[4], L[5], L[6]),
+                                      frame=FRAME + GROUND_PROPS + HELMET_KEEP)))
+    # U3 镜7-9 无产品（v7：对标D妈反应近景→E全景邀请→妈催促近景；仅两人无路人无领夹麦）
     s = [
-        shot(7, None, "Close view of the woman, escalating doubt, %s; the plumber stays calm "
-                      "at frame edge." % spk(7, "woman")),
-        shot(8, 1.667, "Close view of the plumber, inviting proof, palm pressing down gently, "
-                       "%s; the woman stares." % spk(8, "plumber")),
-        shot(9, 3.333, "Close view of the woman, urging the demo, leaning forward, %s; the "
-                       "plumber steps aside, leaving the lane side open." % spk(9, "woman")),
+        shot(7, None, "Close view of the woman, escalating doubt, %s, the smartphone still in "
+                      "her left hand at chest height; the plumber stays calm at frame edge, "
+                      "silent." % spk(7, "woman")),
+        shot(8, 1.6667, "Wide static two-shot %s; the plumber squats at the left-wall pipe, "
+                        "inviting proof, his free palm pressing down gently while the other "
+                        "gloved hand rests on the pipe joint, %s; the woman lowers her phone "
+                        "and stares, silent." % (STREET_TEXT, spk(8, "plumber"))),
+        shot(9, 3.375, "Close view of the woman, urging the demo, leaning forward, %s; the "
+                       "plumber steps aside at frame edge, leaving the lane side open, silent."
+             % spk(9, "woman")),
     ]
     us.append(dict(unit_id="P5-U03", duration=5.0, refs=["R1", "R2", "R4"],
                    ref_files={"R1": mom_name, "R2": plumber_name, "R4": scene_name},
@@ -281,7 +372,7 @@ def build_units(mom_name, plumber_name, scene_name):
                                           "(S9) woman urging"],
                                       "the woman says (S7) \"%s\", the plumber says (S8) \"%s\", "
                                       "the woman says (S9) \"%s\"" % (L[7], L[8], L[9]),
-                                      frame=FRAME + U03_EMPTY)))
+                                      frame=FRAME + U03_EMPTY + GROUND_PROPS)))
     # U4 镜12-14 产品登场；不喂街景照（v5：无角标，左上不留空）
     s = [
         shot(12, None, "Close-up of %s alone on a small pale wood table, the after-rain lane "
@@ -291,15 +382,18 @@ def build_units(mom_name, plumber_name, scene_name):
                        "staying soft and closed without any mouth movement: Mandarin line (S12) "
                        "\"%s\"."
              % (CAT, L[12])),
-        shot(13, 1.667, "Medium two-shot %s; the plumber opens both palms enumerating, his lips "
-                        "moving clearly in sync with the Mandarin line (S13a) \"%s\", then "
-                        "raises one finger for the boundary, (S13b) \"%s\"; the woman's left "
-                        "hand rests on the cat's back at the lower right, her right hand "
-                        "keeping the open transparent umbrella steady."
+        shot(13, 1.7083, "Medium two-shot %s; the plumber now STANDS beside the small pale wood "
+                         "table, his repair finished, he opens both palms enumerating, his lips "
+                         "moving clearly in sync with the Mandarin line (S13a) \"%s\", then "
+                         "raises one finger for the boundary, (S13b) \"%s\"; the woman's "
+                         "smartphone is put away in her coat pocket, her left hand rests on "
+                         "the cat's back at the lower right, her right hand keeping the open "
+                         "transparent umbrella steady."
              % (STREET_TEXT, L["13a"], L["13b"])),
-        shot(14, 3.333, "Close view of the woman, delighted then decided, %s, reaching "
+        shot(14, 3.375, "Medium close view of the woman, delighted then decided, %s, reaching "
                         "slightly forward as if to go search, her right hand keeping the open "
-                        "transparent umbrella steady." % spk(14, "woman")),
+                        "transparent umbrella steady; the plumber stands nodding at frame "
+                        "edge, silent." % spk(14, "woman")),
     ]
     us.append(dict(unit_id="P5-U04", duration=5.0, refs=["R1", "R2", "R3"],
                    ref_files={"R1": mom_name, "R2": plumber_name},
@@ -383,7 +477,7 @@ def form_a():
     return "\n".join([
         "【任务】生成一条 23.75 秒竖屏 9:16 带货短视频，投放抖音千川，目标模型 MiniMax H3。",
         "【场景/背景】雨后居民巷：两层白瓷砖民居、湿反光沥青浅水洼、左墙腰高铬水龙头与明管、墙脚盆栽、右墙绿藤、巷道纵深虚化；阴天柔和漫射光。",
-        "【人物角色】C1 水管工叔＝白安全帽蓝牛仔背带工装藏青长袖工衫白手套、管钳入胸袋双手自由；C2 妈妈＝鹅蛋脸低松马尾碎发、粉连衣裙浅粉开襟外套、右手撑开透明伞（伞面后倾不遮脸）、手机入袋左手手势；C3 瓦露露＝白绒灰眼斑灰尾粉鼻黑纽扣眼、面部闭合、头尾小幅舵机。",
+        "【人物角色】C1 水管工叔＝白安全帽蓝牛仔背带工装藏青长袖工衫白手套、管钳入胸袋、reveal前蹲姿双手修左墙管节边修边说、揭示后站起；C2 妈妈＝鹅蛋脸低松马尾碎发、粉连衣裙浅粉开襟外套、右手撑开透明伞（伞面后倾不遮脸）、左手持手机于胸前（开场先低头看手机再抬头）、仅末段街剧镜手机入袋扶猫背；C3 瓦露露＝白绒灰眼斑灰尾粉鼻黑纽扣眼、面部闭合、头尾小幅舵机。每镜仅两人、无路人无复制人、无领夹麦无可见麦克风。",
         "【口播文案】共 %d 句标签，只有引号内的字要念" % len(LINES),
         *lines,
         "【分镜拆解】", *shots,
@@ -409,7 +503,7 @@ def form_b():
         asset_reuse=ASSET_REUSE,
         grade="none（v5全局裁定不调色）",
         ui_overlay=False,
-        v6_scope="仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/实拍插入/不调色/无UI不变",
+        v7_scope="仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/不调色/无UI不变；实拍插入轮换新源",
         voiceover=[dict(id=l["id"], speaker=l["speaker"], address=l["address"],
                         text=l["text"], mood=l["mood"]) for l in LINES],
         shots=[dict(no=s["no"], duration_sec=s["duration_sec"], shot_size=s["shot_size"],
@@ -417,10 +511,12 @@ def form_b():
                     voiceover_ids=s["voiceover_ids"], sfx=s["sfx"],
                     transition="cut", gaze=s["gaze"])
                for s in SHOTS],
-        inserts=[dict(shot=10, sid="11（补充3）", window=[0.10, 1.50],
-                      audio="U05画外音＋环境", note="逆摸f1–f5掌尾根→颈、黄格桌布、1080×1920"),
-                 dict(shot=11, sid="带背景音_20260512-104936", window=[10.2, 11.6],
-                      audio="真同期声仅降噪", note="滑音窗10.2–10.6/11.0–11.6、红沙发、慢放1.194")],
+        inserts=[dict(shot=10, sid="带背景音_20260512-105115", window=[2.6, 4.0167],
+                      audio="U05画外音＋环境（源音静音）",
+                      note="v7轮换：掌压头顶f2–f4→猫头抬起f1→f3同镜因果(裁定v4)、木纹隔断新场景、720×1280无闸门"),
+                 dict(shot=11, sid="带背景音_20260512-104932", window=[16.2, 17.8667],
+                      audio="真同期声去背景音版原速",
+                      note="v7轮换：产品音16.3–17.9离散短带频谱自证、白裙抱猫膝上中景新构图、slow≈1.0")],
         ruling_overrides=FILM_P5["ruling_overrides"],
         negative_prompt="画面撕裂、人物变形、多手多指、文字乱码",
     )
@@ -483,6 +579,7 @@ def cmd_submit2(only=("P5-U01", "P5-U02", "P5-U03", "P5-U04")):
         if u["unit_id"] not in only:
             continue
         r = D.run_unit(u["unit_id"], u["prompt"], u["duration"], uuid.uuid4().hex,
+                       seed=(int(os.environ["P5_SEED"]) if os.environ.get("P5_SEED") else None),
                        refs=u["refs"], ref_files=u["ref_files"])
         if not (r or {}).get("ok"):
             raise SystemExit("单元 %s 失败：%s" % (u["unit_id"], (r or {}).get("reason")))
