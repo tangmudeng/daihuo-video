@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""P5《不用时刻陪》正式混剪 v5：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC（无UI叠画）。
+"""P5《不用时刻陪》正式混剪 v6：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC（无UI叠画）。
+
+v6（火娃12-14 15:00裁定）：仅 U01–U04 视频换对标纠正重生成件（水管工/撑透明伞妈/雨后巷，
+仅延用产品锁R3）；U05 音频/15句口播/时间轴/SRT工艺/实拍插入/不调色/无UI 全部沿用 v5。
+U03_CROP 开关：新 U03 全分辨率复查烧字幕带后定夺（有带→等比crop去带；无带→全帧不crop）。
 
 口径（分镜脚本§5/§6＋ASR校准节＋火娃12-14请求48四条整改裁定）：
 - 时码＝asr_cal.line_spans 字符级校准（whisper 分段数≠句数，不能按下标对应，P4教训）。
@@ -51,6 +55,8 @@ LIVE36 = Path(TAG["带背景音_20260512-104936"]["file_use"])   # S11 仅降噪
 S10_START = 0.10                   # 逆摸段起（f1掌尾根已入画）
 S11_SRC = (10.2, 11.6)             # 慢放前源窗＝两段完整产品滑音10.2–10.6/11.0–11.6
 CROP36 = (0.10, 0.22, 0.66, 0.52)  # 104936 猫脸+双手接触取景（八帧专扫 f6≈11s 脸正对镜头）
+# v6：U03 烧字幕带开关——v6c 全分辨率单帧复查＝无烧字幕带＋无毛绒熊→全帧不crop（zoom景别跳记录项消解）
+U03_CROP = False
 
 
 def run(cmd):
@@ -135,9 +141,13 @@ def main():
 
     fc = []
     # 视频段：A=U01-03(原生色) B=11补充3插入 C=104936插入(慢放) D=U04(原生色)
-    # U03 烧录字幕带 y≈0.70–0.75H（全分辨率实测）→ crop 去带＋**等比** zoom 回原尺寸
+    # U03 烧录字幕带 y≈0.70–0.75H（v4/v5 全分辨率实测）→ crop 去带＋**等比** zoom 回原尺寸
     # （v5 请求48②：旧 scale=W:H 非等比致垂直拉伸1.449×；改 scale=-2:H＋crop=W:H 中心裁）
-    fc.append("[2:v]crop=iw:ih*0.69:0:0,scale=-2:%d,crop=%d:%d,setsar=1[v2f];" % (H, W, H))
+    # v6：新 U03 重生成后全分辨率复查（#56）→ U03_CROP 开关定夺去留
+    if U03_CROP:
+        fc.append("[2:v]crop=iw:ih*0.69:0:0,scale=-2:%d,crop=%d:%d,setsar=1[v2f];" % (H, W, H))
+    else:
+        fc.append("[2:v]setsar=1[v2f];")
     fc.append("[0:v][1:v][v2f]concat=n=3:v=1:a=0,setpts=PTS-STARTPTS,fps=%d,setsar=1[va];"
               % FPS)
     # S10 逆摸段=[0.10,0.10+ins10]（裁定v3：f1–f5掌尾根→颈＝逆摸；黄格桌布新场景）；全帧不裁
@@ -241,7 +251,8 @@ def main():
               ui_overlay=False,
               live_s10="11（补充3）", live_s10_src=[round(S10_START, 4), round(S10_START + ins10, 4)],
               live_s11="带背景音_20260512-104936(仅降噪)", live_s11_src=list(S11_SRC),
-              u03_zoom="crop顶69%+scale=-2:H+crop=W:H(等比)",
+              u03_zoom=("crop顶69%+scale=-2:H+crop=W:H(等比)" if U03_CROP
+                        else "none(v6新U03无烧字幕带,全帧)"),
               voice_replaced=bool(voice),
               cuts_measured=len(c20), cuts_soft=len(c08), cut_times=c20,
               mp4=str(out), srt=str(sp), checks=checks)

@@ -4,50 +4,26 @@
  "video_model": "minimax-h3",
  "total_duration_sec": 23.7467,
  "aspect_ratio": "9:16",
- "chars_per_sec": 10.07,
+ "chars_per_sec": 9.77,
  "voiceover_chars": 232,
  "benchmark_type": "Ⅱ类·非同行（番茄小说街头问答）",
- "ui_overlay": {
-  "mode": "corner_pip_not_fullscreen",
-  "window": [
-   0.05,
-   0.05,
-   0.2,
-   0.6
+ "scene": "雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）",
+ "asset_reuse": {
+  "ruling": "火娃12-14 15:00 AskUserQuestion答复：仅延用产品锁R3；角色/场景按对标新生（工作流_v2 §9强制反问）",
+  "reused": [
+   "R3_walulu_turnaround.jpg（产品锁，默认跨片延用）"
   ],
-  "on": [
-   15.1875,
-   21.3625
-  ],
-  "source": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_实拍素材\\原始\\UI录屏.mp4",
-  "crop": "334:1747:378:86",
-  "scale": "147:768",
-  "overlay_xy": [
-   37,
-   64
-  ],
-  "border": "white 2px",
-  "grade": "保真不调色",
-  "segments": [
-   {
-    "shot": 10,
-    "src": "[2.0,3.4]"
-   },
-   {
-    "shot": 11,
-    "src": "[3.4,5.08]"
-   },
-   {
-    "shot": 12,
-    "src": "[6.0,7.64]"
-   },
-   {
-    "shot": 13,
-    "src": "[8.0,9.8]"
-   }
-  ],
-  "ruling": "火娃12-14：角落叠画证据层、非全屏独立镜头"
+  "new": {
+   "C1": "R11_plumber_turnaround.png",
+   "C2": "R12_mom_umbrella_turnaround.png",
+   "scene": "SCENE_RAINLANE_wide.png"
+  },
+  "model": "gpt-image-2.6-sunburst",
+  "handedness": "R12伞右手/手机左手→口播期手机入袋左手手势；R11管钳入胸袋双手自由（prompt层收敛不重生成）"
  },
+ "grade": "none（v5全局裁定不调色）",
+ "ui_overlay": false,
+ "v6_scope": "仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/实拍插入/不调色/无UI不变",
  "voiceover": [
   {
    "id": "L1",
@@ -160,12 +136,12 @@
    "no": 1,
    "duration_sec": 1.7222,
    "shot_size": "中景双人",
-   "visual": "骑手叔侧身朝妈妈，掌心朝上开口；妈妈收拢粉伞垂在身侧倾听",
+   "visual": "水管工叔侧身朝妈妈，掌心朝上开口；妈妈右手撑开透明伞倾听、左手自然垂放",
    "camera": "固定",
    "voiceover_ids": [
     "L1"
    ],
-   "sfx": "街景环境声、远车流",
+   "sfx": "巷景环境声、远车流",
    "transition": "cut",
    "gaze": "C2"
   },
@@ -173,12 +149,12 @@
    "no": 2,
    "duration_sec": 1.7222,
    "shot_size": "近景",
-   "visual": "妈妈眉头微皱坦白疲惫，右手轻摆；叔在画缘点头",
+   "visual": "妈妈眉头微皱坦白疲惫，左手轻摆；叔在画缘点头",
    "camera": "固定",
    "voiceover_ids": [
     "L2"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C1"
   },
@@ -186,12 +162,12 @@
    "no": 3,
    "duration_sec": 1.7222,
    "shot_size": "近景",
-   "visual": "妈妈把伞换到左肘、右手一摊质问；叔接话前倾",
+   "visual": "妈妈右手稳伞、左手一摊质问；叔接话前倾",
    "camera": "固定",
    "voiceover_ids": [
     "L3"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C1"
   },
@@ -199,12 +175,12 @@
    "no": 4,
    "duration_sec": 1.7222,
    "shot_size": "中景双人",
-   "visual": "叔抬右手食指温和推荐；妈妈抱臂怀疑",
+   "visual": "叔抬右手食指温和推荐；妈妈左手半抬怀疑",
    "camera": "固定",
    "voiceover_ids": [
     "L4"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C2"
   },
@@ -217,7 +193,7 @@
    "voiceover_ids": [
     "L5"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C1"
   },
@@ -230,7 +206,7 @@
    "voiceover_ids": [
     "L6"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C2"
   },
@@ -243,7 +219,7 @@
    "voiceover_ids": [
     "L7"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C1"
   },
@@ -256,7 +232,7 @@
    "voiceover_ids": [
     "L8"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C2"
   },
@@ -264,12 +240,12 @@
    "no": 9,
    "duration_sec": 1.7222,
    "shot_size": "近景",
-   "visual": "妈妈催促演示、身体前倾盯着；叔侧身让出桌面方向",
+   "visual": "妈妈催促演示、身体前倾盯着；叔侧身让出巷侧空间（v6：空桌指令，无毛绒无物）",
    "camera": "固定",
    "voiceover_ids": [
     "L9"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
    "gaze": "C1"
   },
@@ -277,31 +253,27 @@
    "no": 10,
    "duration_sec": 1.4,
    "shot_size": "实拍微距",
-   "visual": "实拍插入：裸手手背逆毛流刮白猫背→灰尾慢摆卷起（源15[1.5,3.1]，逆摸裁定v3：有人手逆摸即可）",
+   "visual": "实拍插入：裸手手背逆毛流刮白猫背→灰尾慢摆卷起（源11补充3[0.10,1.50]，逆摸裁定v3：有人手逆摸即可；黄格桌布）",
    "camera": "固定侧机位",
    "voiceover_ids": [
     "L10"
    ],
-   "sfx": "街景环境声＋画外音",
+   "sfx": "巷景环境声＋画外音",
    "transition": "cut",
-   "gaze": "none",
-   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [2.0,3.4] 猫窝房间页；白描边2px；保真不调色",
-   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容"
+   "gaze": "none"
   },
   {
    "no": 11,
    "duration_sec": 1.68,
    "shot_size": "实拍近景",
-   "visual": "实拍插入：白猫机身喇叭真同期声喵叫（源去背景音094843[1.2,2.4]，A级实证，产品滑音0.6–7.3s内）",
+   "visual": "实拍插入：白猫机身喇叭真同期声喵叫（源带背景音_20260512-104936[10.2,11.6]仅降噪，产品滑音窗10.2–10.6/11.0–11.6，红沙发）",
    "camera": "固定",
    "voiceover_ids": [
     "L11"
    ],
-   "sfx": "产品真同期声喵叫（A级源音）",
+   "sfx": "产品真同期声喵叫（104936仅降噪源音）",
    "transition": "cut",
-   "gaze": "none",
-   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [3.4,5.08] 食物栏弹窗；白描边2px；保真不调色",
-   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容"
+   "gaze": "none"
   },
   {
    "no": 12,
@@ -314,36 +286,32 @@
    ],
    "sfx": "固定合成声线（后期替换H3兜底原声）",
    "transition": "cut",
-   "gaze": "none",
-   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [6.0,7.64] 相册明信片页；白描边2px；保真不调色",
-   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容"
+   "gaze": "none"
   },
   {
    "no": 13,
    "duration_sec": 1.7222,
    "shot_size": "中景双人",
-   "visual": "AI中景：叔摊双掌枚举敞开、再竖一指说边界；妈妈右手扶猫背、白猫在桌右下；左上留空背景给后期角标",
+   "visual": "AI中景：叔摊双掌枚举敞开、再竖一指说边界；妈妈左手扶猫背、右手撑开透明伞、白猫在桌右下",
    "camera": "固定",
    "voiceover_ids": [
     "L13a",
     "L13b"
    ],
-   "sfx": "街景环境声",
+   "sfx": "巷景环境声",
    "transition": "cut",
-   "gaze": "C2",
-   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [8.0,9.8] 旅行简介页；白描边2px；保真不调色",
-   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容"
+   "gaze": "C2"
   },
   {
    "no": 14,
    "duration_sec": 1.7222,
    "shot_size": "近景",
-   "visual": "妈妈决定行动、嘴角上扬前倾如要去搜；角标隐藏（镜像对标反应镜隐藏）",
+   "visual": "妈妈决定行动、嘴角上扬前倾如要去搜",
    "camera": "固定",
    "voiceover_ids": [
     "L14"
    ],
-   "sfx": "街景环境声、钢琴收束",
+   "sfx": "巷景环境声、钢琴收束",
    "transition": "cut",
    "gaze": "camera"
   }
@@ -351,21 +319,23 @@
  "inserts": [
   {
    "shot": 10,
-   "sid": "15",
+   "sid": "11（补充3）",
    "window": [
-    1.5,
-    3.1
+    0.1,
+    1.5
    ],
-   "audio": "U05画外音＋环境"
+   "audio": "U05画外音＋环境",
+   "note": "逆摸f1–f5掌尾根→颈、黄格桌布、1080×1920"
   },
   {
    "shot": 11,
-   "sid": "带背景音_20260512-094843",
+   "sid": "带背景音_20260512-104936",
    "window": [
-    1.2,
-    2.4
+    10.2,
+    11.6
    ],
-   "audio": "A级真同期声（去背景音版）"
+   "audio": "真同期声仅降噪",
+   "note": "滑音窗10.2–10.6/11.0–11.6、红沙发、慢放1.194"
   }
  ],
  "ruling_overrides": [
@@ -424,7 +394,7 @@
     "物理触摸"
    ],
    "kind": "设计澄清",
-   "reason": "命中来自边界台词「抚摸不用」＋扶猫背静态姿态；无触摸过程动作，AI镜可生成（扶背静态姿态不构成互动实证需求）"
+   "reason": "命中来自边界台词「抚摸不用」＋左手扶猫背静态姿态；无触摸过程动作，AI镜可生成（扶背静态姿态不构成互动实证需求）"
   }
  ],
  "negative_prompt": "画面撕裂、人物变形、多手多指、文字乱码"

@@ -1,7 +1,7 @@
 {
  "339": {
   "inputs": {
-   "value": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, warm daylight, shallow depth of field, subtle natural camera drift. [Shot 4] Medium two-shot on a sunny cafe sidewalk with wooden outdoor chairs and tables, a glass coffee storefront and brick and green shop fronts receding, blurred pedestrians far away; the rider raises one index finger, gentle recommendation, the rider speaks, his lips moving clearly in sync with the Mandarin line (S4) \"你换只会回应抚摸的AI毛绒猫试试吧。\"; the woman folds her arms, doubtful.[Shot 5] At 00:01.667 Close view of the woman, skeptical question, the woman speaks, her lips moving clearly in sync with the Mandarin line (S5) \"毛绒还能回应人？你别逗我了，不信。\"; the rider opens a palm at frame edge.[Shot 6] At 00:03.333 Close view of the rider, assured selling point, the rider speaks, his lips moving clearly in sync with the Mandarin line (S6) \"它连孩子昨天说过的话都记得住。\"; the woman tilts her ear at frame edge. Keep the same people, same clothes and same street across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. Render no text, captions, watermarks. voices appear: (S4) rider male gentle, (S5) woman skeptical, (S6) rider male assured.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: street ambience, distant traffic, the rider says (S4) \"你换只会回应抚摸的AI毛绒猫试试吧。\", the woman asks (S5) \"毛绒还能回应人？你别逗我了，不信。\", the rider says (S6) \"它连孩子昨天说过的话都记得住。\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
+   "value": "integrated_multimodal_description: Handheld smartphone-style live-action vertical 9:16 street drama, overcast soft diffuse daylight just after rain, wet reflective pavement, shallow depth of field, subtle natural camera drift. [Shot 4] Medium two-shot in a narrow residential lane just after rain between two-story white-tiled houses, wet reflective asphalt with shallow puddles, a chrome water faucet and exposed pipe on the left wall, potted plants along the wall bases and green vines on the right wall, lane receding to a soft blurred background; the plumber raises one index finger, gentle recommendation, the plumber speaks, his lips moving clearly in sync with the Mandarin line (S4) \"你换只会回应抚摸的AI毛绒猫试试吧。\"; the woman half-raises her left hand, doubtful.[Shot 5] At 00:01.667 Close view of the woman, skeptical question, the woman speaks, her lips moving clearly in sync with the Mandarin line (S5) \"毛绒还能回应人？你别逗我了，不信。\"; the plumber opens a palm at frame edge.[Shot 6] At 00:03.333 Close view of the plumber, assured selling point, the plumber speaks, his lips moving clearly in sync with the Mandarin line (S6) \"它连孩子昨天说过的话都记得住。\"; the woman tilts her ear at frame edge. Keep the same people, same clothes and same lane across all shots. Frame faces in the upper two thirds and leave the bottom fifth of the frame clear. The umbrella canopy stays above and behind her head, never covering her face or mouth. Render no text, captions, watermarks. voices appear: (S4) plumber male gentle, (S5) woman skeptical, (S6) plumber male assured.  No children, no child figures. Ordinary plush toys are treated with respect. The adults' skin shows real texture and natural pores, restrained conversational energy. overall_soundscape: quiet residential lane ambience after rain, distant traffic, the plumber says (S4) \"你换只会回应抚摸的AI毛绒猫试试吧。\", the woman asks (S5) \"毛绒还能回应人？你别逗我了，不信。\", the plumber says (S6) \"它连孩子昨天说过的话都记得住。\". No voices other than those listed lines. non_diegetic_music: light warm piano, sparse and unhurried."
   },
   "class_type": "PrimitiveStringMultiline",
   "_meta": {
@@ -355,7 +355,7 @@
  },
  "364": {
   "inputs": {
-   "image": "R1_mom_turnaround.jpg"
+   "image": "R12_mom_umbrella_turnaround.png"
   },
   "class_type": "LoadImage",
   "_meta": {
@@ -366,7 +366,7 @@
  },
  "365": {
   "inputs": {
-   "image": "R10_rider_turnaround.png"
+   "image": "R11_plumber_turnaround.png"
   },
   "class_type": "LoadImage",
   "_meta": {
@@ -409,10 +409,10 @@
  "367": {
   "class_type": "LoadImage",
   "inputs": {
-   "image": "SCENE_STREET_wide.png"
+   "image": "SCENE_RAINLANE_wide.png"
   },
   "_meta": {
-   "title": "LoadImage SCENE_STREET_wide.png"
+   "title": "LoadImage SCENE_RAINLANE_wide.png"
   }
  }
 }
