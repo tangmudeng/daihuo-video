@@ -15,6 +15,9 @@
 - S10 音＝U05 L10 全句；S11 音＝源A级同期声[1.2,1.2+INS11]＋U05 L11 全句叠铺
   （喵叫非语言声，P1镜3先例）。
 - C3 固定声线替换：--voice <mp3/wav> 可选；未提供时保留 H3 U04 原声兜底（待核验项#2）。
+- v4 自审四修：①amix normalize=0＋limiter（默认减半致S11凹-3dB）②全链路帧精确（单元nb_frames/
+  插入round(ins*FPS)/音轨atrim/apad/ON窗跟视频切点；容器时长双网格曾致跳角1帧+CTA泄漏2帧+音画≤52ms）
+  ③mixer后高光保护curve（顶格gain死白8.08%→0）④S11源音atempo=1/slow（慢放画配实时音漂移≤0.27s）。
 用法: python p5_mix.py [--voice path]
 """
 import json
@@ -105,21 +108,35 @@ def main():
     d5 = dur(u5f)
     film = json.loads((P5 / "01-脚本与分镜" / "P5_gate_film.json").read_text(encoding="utf-8"))
     txt = {l["id"]: l["text"] for l in film["lines"]}
-    sp1 = spans_of("P5-U01", [txt["L1"], txt["L2"], txt["L3"]], ds[0])
-    sp2 = spans_of("P5-U02", [txt["L4"], txt["L5"], txt["L6"]], ds[1])
-    sp3 = spans_of("P5-U03", [txt["L7"], txt["L8"], txt["L9"]], ds[2])
-    sp4 = spans_of("P5-U04", [txt["L12"], txt["L13a"], txt["L13b"], txt["L14"]], ds[3])
+    # v4自审：视频＝帧网格、容器时长含音频尾垫→双网格曾致角标跳角1帧/CTA泄漏2帧/音画累积≤52ms。
+    # 一律帧精确：单元视频帧数probe、插入帧数round(ins*FPS)、音轨atrim对齐视频帧、ON窗跟视频切点。
+    nf = []
+    for f in u:
+        o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                            "-show_entries", "stream=nb_frames", "-of", "default=nw=1:nk=1",
+                            str(f)], capture_output=True, text=True).stdout.strip()
+        nf.append(int(o))
+    sp1 = spans_of("P5-U01", [txt["L1"], txt["L2"], txt["L3"]], nf[0] / FPS)
+    sp2 = spans_of("P5-U02", [txt["L4"], txt["L5"], txt["L6"]], nf[1] / FPS)
+    sp3 = spans_of("P5-U03", [txt["L7"], txt["L8"], txt["L9"]], nf[2] / FPS)
+    sp4 = spans_of("P5-U04", [txt["L12"], txt["L13a"], txt["L13b"], txt["L14"]], nf[3] / FPS)
     sp5 = spans_of("P5-U05", [txt["L10"], txt["L11"]], d5)
     ins10 = sp5[0][1] - sp5[0][0]
     ins11 = sp5[1][1] - sp5[1][0]
-    t1, t2, t3 = ds[0], ds[0] + ds[1], ds[0] + ds[1] + ds[2]
+    fpb, fpc = round(ins10 * FPS), round(ins11 * FPS)
+    t1, t2, t3 = nf[0] / FPS, (nf[0] + nf[1]) / FPS, sum(nf[:3]) / FPS
     r0 = t3                      # reveal / S10 起
-    r1 = r0 + ins10              # S11 起
-    r2 = r1 + ins11              # U4 起
-    s12e = r2 + sp4[0][1]
+    r1 = r0 + fpb / FPS          # S11 起
+    r2 = r1 + fpc / FPS          # U4 起
+    # U04 内部切点帧（S12/S13 角标 ON 边界跟视频切点，不跟音频句界）
+    _, _, er4 = run([FF, "-hide_banner", "-nostats", "-i", str(u[3]),
+                     "-vf", "select=gt(scene\\,0.20),showinfo", "-f", "null", "-"])
+    f4 = [round(float(x) * FPS) for x in re.findall(r"pts_time:([0-9.]+)", er4)]
+    f4 = [x for i, x in enumerate(f4) if i == 0 or x - f4[i - 1] > 2]
+    s12e = r2 + f4[0] / FPS
     s13mid = r2 + sp4[1][1]
-    s13e = r2 + sp4[2][1]
-    total = r2 + ds[3]
+    s13e = r2 + f4[1] / FPS
+    total = r2 + nf[3] / FPS
     on = [(r0, r1), (r1, r2), (r2, s12e), (s12e, s13e)]
     src_win = [(2.0, 2.0 + ins10), (2.0 + ins10, 2.0 + ins10 + ins11),
                (6.0, 6.0 + sp4[0][1]), (8.0, 8.0 + (sp4[2][1] - sp4[0][1]))]
@@ -135,7 +152,9 @@ def main():
              [mean_rgb(LIVE43, t, crop_expr(CROP43)) for t in (1.4, 1.8, 2.2)])
     am = avg([mean_rgb(f, t) for f in u for t in (1, 3)])
     gains = [min(GAIN_CLAMP[1], max(GAIN_CLAMP[0], lm[i] / am[i])) for i in range(3)]
-    ccm = "colorchannelmixer=rr=%.4f:gg=%.4f:bb=%.4f" % tuple(gains)
+    # v4自审：顶格gain1.4致死白(==255 0.00%→8.08%)→mixer后加高光保护curve(中段不动,0.9→0.82,1→0.90)
+    ccm = ("colorchannelmixer=rr=%.4f:gg=%.4f:bb=%.4f,"
+           "curves=master='0/0 0.6/0.6 0.9/0.82 1/0.90'") % tuple(gains)
     print("live mean", [round(x, 1) for x in lm], "ai mean", [round(x, 1) for x in am],
           "gains", [round(g, 4) for g in gains])
     print("ins10=%.3f ins11=%.3f slow=%.3f total=%.3f speed=%.2f"
@@ -171,20 +190,30 @@ def main():
                   % (prev, i, bx, BADGE_XY[1], s, e, i))
         prev = "v%d" % i
     # 音轨：A=U01-03 B=U05 L10全句 C=源同期声+U05 L11全句 D=U04(可选C3替换)
-    fc.append("[0:a][1:a][2:a]concat=n=3:v=0:a=1,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[aa];")
-    fc.append("[4:a]atrim=start=%.4f:end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[ab];"
-              % (sp5[0][0], sp5[0][1]))
-    fc.append("[6:a]atrim=start=%.3f:end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[c0];"
-              % (S11_SRC[0], S11_SRC[0] + ins11))
+    # v4自审：音轨atrim到视频帧网格（容器音频尾垫曾致累积音画偏移）；插入音轨apad补齐帧长
+    for k in range(3):
+        fc.append("[%d:a]atrim=end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a%d];"
+                  % (k, nf[k] / FPS, k))
+    fc.append("[a0][a1][a2]concat=n=3:v=0:a=1[aa];")
+    fc.append("[4:a]atrim=start=%.4f:end=%.4f,asetpts=PTS-STARTPTS,apad=pad_dur=0.05,atrim=end=%.4f,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[ab];"
+              % (sp5[0][0], sp5[0][1], fpb / FPS))
+    # v4自审：慢放视频配实时音→喵叫与动作漂移≤0.27s→源音atempo=1/slow(变 tempo 不变调)
+    # 喵叫＝证据beat垫在画外之下：c0 -8dB、c1人声unity（normalize=0全幅叠加曾致S11凸+2.6dB）
+    fc.append("[6:a]atrim=start=%.3f:end=%.4f,asetpts=PTS-STARTPTS,atempo=%.4f,volume=0.40,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[c0];"
+              % (S11_SRC[0], S11_SRC[1], 1.0 / slow))
     fc.append("[4:a]atrim=start=%.4f:end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[c1];"
               % (sp5[1][0], sp5[1][1]))
-    fc.append("[c0][c1]amix=inputs=2:duration=first:dropout_transition=0,atrim=end=%.4f,asetpts=PTS-STARTPTS[ac];" % ins11)
+    # v4自审：amix默认normalize=1各输入减半→S11音量凹-3dB→normalize=0＋limiter防叠加削顶
+    fc.append("[c0][c1]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95:level=false,atrim=end=%.4f,asetpts=PTS-STARTPTS[ac];"
+              % (fpc / FPS))
     if voice:
-        fc.append("[3:a]atrim=start=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[d1];" % sp4[0][1])
+        fc.append("[3:a]atrim=start=%.4f:end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[d1];"
+                  % (sp4[0][1], nf[3] / FPS))
         fc.append("[8:a]atrim=start=0:end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[d0];" % sp4[0][1])
         fc.append("[d0][d1]concat=n=2:v=0:a=1[ad];")
     else:
-        fc.append("[3:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[ad];")
+        fc.append("[3:a]atrim=end=%.4f,asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[ad];"
+                  % (nf[3] / FPS))
     fc.append("[aa][ab][ac][ad]concat=n=4:v=0:a=1[aout]")
 
     out = OUT / "walulu_P5_v1.mp4"
@@ -247,6 +276,7 @@ def main():
                             S12_end=round(s12e, 4), S13_mid=round(s13mid, 4),
                             S13_end=round(s13e, 4)),
               ins10=round(ins10, 4), ins11=round(ins11, 4), slow=round(slow, 4),
+              frame_grid=dict(units=nf, ins_frames=[fpb, fpc], u04_cuts=f4),
               badge_on=[[round(a, 4), round(b, 4)] for a, b in on],
               badge_src=[[round(a, 4), round(b, 4)] for a, b in src_win],
               gains=[round(g, 4) for g in gains], voice_replaced=bool(voice),
