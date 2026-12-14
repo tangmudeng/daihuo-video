@@ -21,6 +21,10 @@
   python interaction_gate.py P1              # 只扫指定片
   python interaction_gate.py --json out.json # 另存 JSON
   python interaction_gate.py --md out.md     # 另存 Markdown 清单
+  python interaction_gate.py P5 --film-json film.json  # 扫外部片（films schema，如 p5_run emit 产物）
+
+叠画豁免（2026-12-14 P5 角标裁定）：shot.post_overlay 描述后期叠画层（非 H3 生成内容），
+单独扫描违禁词；填了 overlay_reason 记豁免不否决，没填理由仍硬否决。
 """
 import json
 import re
@@ -78,7 +82,18 @@ def scan_shot(fkey, s, lines):
     for cat, pat in FORBIDDEN:
         if re.search(pat, blob):
             bad.append(cat)
-    return hits, bad, said
+    # 叠画豁免层（2026-12-14 P5 角标裁定）：post_overlay 描述的是**后期叠画**而非 H3 生成
+    # 内容，单独扫描；命中违禁词但填了 overlay_reason → 记豁免不否决；没填理由 → 硬否决。
+    ov = []
+    overlay = str(s.get("post_overlay", ""))
+    if overlay:
+        for cat, pat in FORBIDDEN:
+            if re.search(pat, overlay):
+                if s.get("overlay_reason"):
+                    ov.append(dict(cat=cat, reason=s["overlay_reason"]))
+                else:
+                    bad.append(cat + "(叠画层缺豁免理由)")
+    return hits, bad, said, ov
 
 
 def source_advice(hits, bad):
@@ -92,23 +107,25 @@ def source_advice(hits, bad):
     return "可AI生成", ""
 
 
-def run(keys=None):
+def run(keys=None, extra=None):
     import films as F
     out = []
-    for f in F.FILMS:
+    for f in list(F.FILMS) + list(extra or []):
         if keys and f["key"] not in keys:
             continue
         rows = []
         for s in f["shots"]:
-            hits, bad, said = scan_shot(f["key"], s, f["lines"])
+            hits, bad, said, ov = scan_shot(f["key"], s, f["lines"])
             src, why = source_advice(hits, bad)
             rows.append(dict(
                 film=f["key"], name=f["name"], shot=s["no"], sec=s["duration_sec"],
                 size=s["shot_size"], source=src, why=why,
                 cats=[h["cat"] for h in hits], needs=[h["need"] for h in hits if h["strong"]],
                 lines=s.get("voiceover_ids", []), said=said,
-                forbidden=bad))
-        out.append(dict(film=f["key"], name=f["name"], dur=f["dur"], shots=rows))
+                forbidden=bad, overlay=s.get("post_overlay", ""), overlay_exempt=ov))
+        out.append(dict(film=f["key"], name=f["name"], dur=f["dur"], shots=rows,
+                        notes=f.get("notes", []),
+                        ruling_overrides=f.get("ruling_overrides", [])))
     return out
 
 
@@ -145,6 +162,21 @@ def render_md(data):
             L.append("⚠ 硬否决镜：%s —— 必须改脚本，不是换实拍能解决。"
                      % "、".join("镜%d(%s)" % (r["shot"], "、".join(r["forbidden"])) for r in bad))
             L.append("")
+        ov = [r for r in film["shots"] if r.get("overlay_exempt")]
+        if ov:
+            L += ["**叠画豁免层（后期 overlay，非 H3 生成内容）：**", ""]
+            for r in ov:
+                for o in r["overlay_exempt"]:
+                    L.append("- 镜%d %s ｜ 理由：%s" % (r["shot"], o["cat"], o["reason"]))
+            L.append("")
+        if film.get("ruling_overrides"):
+            L += ["**建议实拍镜的改道注记（火娃裁定／设计澄清）：**", ""]
+            for o in film["ruling_overrides"]:
+                L.append("- 镜%d %s ｜ %s ｜ %s" % (o["shot"], "、".join(o["cats"]),
+                                                  o.get("kind", "裁定"), o["reason"]))
+            L.append("")
+        if film.get("notes"):
+            L += ["**本片注记：**", ""] + ["- " + n for n in film["notes"]] + [""]
     L += ["## 混剪与调色（待火娃确认的技术口径）", "",
           "1. 实拍素材到位后先 probe：分辨率／帧率／色彩空间／有无同期声。",
           "2. 画布归一到 AI 出片规格（当前 736×1280、24fps）或统一升到 1080×1920，**需定一个基准**。",
@@ -157,9 +189,14 @@ def render_md(data):
 if __name__ == "__main__":
     # 片名过滤参数须排除 --json/--md 的**值**，否则文件名会被当成片名 → 扫 0 片
     argv = sys.argv[1:]
-    skip = {i + 1 for i, a in enumerate(argv) if a in ("--json", "--md")}
+    skip = {i + 1 for i, a in enumerate(argv) if a in ("--json", "--md", "--film-json")}
     args = [a for i, a in enumerate(argv) if i not in skip and not a.startswith("--")]
-    data = run(args or None)
+    extra = []
+    for i, a in enumerate(argv):
+        if a == "--film-json":
+            loaded = json.loads(Path(argv[i + 1]).read_text(encoding="utf-8"))
+            extra += loaded if isinstance(loaded, list) else [loaded]
+    data = run(args or None, extra=extra)
     if not data:
         print("⚠ 未匹配到任何片（可用片名：%s）" % "、".join(
             f["key"] for f in __import__("films").FILMS))

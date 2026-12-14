@@ -1,0 +1,400 @@
+{
+ "key": "P5",
+ "name": "不用时刻陪",
+ "dur": 23.05,
+ "ratio": "9:16",
+ "platform": "douyin",
+ "model": "minimax-h3",
+ "lines": [
+  {
+   "id": "L1",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "过来人的笃定",
+   "text": "陪娃玩这事，其实不用时刻守在身边。"
+  },
+  {
+   "id": "L2",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "疲惫的坦白",
+   "text": "每天下班还得陪过家家，我是真的累。"
+  },
+  {
+   "id": "L3",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "不耐将信将疑",
+   "text": "那你说怎么办？别又让我买毛绒玩具。"
+  },
+  {
+   "id": "L4",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "温和推荐",
+   "text": "你换只会回应抚摸的AI毛绒猫试试吧。"
+  },
+  {
+   "id": "L5",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "怀疑反问",
+   "text": "毛绒还能回应人？你别逗我了，不信。"
+  },
+  {
+   "id": "L6",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "抛卖点",
+   "text": "它连孩子昨天说过的话都记得住。"
+  },
+  {
+   "id": "L7",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "升级质疑",
+   "text": "就一只毛绒怎么会记得？你又骗我。"
+  },
+  {
+   "id": "L8",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "邀请验证",
+   "text": "骗没骗你，你仔细看就知道，别眨眼啊。"
+  },
+  {
+   "id": "L9",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "催促盯着",
+   "text": "那你快演示啊，我可盯着呢，别拖。"
+  },
+  {
+   "id": "L10",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "画外笃定",
+   "text": "摸它它就动，你亲眼看看，不假的。"
+  },
+  {
+   "id": "L11",
+   "speaker": "C2",
+   "address": "C1",
+   "mood": "画外惊喜",
+   "text": "它真出声了，真的好可爱。"
+  },
+  {
+   "id": "L12",
+   "speaker": "C3",
+   "address": "C3",
+   "mood": "固定合成声线的柔软记忆",
+   "text": "昨天你说想吃草莓蛋糕，我都记得。"
+  },
+  {
+   "id": "L13a",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "敞开枚举",
+   "text": "六十多种行为全敞开。"
+  },
+  {
+   "id": "L13b",
+   "speaker": "C1",
+   "address": "C2",
+   "mood": "清楚边界",
+   "text": "聊天要联网，抚摸不用。"
+  },
+  {
+   "id": "L14",
+   "speaker": "C2",
+   "address": "camera",
+   "mood": "决定行动",
+   "text": "我这就去搜瓦露露，给娃来一只呀。"
+  }
+ ],
+ "shots": [
+  {
+   "no": 1,
+   "duration_sec": 1.6875,
+   "shot_size": "中景双人",
+   "visual": "骑手叔侧身朝妈妈，掌心朝上开口；妈妈收拢粉伞垂在身侧倾听",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L1"
+   ],
+   "sfx": "街景环境声、远车流",
+   "transition": "硬切",
+   "gaze": "C2"
+  },
+  {
+   "no": 2,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈眉头微皱坦白疲惫，右手轻摆；叔在画缘点头",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L2"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C1"
+  },
+  {
+   "no": 3,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈把伞换到左肘、右手一摊质问；叔接话前倾",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L3"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C1"
+  },
+  {
+   "no": 4,
+   "duration_sec": 1.6875,
+   "shot_size": "中景双人",
+   "visual": "叔抬右手食指温和推荐；妈妈抱臂怀疑",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L4"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C2"
+  },
+  {
+   "no": 5,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈挑眉反问不信；叔在画缘摊掌",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L5"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C1"
+  },
+  {
+   "no": 6,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "叔抛出记忆卖点、眼神笃定；妈妈画缘侧耳",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L6"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C2"
+  },
+  {
+   "no": 7,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈升级质疑、嘴角下压；叔不急着反驳",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L7"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C1"
+  },
+  {
+   "no": 8,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "叔邀请验证、掌心朝下轻压示意仔细看；妈妈盯住",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L8"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C2"
+  },
+  {
+   "no": 9,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈催促演示、身体前倾盯着；叔侧身让出桌面方向",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L9"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C1"
+  },
+  {
+   "no": 10,
+   "duration_sec": 1.6,
+   "shot_size": "实拍微距",
+   "visual": "实拍插入：裸手手背逆毛流刮白猫背→灰尾慢摆卷起（源15[1.5,3.1]，逆摸裁定v3：有人手逆摸即可）",
+   "camera": "固定侧机位",
+   "voiceover_ids": [
+    "L10"
+   ],
+   "sfx": "街景环境声＋画外音",
+   "transition": "硬切",
+   "gaze": "none",
+   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [2.0,3.6] 猫窝房间页；白描边2px；保真不调色",
+   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容",
+   "overlay_src": "[2.0,3.6]"
+  },
+  {
+   "no": 11,
+   "duration_sec": 1.2,
+   "shot_size": "实拍近景",
+   "visual": "实拍插入：白猫机身喇叭真同期声喵叫（源去背景音094843[1.2,2.4]，A级实证，产品滑音0.6–7.3s内）",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L11"
+   ],
+   "sfx": "产品真同期声喵叫（A级源音）",
+   "transition": "硬切",
+   "gaze": "none",
+   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [3.6,4.8] 食物栏弹窗；白描边2px；保真不调色",
+   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容",
+   "overlay_src": "[3.6,4.8]"
+  },
+  {
+   "no": 12,
+   "duration_sec": 1.6875,
+   "shot_size": "产品特写",
+   "visual": "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证）",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L12"
+   ],
+   "sfx": "固定合成声线（后期替换H3兜底原声）",
+   "transition": "硬切",
+   "gaze": "none",
+   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [6.0,7.6875] 相册明信片页；白描边2px；保真不调色",
+   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容",
+   "overlay_src": "[6.0,7.6875]"
+  },
+  {
+   "no": 13,
+   "duration_sec": 1.6875,
+   "shot_size": "中景双人",
+   "visual": "AI中景：叔摊双掌枚举敞开、再竖一指说边界；妈妈右手扶猫背、白猫在桌右下；左上留空背景给后期角标",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L13a",
+    "L13b"
+   ],
+   "sfx": "街景环境声",
+   "transition": "硬切",
+   "gaze": "C2",
+   "post_overlay": "后期角标叠画：云养宠小程序录屏竖切片小窗(0.05W,0.05H,0.20W,0.60H)，源UI录屏.mp4 [8.0,9.6875] 旅行简介页；白描边2px；保真不调色",
+   "overlay_reason": "火娃12-14裁定：UI按对标作角落叠画证据层、非全屏独立镜头；真录屏保真不调色（P4 UI录屏镜8 R1豁免先例）；叠画在后期overlay完成、不进H3生成内容",
+   "overlay_src": "[8.0,9.6875]"
+  },
+  {
+   "no": 14,
+   "duration_sec": 1.6875,
+   "shot_size": "近景",
+   "visual": "妈妈决定行动、嘴角上扬前倾如要去搜；角标隐藏（镜像对标反应镜隐藏）",
+   "camera": "固定",
+   "voiceover_ids": [
+    "L14"
+   ],
+   "sfx": "街景环境声、钢琴收束",
+   "transition": "硬切",
+   "gaze": "camera"
+  }
+ ],
+ "chars": [
+  [
+   "C1",
+   "骑手叔",
+   "a Chinese male food-delivery rider (Use R2 to preserve his face and look: blue uniform, black helmet with clear visor, insulated delivery backpack)"
+  ],
+  [
+   "C2",
+   "妈妈",
+   "a Chinese mother (Use R1 to preserve her face and look: oval face, low ponytail, cream knit sweater); her left hand holds a closed pink folding umbrella low at her side, tip toward the ground, her right hand free for small gestures"
+  ],
+  [
+   "C3",
+   "瓦露露",
+   "the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion)"
+  ]
+ ],
+ "bench": [
+  "番茄小说·不用一集一集往下滑·街头问答录屏(20261214115452)"
+ ],
+ "formula": "否定默认动作钩子 → 麻烦具象 → 问答乒乓球 → 65.9%实物介入反转(双实拍实证) → 记忆演绎 → 边界 → 行动CTA",
+ "hook": "陪娃玩这事，其实不用时刻守在身边。",
+ "cta": "我这就去搜瓦露露，给娃来一只呀。",
+ "notes": [
+  "Ⅱ类非同行对标：迁移骨架＝否定钩子＋问答乒乓球＋角标UI作证＋行动CTA（拆解报告§7）。",
+  "UI角标叠画硬约束（火娃12-14）：角落小窗证据层、非全屏独立镜；ON 15.1875–21.3625，CTA镜OFF。",
+  "语速10.06字/s（232字/23.05s），单元字数51/50/50/53＋音频单元28，均≤62且≥T×10。",
+  "S12记忆＝裁定v3允许的旁白演绎（固定合成声线），标演绎非实证；实证由S10/S11实拍承担。"
+ ],
+ "ruling_overrides": [
+  {
+   "shot": 12,
+   "cats": [
+    "记忆召回演示",
+    "产品发声对话"
+   ],
+   "kind": "裁定v3",
+   "reason": "裁定v3(12-14)：P14/P15记忆/亲密度允许Walulu旁白演绎、固定合成声线跨视频统一；本镜标演绎非实机实证，实机实证由S10逆摸/S11真同期声喵叫实拍插入承担"
+  },
+  {
+   "shot": 1,
+   "cats": [
+    "物理触摸"
+   ],
+   "kind": "设计澄清",
+   "reason": "掌心朝上为说话手势构图、非产品互动；屏上无触摸动作，AI街剧镜可生成"
+  },
+  {
+   "shot": 4,
+   "cats": [
+    "物理触摸"
+   ],
+   "kind": "设计澄清",
+   "reason": "命中来自台词「回应抚摸」口头命名方案；屏上无触摸动作，AI街剧镜可生成"
+  },
+  {
+   "shot": 6,
+   "cats": [
+    "记忆召回演示"
+   ],
+   "kind": "设计澄清",
+   "reason": "记忆卖点口头抛出（台词「记得住」）；屏上无召回演示，实证后置到S12演绎＋S10/S11实拍"
+  },
+  {
+   "shot": 7,
+   "cats": [
+    "记忆召回演示"
+   ],
+   "kind": "设计澄清",
+   "reason": "质疑台词「怎么会记得」命中；屏上无召回演示，AI街剧镜可生成"
+  },
+  {
+   "shot": 8,
+   "cats": [
+    "物理触摸"
+   ],
+   "kind": "设计澄清",
+   "reason": "掌心朝下轻压为邀请手势、非产品互动；屏上无触摸动作，AI街剧镜可生成"
+  },
+  {
+   "shot": 13,
+   "cats": [
+    "物理触摸"
+   ],
+   "kind": "设计澄清",
+   "reason": "命中来自边界台词「抚摸不用」＋扶猫背静态姿态；无触摸过程动作，AI镜可生成（扶背静态姿态不构成互动实证需求）"
+  }
+ ]
+}
