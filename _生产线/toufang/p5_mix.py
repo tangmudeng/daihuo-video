@@ -63,18 +63,28 @@ S11_SRC = (16.2, 17.8667)          # 原速源窗＝产品音16.3–17.9离散�
 CROP36 = None                      # v7 S11 白裙抱猫中景＝全帧取景（猫头+膝上构图完整），不zoom
 # v6：U03 烧字幕带开关——v6c 全分辨率单帧复查＝无烧字幕带＋无毛绒熊→全帧不crop（zoom景别跳记录项消解）
 U03_CROP = False
+# v9：U01 单长镜去猫名词后全单元无猫（底缘四帧自证）→raw全帧；v8 crop仅前段zoom对单长镜不适用
+U01_CROP = False
 
 # ---- v8 角落UI叠画（请求51①③恢复；v5移除＝误判）----
 UI_SRC = ROOT / "_实拍素材" / "原始" / "UI录屏.mp4"   # 官方1080x1920/30fps/10.03s
 UI_TMP = P5 / "_tmp_v8"
-# 角落几何（portrait736x1280，bottom-left避脸；白描边2px；等比fill禁竖切片裁字）
-UI_WIN = (27, 702, 226, 516)     # x,y,w,h 窗（含2px白边；w/h必须偶数:yuv420p pad奇数对齐报错）
-UI_ICON = (29, 1098, 118, 118)   # icon tile
-# cleaned 源窗（去旧烧字幕带）：segA首页=crop顶+crop底stack(含亲密度卡)；segB出游；segD相册明信片
+# 角落几何（portrait736x1280，bottom-left避脸；白描边2px；等比contain禁竖切片裁字）
+# v9（19:52「没按玩法展示」整改）：按句zoom到对应玩法区域；窗高贴合内容消大白垫；
+# 四窗统一左下角dock底边y=1216（与icon底边齐），向上生长；w/h必须偶数(yuv420p pad奇数报错)
+UI_WIN = (27, 764, 300, 452)     # 默认窗(segA)；各段自带win覆盖
+UI_ICON = (29, 1098, 118, 118)   # icon tile（底边1216＝dock基准）
+# cleaned 源窗（去旧烧字幕带）＋v9玩法zoom：
+#  segA首页=仅顶段(猫窝场景+HUD+header；底stack含tab栏New!烧贴+home黑条+字幕残边→弃)；
+#  segB=食物栏面板zoom(肠粉/冻梨+心情/饱腹tag+添加食物按钮)＝喂食玩法；
+#  segD=相册明信片polaroid zoom＝出游记忆玩法；
+#  segI=亲密度卡纯文字块zoom(提升亲密度解锁…/Lv.1浅语相安0/50；左猫头像/右GO/上字幕全排除)
+#      ＝亲密度解锁玩法实证；独立小窗340x72使字号≈17/20px可读
 UI_SEGS = {
-    "segA": dict(ss=0.1, to=1.0, fc="[0:v]crop=880:1340:100:120[t];[0:v]crop=880:385:100:1535[b];[t][b]vstack"),
-    "segB": dict(ss=5.2, to=6.3, fc="[0:v]crop=820:1150:140:300"),
-    "segD": dict(ss=7.6, to=8.3, fc="[0:v]crop=510:1100:150:300"),
+    "segA": dict(ss=0.1, to=1.0, fc="[0:v]crop=880:1310:100:120", win=(27, 764, 300, 452)),
+    "segB": dict(ss=3.3, to=4.2, fc="[0:v]crop=700:1000:260:250", win=(27, 784, 300, 432)),
+    "segD": dict(ss=7.7, to=8.3, fc="[0:v]crop=520:520:150:300", win=(27, 912, 300, 304)),
+    "segI": dict(ss=0.1, to=1.0, fc="[0:v]crop=445:82:372:1540", win=(27, 1144, 340, 72)),
 }
 UI_ICON_CROP = "crop=780:440:150:380"   # 加载页 Walulu小窝 wordmark（t1.5，无烧字幕）
 
@@ -83,8 +93,8 @@ def build_ui_assets():
     """生成 cleaned 角标素材：三段窗视频(等比fill到UI_WIN+白边)＋icon png。返回路径dict。"""
     UI_TMP.mkdir(parents=True, exist_ok=True)
     paths = {}
-    w, h = UI_WIN[2], UI_WIN[3]
     for key, cfg in UI_SEGS.items():
+        w, h = cfg.get("win", UI_WIN)[2], cfg.get("win", UI_WIN)[3]
         out = UI_TMP / ("ui_%s.mp4" % key)
         # 等比contain＋白垫＝整页干净区域全显、不裁字（v5裁字教训）；外白描边2px
         # setsar=1 必须在 pad 前：scale decrease 残留 SAR>1 致 pad 按显示宽判「更小」报错
@@ -124,9 +134,10 @@ def crop_expr(c):
 
 
 def unit_file(uid):
-    # v7r6：U01 定稿＝S1 物理裁切派生件（猫生态位出画:crop=636:1130:60:0 仅前2.5s＋
-    # lanczos 等比放大回736×1280；S2/S3 与音轨不动）；raw r6 件留证不用。
-    if uid == "P5-U01":
+    # v7r6/v8：U01 猫先验→S1 物理裁切派生件（仅前段crop＋lanczos回736×1280）。
+    # v9：单长镜去猫名词后全单元无猫（底缘四帧自证）→U01_CROP=False 用raw全帧，
+    #     旧v8 crop件（前2.333s zoom）对单长镜不适用，flag关闭忽略。
+    if uid == "P5-U01" and U01_CROP:
         c = UNITS / "P5-U01_crop.mp4"
         if c.exists():
             return c
@@ -179,9 +190,10 @@ def main():
                      "-vf", "select=gt(scene\\,0.20),showinfo", "-f", "null", "-"])
     f4 = [round(float(x) * FPS) for x in re.findall(r"pts_time:([0-9.]+)", er4)]
     f4 = [x for i, x in enumerate(f4) if i == 0 or x - f4[i - 1] > 2]
-    s12e = r2 + f4[0] / FPS
+    # v9：U04 单长镜无内切→f4 空→S12/S13 边界回退音频句界 sp4（v8 跟视频内切 f4）
+    s12e = r2 + (f4[0] / FPS if f4 else sp4[0][1])
     s13mid = r2 + sp4[1][1]
-    s13e = r2 + f4[1] / FPS
+    s13e = r2 + (f4[1] / FPS if len(f4) > 1 else sp4[2][1])
     total = r2 + nf[3] / FPS
     slow = ins11 / (S11_SRC[1] - S11_SRC[0])
     info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
@@ -218,10 +230,10 @@ def main():
     ui_paths = build_ui_assets()
     ui_windows = [
         (t1 + sp2[0][0], t1 + sp2[0][1], "icon"),   # L4 命名 icon phase（U02起=t1）
-        (t1 + sp2[2][0], t1 + sp2[2][1], "segB"),   # L6 小程序玩法·出游页（U02起=t1）
+        (t1 + sp2[2][0], t1 + sp2[2][1], "segB"),   # L6 小程序玩法·喂食面板zoom（U02起=t1）
         (t2 + sp3[1][0], t2 + sp3[1][1], "segA"),   # L8 邀请验证·首页
         (r2 + sp4[0][0], r2 + sp4[0][1], "segD"),   # L12 记忆·相册明信片
-        (r2 + sp4[1][0], r2 + sp4[1][1], "segA"),   # L13a 亲密度解锁·首页亲密度卡
+        (r2 + sp4[1][0], r2 + sp4[1][1], "segI"),   # L13a 亲密度解锁·亲密度卡zoom(可读)
     ]
     ui_base = 7 + (1 if voice else 0)   # inputs: u0-3,u5,LIVE10,LIVE36,[voice],UI...
     prev = "vcat"
@@ -236,7 +248,8 @@ def main():
             sd = dur(ui_paths[key])
             fc.append("[%d:v]setpts=(PTS-STARTPTS)*%.4f,tpad=start_duration=%.4f:color=black@0[ui%d];"
                       % (idx, ln / sd, a, i))
-            gx, gy = UI_WIN[0], UI_WIN[1]
+            win = UI_SEGS[key].get("win", UI_WIN)   # v9 按段win（dock底边1216向上生长）
+            gx, gy = win[0], win[1]
         fc.append("[%s][ui%d]overlay=x=%d:y=%d:enable='between(t,%.4f,%.4f)'[ov%d];"
                   % (prev, i, gx, gy, a, b, i))
         prev = "ov%d" % i
@@ -273,7 +286,7 @@ def main():
         args += ["-i", str(f)]
     if voice:
         args += ["-i", str(voice)]
-    # v8 UI inputs（顺序＝ui_windows：icon,segB,segA,segD,segA）
+    # v9 UI inputs（顺序＝ui_windows：icon,segB,segA,segD,segI）
     for (a, b, key) in ui_windows:
         if key == "icon":
             args += ["-loop", "1", "-i", str(ui_paths["icon"])]
@@ -344,7 +357,8 @@ def main():
               ui_overlay=True,
               ui_windows=[dict(line=lid, seg=key, on=round(a, 4), off=round(b, 4))
                           for (a, b, key), lid in zip(ui_windows, ("L4", "L6", "L8", "L12", "L13a"))],
-              ui_geometry=dict(win=list(UI_WIN), icon=list(UI_ICON)),
+              ui_geometry=dict(win=list(UI_WIN), icon=list(UI_ICON),
+                               seg_wins={k: list(c.get("win", UI_WIN)) for k, c in UI_SEGS.items()}),
               live_s10="带背景音_20260512-105115(原片静音)", live_s10_src=[round(S10_START, 4), round(S10_START + ins10, 4)],
               live_s11="带背景音_20260512-104932(去背景音)", live_s11_src=list(S11_SRC),
               u03_zoom=("crop顶69%+scale=-2:H+crop=W:H(等比)" if U03_CROP

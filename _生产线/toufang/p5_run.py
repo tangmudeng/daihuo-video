@@ -94,7 +94,10 @@ MOM = ("a Chinese mother around 32 (Use R1 to preserve her face and look: oval f
        "benchmark street drama, she glances down at it only in the opening beat and "
        "then keeps her eyes on the plumber; small gestures stay around the phone-holding "
        "left hand; only in the final street shot the phone is put away in her coat "
-       "pocket so her left hand can rest on the cat's back")
+       "pocket so her left hand is free")
+# v9：MOM/PLUMBER 共享常量删猫名词（旧「rest on the cat's back」「stands up only after the cat
+# appears」注入 U01–U03＝猫先验召唤源，且与 U03_EMPTY 禁毛绒直接矛盾）；U04 s-list 已显式
+# 写 STANDING＋phone put away＋hand on cat's back＋CAT 形态，不依赖共享句。
 PLUMBER = ("a Chinese male plumber around 45 (Use R2 to preserve his face and look: "
            "weathered friendly round face, short black hair with slight gray at the "
            "temples, white safety helmet, blue denim work overalls with shoulder straps "
@@ -102,8 +105,8 @@ PLUMBER = ("a Chinese male plumber around 45 (Use R2 to preserve his face and lo
            "pipe wrench is tucked into the bib chest pocket; before the product reveal "
            "he SQUATS on his heels at the left-wall chrome faucet and exposed pipe, "
            "both gloved hands gripping and turning the pipe joint, repairing it while "
-           "he talks, head turned toward the woman; he stands up only after the cat "
-           "appears")
+           "he talks, head turned toward the woman; he stands up only in the final "
+           "street shot after the repair is finished")
 STREET_PHOTO = ("in a narrow residential lane just after rain (Use R4 to preserve the "
                 "lane: two-story white-tiled houses, wet reflective asphalt with shallow "
                 "puddles, a chrome water faucet and exposed pipe on the left wall at "
@@ -116,8 +119,13 @@ STREET_TEXT = ("in a narrow residential lane just after rain between two-story "
                "to a soft blurred background")
 CAT = ("the white plush cat Walulu (Use R3 to preserve its form: round soft white plush "
        "body, small pointed ears, single gray eye patch, fluffy gray tail, two black "
-       "button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and "
-       "tail may move with small smooth servo motion)")
+       "button eyes, small pink nose; the plush surface below the nose is smooth unbroken "
+       "white fur with soft closed cheeks, the eyes stay open and static, nothing on the "
+       "body glows; head and tail may move with small smooth servo motion)")
+# v9：CAT 旧「no mouth」负向点名反召唤口型孔（S12说话帧实证）→改纯正向平滑fur描述（铁律②）。
+# v9：U03 妈裙胸领夹麦再现（v7硬缺陷类）→纯正向整衣干净句（不点名mic/clip，铁律②）。
+U03_CLEAN = (" Her pink dress bodice shows only plain smooth fabric and a clean round "
+             "neckline; her coat front and lapels show only plain smooth pink fabric. ")
 FRAME = (" Keep the same people, same clothes and same lane across all shots. Frame "
          "faces in the upper two thirds. "
          "The umbrella canopy stays above and behind her head, never covering her face "
@@ -159,6 +167,12 @@ U03_EMPTY = (" The lane side behind them is only empty wet pavement and house "
 GUARD = (" No children, no child figures. Ordinary plush toys are treated with respect. "
          "The adults' skin shows real texture and natural pores, restrained conversational "
          "energy. ")
+# v9（火娃12-14 19:52「节奏依然很快」根因整改）：v8 只砍字数未砍切点/未加停顿＝观感仍快。
+# 对标慢感＝长固定镜头(A6.2/C4.2/F5.4s,全片6切)＋句间呼吸。v9 每单元＝ONE 连续固定长镜、
+# 句间半秒 breath、单元内无切→全片6长镜5切≈对标6切；GUARD 追加 relaxed unhurried 节奏句。
+LONG_TAKE = (" This unit is ONE continuous fixed take with NO internal camera cut; leave a "
+             "natural half-second breath between spoken lines; relaxed, unhurried "
+             "conversational rhythm, never rushed. ")
 
 # ---------------------------------------------------------------- 台词（15 句标签 / 14 镜）
 # v8（火娃12-14请求51三条整改）：①降节奏至对标口径≈5.9字/s（v7=9.77过快）→总字数232→145、
@@ -294,36 +308,32 @@ def unit_prompt(shots, voices, soundscape_lines, frame=FRAME):
 def spk(i, who, off=False):
     if off:
         return ("the %s speaks off-screen as voiceover, his lips not visible, Mandarin line "
-                "(S%d) \"%s\"" % (who, i, L[i])) if who == "plumber" else \
+                "(S%s) \"%s\"" % (who, i, L[i])) if who == "plumber" else \
                ("the %s speaks off-screen as voiceover, her lips not visible, Mandarin line "
-                "(S%d) \"%s\"" % (who, i, L[i]))
-    return ("the %s speaks, %s lips moving clearly in sync with the Mandarin line (S%d) "
+                "(S%s) \"%s\"" % (who, i, L[i]))
+    return ("the %s speaks, %s lips moving clearly in sync with the Mandarin line (S%s) "
             "\"%s\"" % (who, "his" if who == "plumber" else "her", i, L[i]))
 
 
 def build_units(mom_name, plumber_name, scene_name):
     us = []
     # U1 镜1-3 无产品（v7：对标A开场蹲姿修理全景2.5s＋妈手机低头→抬头 beat）
+    # v9：单一固定长镜（对标A镜6.2s式），句间breath，单元内无切
     s = [
-        shot(1, None, "Static medium-wide two-shot framed from the thighs up at the squatting "
-                      "plumber's chest height, the white-tiled lane wall and chrome faucet "
-                      "filling the background, %s and %s %s; the plumber SQUATS on his heels at "
-                      "the left-wall chrome faucet and exposed pipe, both white-gloved hands "
-                      "gripping and turning the pipe joint, actively repairing it while he "
-                      "turns his head toward the woman and speaks, %s; the woman stands at "
-                      "right, her right hand keeping the open transparent umbrella steady "
-                      "above her head, her left hand holding her smartphone at chest height; "
-                      "she glances down at the phone for the first beat, then looks up at "
-                      "the plumber and listens, silent."
-             % (PLUMBER, MOM, STREET_PHOTO, spk(1, "plumber"))),
-        shot(2, 2.5, "Medium close view of the woman, tired confession, %s, she lifts her eyes "
-                     "from the phone in her left hand, her phone-holding left hand making a "
-                     "small weary gesture; the plumber keeps squatting and working the pipe "
-                     "joint at frame edge, silent." % spk(2, "woman")),
-        shot(3, 3.9, "Close view of the woman, impatient challenge, %s, her phone-holding left "
-                     "hand opening palm-up in a questioning gesture while her right hand keeps "
-                     "the umbrella steady; the plumber leans in at frame edge to answer, silent."
-             % spk(3, "woman")),
+        shot(1, None, "ONE continuous static medium-wide two-shot framed from the thighs up at "
+                      "the squatting plumber's chest height, the white-tiled lane wall and "
+                      "chrome faucet filling the background, %s and %s %s; the plumber SQUATS "
+                      "on his heels at the left-wall chrome faucet and exposed pipe, both "
+                      "white-gloved hands gripping and turning the pipe joint, actively "
+                      "repairing; he turns his head toward the woman and speaks, %s; after a "
+                      "natural half-second breath the woman lifts her eyes from the phone in "
+                      "her left hand and speaks, %s, tired; after another half-second breath "
+                      "she speaks again, %s, impatient, her phone-holding left hand opening "
+                      "palm-up; between her lines the plumber keeps repairing silently; her "
+                      "right hand keeps the open transparent umbrella steady above her head "
+                      "throughout; she glances down at the phone for the first beat then looks "
+                      "up; unhurried pacing, NO camera cut inside this unit."
+             % (PLUMBER, MOM, STREET_PHOTO, spk(1, "plumber"), spk(2, "woman"), spk(3, "woman"))),
     ]
     us.append(dict(unit_id="P5-U01", duration=5.0, refs=["R1", "R2", "R4"],
                    ref_files={"R1": mom_name, "R2": plumber_name,
@@ -333,22 +343,22 @@ def build_units(mom_name, plumber_name, scene_name):
                                           "(S3) woman impatient"],
                                       "the plumber says (S1) \"%s\", the woman says (S2) \"%s\", "
                                       "(S3) \"%s\"" % (L[1], L[2], L[3]),
-                                      frame=FRAME + U01_ABOVE_KNEES + HELMET_KEEP)))
+                                      frame=FRAME + U01_ABOVE_KNEES + HELMET_KEEP + LONG_TAKE)))
     # U2 镜4-6 无产品（v7：对标B叔近景＋妈手机手右入画→C全景→叔近景）
+    # v9：单一固定长镜（对标C镜4.2s式），句间breath，单元内无切
     s = [
-        shot(4, None, "Close view of the plumber at his squatting height, the lane wall behind "
-                      "him, %s; he raises one index finger, gentle recommendation, %s; the "
-                      "woman's left hand holding her smartphone enters from the right frame "
-                      "edge at chest height, she stays silent."
-             % (STREET_TEXT, spk(4, "plumber"))),
-        shot(5, 1.625, "Wide static two-shot %s; the plumber keeps squatting close against the "
-                       "left wall, both white-gloved hands gripping and turning the chrome "
-                       "pipe joint mounted on the left wall, actively repairing, silent; "
-                       "the woman stands with the open transparent "
-                       "umbrella, skeptical question, %s, her phone-holding left hand "
-                       "half-raised, doubtful." % (STREET_TEXT, spk(5, "woman"))),
-        shot(6, 3.2917, "Close view of the plumber at squatting height, assured selling point, "
-                        "%s; the woman tilts her ear at frame edge, silent." % spk(6, "plumber")),
+        shot(1, None, "ONE continuous wide static two-shot %s; the plumber keeps squatting "
+                      "close against the left wall, both white-gloved hands gripping and "
+                      "turning the chrome pipe joint mounted on the left wall, actively "
+                      "repairing; he raises one index finger and speaks, %s, gentle "
+                      "recommendation naming the product; after a natural half-second breath "
+                      "the woman, standing with the open transparent umbrella, her "
+                      "phone-holding left hand half-raised, speaks, %s, skeptical; after "
+                      "another half-second breath the plumber speaks again, %s, assured, "
+                      "naming the mini-program gameplay; the woman tilts her ear and listens "
+                      "silently between his lines; unhurried pacing, NO camera cut inside "
+                      "this unit."
+             % (STREET_TEXT, spk(4, "plumber"), spk(5, "woman"), spk(6, "plumber"))),
     ]
     us.append(dict(unit_id="P5-U02", duration=5.0, refs=["R1", "R2", "R4"],
                    ref_files={"R1": mom_name, "R2": plumber_name, "R4": scene_name},
@@ -357,19 +367,20 @@ def build_units(mom_name, plumber_name, scene_name):
                                           "(S6) plumber male assured"],
                                       "the plumber says (S4) \"%s\", the woman asks (S5) \"%s\", "
                                       "the plumber says (S6) \"%s\"" % (L[4], L[5], L[6]),
-                                      frame=FRAME + GROUND_PROPS + HELMET_KEEP)))
-    # U3 镜7-9 无产品（v7：对标D妈反应近景→E全景邀请→妈催促近景；仅两人无路人无领夹麦）
+                                      frame=FRAME + GROUND_PROPS + HELMET_KEEP + LONG_TAKE)))
+    # U3 镜7-9 无产品（v9：单一固定长镜，对标D+E合并；仅两人无路人无领夹麦）
     s = [
-        shot(7, None, "Close view of the woman, escalating doubt, %s, the smartphone still in "
-                      "her left hand at chest height; the plumber stays calm at frame edge, "
-                      "silent." % spk(7, "woman")),
-        shot(8, 1.6667, "Wide static two-shot %s; the plumber squats at the left-wall pipe, "
-                        "inviting proof, his free palm pressing down gently while the other "
-                        "gloved hand rests on the pipe joint, %s; the woman lowers her phone "
-                        "and stares, silent." % (STREET_TEXT, spk(8, "plumber"))),
-        shot(9, 3.375, "Close view of the woman, urging the demo, leaning forward, %s; the "
-                       "plumber steps aside at frame edge, leaving the lane side open, silent."
-             % spk(9, "woman")),
+        shot(1, None, "ONE continuous static medium two-shot %s; the woman stands with the "
+                      "open transparent umbrella, smartphone in her left hand at chest "
+                      "height; she speaks, %s, escalating doubt; after a natural half-second "
+                      "breath the plumber, squatting at the left-wall pipe, his free palm "
+                      "pressing down gently inviting proof while the other gloved hand rests "
+                      "on the pipe joint, speaks, %s; after another half-second breath the "
+                      "woman leans forward and speaks, %s, urging the demo; the plumber stays "
+                      "calm and silent between her lines; the lane side behind them is only "
+                      "empty wet pavement and house walls; unhurried pacing, NO camera cut "
+                      "inside this unit."
+             % (STREET_TEXT, spk(7, "woman"), spk(8, "plumber"), spk(9, "woman"))),
     ]
     us.append(dict(unit_id="P5-U03", duration=5.0, refs=["R1", "R2", "R4"],
                    ref_files={"R1": mom_name, "R2": plumber_name, "R4": scene_name},
@@ -378,28 +389,28 @@ def build_units(mom_name, plumber_name, scene_name):
                                           "(S9) woman urging"],
                                       "the woman says (S7) \"%s\", the plumber says (S8) \"%s\", "
                                       "the woman says (S9) \"%s\"" % (L[7], L[8], L[9]),
-                                      frame=FRAME + U03_EMPTY + GROUND_PROPS)))
-    # U4 镜12-14 产品登场；不喂街景照（v5：无角标，左上不留空）
+                                      frame=FRAME + U03_EMPTY + GROUND_PROPS + LONG_TAKE
+                                      + U03_CLEAN)))
+    # U4 镜12-14 产品登场（v9：单一固定长镜，对标F+G合并；猫在桌右下贯穿）
     s = [
-        shot(12, None, "Close-up of %s alone on a small pale wood table, the after-rain lane "
-                       "wall softly blurred behind, its head lifting slightly toward the woman "
-                       "off-frame through small smooth servo motion; the white plush toy answers "
-                       "in its soft childlike synthetic voice from a body speaker, its plush face "
-                       "staying soft and closed without any mouth movement: Mandarin line (S12) "
-                       "\"%s\"."
-             % (CAT, L[12])),
-        shot(13, 1.7083, "Medium two-shot %s; the plumber now STANDS beside the small pale wood "
-                         "table, his repair finished, he opens both palms enumerating, his lips "
-                         "moving clearly in sync with the Mandarin line (S13a) \"%s\", then "
-                         "raises one finger for the boundary, (S13b) \"%s\"; the woman's "
-                         "smartphone is put away in her coat pocket, her left hand rests on "
-                         "the cat's back at the lower right, her right hand keeping the open "
-                         "transparent umbrella steady."
-             % (STREET_TEXT, L["13a"], L["13b"])),
-        shot(14, 3.375, "Medium close view of the woman, delighted then decided, %s, reaching "
-                        "slightly forward as if to go search, her right hand keeping the open "
-                        "transparent umbrella steady; the plumber stands nodding at frame "
-                        "edge, silent." % spk(14, "woman")),
+        shot(1, None, "ONE continuous static medium two-shot %s; the white plush cat %s sits "
+                      "on a small pale wood table at the lower right; first the cat's head "
+                      "lifts slightly toward the woman through small smooth servo motion "
+                      "while a soft childlike synthetic voice plays from a body speaker inside "
+                      "the plush; the cat's face stays completely static and closed like a "
+                      "plush photograph, the fur below the nose smooth and unbroken, only the "
+                      "head tilts: "
+                      "Mandarin line (S12) \"%s\"; after a natural half-second breath the "
+                      "plumber, now STANDING beside the table with his repair finished, opens "
+                      "both palms and speaks, %s, enumerating; after another half-second "
+                      "breath he raises one finger and speaks, %s, honest boundary; after "
+                      "another half-second breath the woman, her smartphone put away in her "
+                      "coat pocket, her left hand resting on the cat's back, her right hand "
+                      "keeping the open transparent umbrella steady, speaks, %s, delighted "
+                      "and decided, reaching slightly forward as if to go search; unhurried "
+                      "pacing, NO camera cut inside this unit."
+             % (STREET_TEXT, CAT, L[12], spk("13a", "plumber"), spk("13b", "plumber"),
+                spk(14, "woman"))),
     ]
     us.append(dict(unit_id="P5-U04", duration=5.0, refs=["R1", "R2", "R3"],
                    ref_files={"R1": mom_name, "R2": plumber_name},
@@ -410,7 +421,8 @@ def build_units(mom_name, plumber_name, scene_name):
                                           "(S14) woman delighted decided"],
                                       "the plush toy says (S12) \"%s\", the plumber says (S13a) "
                                       "\"%s\" and (S13b) \"%s\", the woman says (S14) \"%s\""
-                                      % (L[12], L["13a"], L["13b"], L[14]))))
+                                      % (L[12], L["13a"], L["13b"], L[14]),
+                                      frame=FRAME + LONG_TAKE + U03_CLEAN + HELMET_KEEP)))
     # U05 音频-only：S10/S11 画外音（画面丢弃，音轨铺实拍插入）
     # v6 不重跑：submit2 合并保留 v4 旧条目；此处 prompt 仅为当前设计记录与未来全量 submit 用。
     s = [

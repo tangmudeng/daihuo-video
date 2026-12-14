@@ -301,17 +301,17 @@
   [
    "C1",
    "水管工叔",
-   "a Chinese male plumber around 45 (Use R2 to preserve his face and look: weathered friendly round face, short black hair with slight gray at the temples, white safety helmet, blue denim work overalls with shoulder straps over a navy long-sleeve work shirt, white cotton work gloves); his steel pipe wrench is tucked into the bib chest pocket; before the product reveal he SQUATS on his heels at the left-wall chrome faucet and exposed pipe, both gloved hands gripping and turning the pipe joint, repairing it while he talks, head turned toward the woman; he stands up only after the cat appears"
+   "a Chinese male plumber around 45 (Use R2 to preserve his face and look: weathered friendly round face, short black hair with slight gray at the temples, white safety helmet, blue denim work overalls with shoulder straps over a navy long-sleeve work shirt, white cotton work gloves); his steel pipe wrench is tucked into the bib chest pocket; before the product reveal he SQUATS on his heels at the left-wall chrome faucet and exposed pipe, both gloved hands gripping and turning the pipe joint, repairing it while he talks, head turned toward the woman; he stands up only in the final street shot after the repair is finished"
   ],
   [
    "C2",
    "妈妈",
-   "a Chinese mother around 32 (Use R1 to preserve her face and look: oval face, gentle tired warmth, long black hair in a low loose ponytail with face-framing strands, soft pink midi dress under a light pink open coat); her right hand holds an OPEN transparent vinyl umbrella (clear canopy, visible metal ribs, black handle) above her head tilted slightly back so her face and mouth stay fully visible; her left hand holds her smartphone at chest height like the benchmark street drama, she glances down at it only in the opening beat and then keeps her eyes on the plumber; small gestures stay around the phone-holding left hand; only in the final street shot the phone is put away in her coat pocket so her left hand can rest on the cat's back"
+   "a Chinese mother around 32 (Use R1 to preserve her face and look: oval face, gentle tired warmth, long black hair in a low loose ponytail with face-framing strands, soft pink midi dress under a light pink open coat); her right hand holds an OPEN transparent vinyl umbrella (clear canopy, visible metal ribs, black handle) above her head tilted slightly back so her face and mouth stay fully visible; her left hand holds her smartphone at chest height like the benchmark street drama, she glances down at it only in the opening beat and then keeps her eyes on the plumber; small gestures stay around the phone-holding left hand; only in the final street shot the phone is put away in her coat pocket so her left hand is free"
   ],
   [
    "C3",
    "瓦露露",
-   "the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; no mouth, no glowing parts, no blinking; head and tail may move with small smooth servo motion)"
+   "the white plush cat Walulu (Use R3 to preserve its form: round soft white plush body, small pointed ears, single gray eye patch, fluffy gray tail, two black button eyes, small pink nose; the plush surface below the nose is smooth unbroken white fur with soft closed cheeks, the eyes stay open and static, nothing on the body glows; head and tail may move with small smooth servo motion)"
   ]
  ],
  "scene": "雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）；U01 构图ref＝同源裁切 SCENE_RAINLANE_wallcrop.png（crop=640:640:0:0 墙面+龙头无地面，MD5 68e962843149c0efe796179961e63e9d，继承12-14 15:00场景裁定lineage派生非新生）",
