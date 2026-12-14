@@ -1,0 +1,91 @@
+{
+ "key": "P5",
+ "width": 736,
+ "height": 1280,
+ "film_sec": 23.808,
+ "timeline": {
+  "U01_end": 5.184,
+  "U02_end": 10.368,
+  "U03_end": 15.552,
+  "reveal": 15.552,
+  "S11": 16.952,
+  "U04": 18.624,
+  "S12_end": 20.264,
+  "S13_mid": 21.224,
+  "S13_end": 22.064
+ },
+ "ins10": 1.4,
+ "ins11": 1.672,
+ "slow": 1.1943,
+ "badge_on": [
+  [
+   15.552,
+   16.952
+  ],
+  [
+   16.952,
+   18.624
+  ],
+  [
+   18.624,
+   20.264
+  ],
+  [
+   20.264,
+   22.064
+  ]
+ ],
+ "badge_src": [
+  [
+   2.0,
+   3.4
+  ],
+  [
+   3.4,
+   5.072
+  ],
+  [
+   6.0,
+   7.64
+  ],
+  [
+   8.0,
+   9.8
+  ]
+ ],
+ "gains": [
+  1.4,
+  1.4,
+  1.4
+ ],
+ "voice_replaced": false,
+ "cuts_measured": 13,
+ "cuts_soft": 17,
+ "cut_times": [
+  1.66667,
+  3.33333,
+  5.16667,
+  6.875,
+  8.54167,
+  10.3333,
+  12.0,
+  13.7083,
+  15.5,
+  16.9167,
+  18.5833,
+  20.2917,
+  21.9583
+ ],
+ "mp4": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\成片\\walulu_P5_v1.mp4",
+ "srt": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\字幕\\walulu_P5_v1.srt",
+ "checks": {
+  "u03_burn_a": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_u03_burn_a.jpg",
+  "u03_burn_b": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_u03_burn_b.jpg",
+  "u03_burn_c": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_u03_burn_c.jpg",
+  "u4_burn_a": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_u4_burn_a.jpg",
+  "badge_s10": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_badge_s10.jpg",
+  "badge_s11": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_badge_s11.jpg",
+  "badge_s12": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_badge_s12.jpg",
+  "badge_s13": "C:\\Users\\root\\WorkBuddy\\2026-10-28-13-44-43\\video-breakdown\\带货内容设计-投流素材\\_对标新片\\P5-不用时刻陪\\验收\\P5_v1_badge_s13.jpg"
+ }
+}
