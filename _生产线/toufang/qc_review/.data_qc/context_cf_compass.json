@@ -1,0 +1,36 @@
+{
+  "collected_at": "2026-12-14T21:40:00+08:00",
+  "chengfang": {
+    "window": "2026-12-08~2026-12-14",
+    "window_note": "乘方期间数据·实时含今日；快照时点12-14 21:39；与素材级15天窗口(11-29~12-13,T+1)分开标注不相加",
+    "roi_1h": 5.04, "roi_1h_dod": "-10.00%",
+    "net_1h": 7217.00, "net_1h_dod": "+7.75%",
+    "orders_1h": 13, "orders_dod": "+8.33%",
+    "roi_24h": 4.65, "roi_24h_dod": "-16.96%",
+    "smart_coupon": 197.00,
+    "note": " Earlier 21:25 snapshot showed 5.06; 1h净成交随退款滚动更新，跨期对比须同批采集标注时点"
+  },
+  "quanyu": {
+    "window": "same page default",
+    "status": "暂无数据",
+    "note": "全域投放数据页空箱；该账户消耗全在乘方/商品自选；如实记录不补零"
+  },
+  "compass_video_rank": {
+    "window": "2026-12-07~2026-12-13",
+    "scope": "市场-内容榜单-视频榜单·自营·玩具乐器/玩具/全部",
+    "caliber": "罗盘=唯一单视频级成交归因；支付金额为区间串，不取点值；GPM由区间推导亦为区间",
+    "rows": [
+      {"rank": "我的视频", "title": "Walulu智能ai仿真宠物猫咪", "account": "Walulu毛绒旗舰店", "publish": "12/09 15:53", "plays": 83, "pay": "¥509", "likes": 0, "comments": 0, "shares": 0, "gpm_point": 6132.5, "gpm_note": "83播放极小样本，GPM点值仅作方向信号不作结论"},
+      {"rank": 1, "title": "没关系我的好朋友刷到也会给我安排的#玩偶 #礼物", "account": "瑾伊礼物铺", "publish": "12/08 01:04", "plays": "500万-750万", "pay": "¥10万-¥25万", "likes": 84700, "comments": 2047, "shares": 111300, "gpm_range": "13.3~50.0"},
+      {"rank": 2, "title": "2027新款蜂窝雪球夹儿童宝宝玩雪打雪仗神器雪球夹", "account": "大象创意好物屋", "publish": "12/04 05:38", "plays": "500万-750万", "pay": "¥10万-¥25万", "likes": 11000, "comments": 480, "shares": 5656, "gpm_range": "13.3~50.0"},
+      {"rank": 3, "title": "冬季雪地狂欢雪枪轻松发射小朋友户外玩雪玩具#雪", "account": "佰嘉严选店", "publish": "12/04 05:43", "plays": "250万-500万", "pay": "¥10万-¥25万", "likes": 20100, "comments": 684, "shares": 52100, "gpm_range": "20.0~100.0"},
+      {"rank": 4, "title": "是谁发明的噜噜和噜妹呀，也太萌了！#水豚噜噜", "account": "童宇优选臻品", "publish": "12/10 13:34", "plays": "250万-500万", "pay": "¥1万-¥2.5万", "likes": 2695, "comments": 85, "shares": 997, "gpm_range": "2.0~10.0"},
+      {"rank": 5, "title": "爆火的AI表白机器人，实测来了！全网很火的多关节", "account": "yy玩具优选圈", "publish": "12/06 01:25", "plays": "250万-500万", "pay": "¥10万-¥25万", "likes": 73, "comments": 6, "shares": 10, "gpm_range": "20.0~100.0"}
+    ]
+  },
+  "peer_benchmark_qianchuan": {
+    "ctr_vs_peers": "-9.73%",
+    "new_material_cnt_vs_peers": "+552.17%",
+    "source": "千川素材分析页平台诊断横幅 12-14"
+  }
+}
