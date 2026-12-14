@@ -49,7 +49,7 @@ def run():
         filt.append("".join(tags[4:]) + "hstack=inputs=4[r1]")
         filt.append("[r0][r1]vstack=inputs=2[out]")
         n += 1
-        outp = os.path.join(OUT, "dense_%02d.jpg" % n)
+        outp = os.path.join(OUT, "%s_%02d.jpg" % (PREFIX, n))
         cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + ["-filter_complex", ";".join(filt), "-map", "[out]", "-frames:v", "1", "-q:v", "3", outp]
         r2 = subprocess.run(cmd, capture_output=True)
         if r2.returncode != 0:
@@ -59,8 +59,14 @@ def run():
     print("done:", n)
 
 
+PREFIX = "dense"
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "run":
+        if len(sys.argv) > 2:
+            SIDS = sys.argv[2].split(",")
+        if len(sys.argv) > 3:
+            PREFIX = sys.argv[3]
         run()
     else:
         print(__doc__)
