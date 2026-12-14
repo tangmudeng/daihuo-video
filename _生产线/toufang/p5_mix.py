@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""P5《不用时刻陪》正式混剪 v7：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC（无UI叠画）。
+"""P5《不用时刻陪》正式混剪 v8：U01–U03 ＋ 实拍插入S10/S11 ＋ U04 ＋ 音轨/SRT/QC ＋ **角落UI叠画恢复**。
+
+v8（火娃12-14请求51三条整改）：①口播重写145字降节奏至6.11字/s（对标≈5.9）；②玩法引入
+（L6小程序喂食出游/L13a亲密度解锁）；③恢复角落UI叠画证据层（v5一刀切移除＝误判）。
+UI源＝官方UI录屏.mp4 cleaned crop+stack 去旧烧字幕；角落bottom-left窗(27,702,225,516)＋
+icon(29,1098,118,118)；解释在窗/反应隐藏乒乓（icon=L4；窗=L6/L8/L12/L13a）；零基pts＋tpad头垫。
 
 v7（火娃12-14 16:06四条指控整改）：U01–U04 换 v7 重生成件（蹲姿修理开场/妈手机beat/
 仅两人无领夹麦）；实拍插入**主动轮换新源**：S10=105115原片[2.6,2.6+ins10]静音、
@@ -58,6 +63,49 @@ S11_SRC = (16.2, 17.8667)          # 原速源窗＝产品音16.3–17.9离散�
 CROP36 = None                      # v7 S11 白裙抱猫中景＝全帧取景（猫头+膝上构图完整），不zoom
 # v6：U03 烧字幕带开关——v6c 全分辨率单帧复查＝无烧字幕带＋无毛绒熊→全帧不crop（zoom景别跳记录项消解）
 U03_CROP = False
+
+# ---- v8 角落UI叠画（请求51①③恢复；v5移除＝误判）----
+UI_SRC = ROOT / "_实拍素材" / "原始" / "UI录屏.mp4"   # 官方1080x1920/30fps/10.03s
+UI_TMP = P5 / "_tmp_v8"
+# 角落几何（portrait736x1280，bottom-left避脸；白描边2px；等比fill禁竖切片裁字）
+UI_WIN = (27, 702, 226, 516)     # x,y,w,h 窗（含2px白边；w/h必须偶数:yuv420p pad奇数对齐报错）
+UI_ICON = (29, 1098, 118, 118)   # icon tile
+# cleaned 源窗（去旧烧字幕带）：segA首页=crop顶+crop底stack(含亲密度卡)；segB出游；segD相册明信片
+UI_SEGS = {
+    "segA": dict(ss=0.1, to=1.0, fc="[0:v]crop=880:1340:100:120[t];[0:v]crop=880:385:100:1535[b];[t][b]vstack"),
+    "segB": dict(ss=5.2, to=6.3, fc="[0:v]crop=820:1150:140:300"),
+    "segD": dict(ss=7.6, to=8.3, fc="[0:v]crop=510:1100:150:300"),
+}
+UI_ICON_CROP = "crop=780:440:150:380"   # 加载页 Walulu小窝 wordmark（t1.5，无烧字幕）
+
+
+def build_ui_assets():
+    """生成 cleaned 角标素材：三段窗视频(等比fill到UI_WIN+白边)＋icon png。返回路径dict。"""
+    UI_TMP.mkdir(parents=True, exist_ok=True)
+    paths = {}
+    w, h = UI_WIN[2], UI_WIN[3]
+    for key, cfg in UI_SEGS.items():
+        out = UI_TMP / ("ui_%s.mp4" % key)
+        # 等比contain＋白垫＝整页干净区域全显、不裁字（v5裁字教训）；外白描边2px
+        # setsar=1 必须在 pad 前：scale decrease 残留 SAR>1 致 pad 按显示宽判「更小」报错
+        fc = cfg["fc"] + ",scale=%d:%d:force_original_aspect_ratio=decrease,setsar=1,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=white,drawbox=x=0:y=0:w=iw:h=ih:color=white:t=2,fps=%d,format=yuv420p[v]" % (w, h, w, h, FPS)
+        ok, _, err = run([FF, "-hide_banner", "-loglevel", "error", "-y",
+                          "-ss", "%.2f" % cfg["ss"], "-to", "%.2f" % cfg["to"], "-i", str(UI_SRC),
+                          "-filter_complex", fc, "-map", "[v]", "-an",
+                          "-c:v", "libx264", "-crf", "16", "-preset", "fast", str(out)])
+        if not ok:
+            raise SystemExit("UI seg %s 构建失败: %s" % (key, err[-800:]))
+        paths[key] = out
+    iw, ih = UI_ICON[2], UI_ICON[3]
+    ic = UI_TMP / "ui_icon.png"
+    ok, _, err = run([FF, "-hide_banner", "-loglevel", "error", "-y", "-ss", "1.5", "-i", str(UI_SRC),
+                      "-frames:v", "1", "-vf",
+                      UI_ICON_CROP + ",scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,drawbox=x=0:y=0:w=iw:h=ih:color=white:t=2" % (iw, ih, iw, ih),
+                      str(ic)])
+    if not ok:
+        raise SystemExit("UI icon 构建失败: %s" % err[-800:])
+    paths["icon"] = ic
+    return paths
 
 
 def run(cmd):
@@ -143,8 +191,9 @@ def main():
     norm = "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d" % (W, H, W, H)
 
     # v5（请求48①全局裁定）：不调色——AI 与实拍各自保持原生色彩，无 mixer/curves。
-    print("ins10=%.3f ins11=%.3f slow=%.3f total=%.3f speed=%.2f"
-          % (ins10, ins11, slow, total, 232 / total))
+    nchars = sum(len([c for c in t if not c.isspace()]) for t in txt.values())
+    print("ins10=%.3f ins11=%.3f slow=%.3f total=%.3f chars=%d speed=%.2f"
+          % (ins10, ins11, slow, total, nchars, nchars / total))
 
     fc = []
     # 视频段：A=U01-03(原生色) B=11补充3插入 C=104936插入(慢放) D=U04(原生色)
@@ -165,8 +214,32 @@ def main():
               % (S11_SRC[0], S11_SRC[1], slow, c36, norm, FPS))
     fc.append("[3:v]setpts=PTS-STARTPTS,fps=%d,setsar=1[vd];" % FPS)
     fc.append("[va][vb][vc][vd]concat=n=4:v=1:a=0[vcat];")
-    # v5（请求48④）：无 app 玩法口播→UI 无叙事动机，角标四路 overlay 整体移除
+    # v8（请求51①③）：恢复角落UI叠画证据层——解释在窗/反应隐藏乒乓；零基pts＋tpad透明头垫（v4工艺）
+    ui_paths = build_ui_assets()
+    ui_windows = [
+        (t1 + sp2[0][0], t1 + sp2[0][1], "icon"),   # L4 命名 icon phase（U02起=t1）
+        (t1 + sp2[2][0], t1 + sp2[2][1], "segB"),   # L6 小程序玩法·出游页（U02起=t1）
+        (t2 + sp3[1][0], t2 + sp3[1][1], "segA"),   # L8 邀请验证·首页
+        (r2 + sp4[0][0], r2 + sp4[0][1], "segD"),   # L12 记忆·相册明信片
+        (r2 + sp4[1][0], r2 + sp4[1][1], "segA"),   # L13a 亲密度解锁·首页亲密度卡
+    ]
+    ui_base = 7 + (1 if voice else 0)   # inputs: u0-3,u5,LIVE10,LIVE36,[voice],UI...
     prev = "vcat"
+    for i, (a, b, key) in enumerate(ui_windows):
+        idx = ui_base + i
+        ln = b - a
+        if key == "icon":
+            fc.append("[%d:v]trim=end=%.4f,setpts=PTS-STARTPTS,tpad=start_duration=%.4f:color=black@0[ui%d];"
+                      % (idx, ln, a, i))
+            gx, gy = UI_ICON[0], UI_ICON[1]
+        else:
+            sd = dur(ui_paths[key])
+            fc.append("[%d:v]setpts=(PTS-STARTPTS)*%.4f,tpad=start_duration=%.4f:color=black@0[ui%d];"
+                      % (idx, ln / sd, a, i))
+            gx, gy = UI_WIN[0], UI_WIN[1]
+        fc.append("[%s][ui%d]overlay=x=%d:y=%d:enable='between(t,%.4f,%.4f)'[ov%d];"
+                  % (prev, i, gx, gy, a, b, i))
+        prev = "ov%d" % i
     # 音轨：A=U01-03 B=U05 L10全句 C=104936同期滑音+U05 L11全句 D=U04(可选C3替换)
     # v4自审：音轨atrim到视频帧网格（容器音频尾垫曾致累积音画偏移）；插入音轨apad补齐帧长
     for k in range(3):
@@ -200,6 +273,12 @@ def main():
         args += ["-i", str(f)]
     if voice:
         args += ["-i", str(voice)]
+    # v8 UI inputs（顺序＝ui_windows：icon,segB,segA,segD,segA）
+    for (a, b, key) in ui_windows:
+        if key == "icon":
+            args += ["-loop", "1", "-i", str(ui_paths["icon"])]
+        else:
+            args += ["-i", str(ui_paths[key])]
     args += ["-filter_complex", "".join(fc), "-map", "[%s]" % prev, "-map", "[aout]",
              "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
              "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(out)]
@@ -243,7 +322,13 @@ def main():
     for name, t in [("u03_burn_a", t2 + 0.4), ("u03_burn_b", t2 + 2.2),
                     ("u03_burn_c", t2 + 4.2), ("u4_burn_a", r2 + 0.8),
                     ("u03_face", t2 + 1.0), ("s10_new", r0 + 0.7),
-                    ("s11_new", r1 + 0.8), ("s12_noui", r2 + 0.8)]:
+                    ("s11_new", r1 + 0.8), ("s12_noui", r2 + 0.8),
+                    ("ui_L4_icon", (ui_windows[0][0] + ui_windows[0][1]) / 2),
+                    ("ui_L6_win", (ui_windows[1][0] + ui_windows[1][1]) / 2),
+                    ("ui_L8_win", (ui_windows[2][0] + ui_windows[2][1]) / 2),
+                    ("ui_L12_win", (ui_windows[3][0] + ui_windows[3][1]) / 2),
+                    ("ui_L13a_win", (ui_windows[4][0] + ui_windows[4][1]) / 2),
+                    ("ui_off_L7", t2 + sp3[0][0] + 0.3)]:
         fp = QC_DIR / ("P5_v1_%s.jpg" % name)
         run([FF, "-hide_banner", "-loglevel", "error", "-y", "-ss", "%.3f" % t,
              "-i", str(out), "-frames:v", "1", str(fp)])
@@ -256,7 +341,10 @@ def main():
               ins10=round(ins10, 4), ins11=round(ins11, 4), slow=round(slow, 4),
               frame_grid=dict(units=nf, ins_frames=[fpb, fpc], u04_cuts=f4),
               grade="none(v5全局裁定:AI与实拍各保原生色)",
-              ui_overlay=False,
+              ui_overlay=True,
+              ui_windows=[dict(line=lid, seg=key, on=round(a, 4), off=round(b, 4))
+                          for (a, b, key), lid in zip(ui_windows, ("L4", "L6", "L8", "L12", "L13a"))],
+              ui_geometry=dict(win=list(UI_WIN), icon=list(UI_ICON)),
               live_s10="带背景音_20260512-105115(原片静音)", live_s10_src=[round(S10_START, 4), round(S10_START + ins10, 4)],
               live_s11="带背景音_20260512-104932(去背景音)", live_s11_src=list(S11_SRC),
               u03_zoom=("crop顶69%+scale=-2:H+crop=W:H(等比)" if U03_CROP

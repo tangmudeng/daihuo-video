@@ -4,8 +4,8 @@
  "video_model": "minimax-h3",
  "total_duration_sec": 23.7467,
  "aspect_ratio": "9:16",
- "chars_per_sec": 9.77,
- "voiceover_chars": 232,
+ "chars_per_sec": 6.11,
+ "voiceover_chars": 145,
  "benchmark_type": "Ⅱ类·非同行（番茄小说街头问答）",
  "scene": "雨后居民巷（SCENE_RAINLANE_wide.png：白瓷砖房/湿反光路面/左墙龙头明管/盆栽/右墙藤）；U01 构图ref＝同源裁切 SCENE_RAINLANE_wallcrop.png（crop=640:640:0:0 墙面+龙头无地面，MD5 68e962843149c0efe796179961e63e9d，继承12-14 15:00场景裁定lineage派生非新生）",
  "asset_reuse": {
@@ -22,112 +22,157 @@
   "handedness": "R12伞右手/手机左手→口播期手机入袋左手手势；R11管钳入胸袋双手自由（prompt层收敛不重生成）"
  },
  "grade": "none（v5全局裁定不调色）",
- "ui_overlay": false,
- "v7_scope": "仅U01–U04视频重生成；U05音频/15句口播/时间轴/SRT/不调色/无UI不变；实拍插入轮换新源",
+ "ui_overlay": true,
+ "ui_overlay_spec": {
+  "ruling": "火娃12-14请求51恢复角落UI叠画（v5一刀切移除＝误判）；对标§4角标窗＋火娃12-14角落硬约束；解释在窗/反应隐藏乒乓；UI从不占全屏独立镜头",
+  "geometry": "portrait736x1280角落bottom-left：窗(27,702,226,516)白描边2px等比contain不裁字(w/h偶数)；icon(29,1098,118,118)",
+  "source": "_实拍素材/原始/UI录屏.mp4(官方1080x1920/30fps)cleaned crop+stack去旧烧字幕；等比缩放禁竖切片裁字",
+  "windows": [
+   {
+    "phase": "icon",
+    "line": "L4",
+    "seg": "icon_wordmark"
+   },
+   {
+    "phase": "window",
+    "line": "L6",
+    "seg": "segB_trip"
+   },
+   {
+    "phase": "window",
+    "line": "L8",
+    "seg": "segA_home"
+   },
+   {
+    "phase": "window",
+    "line": "L12",
+    "seg": "segD_album"
+   },
+   {
+    "phase": "window",
+    "line": "L13a",
+    "seg": "segA_home"
+   },
+   {
+    "phase": "off",
+    "lines": [
+     "L5",
+     "L7",
+     "L9",
+     "L10",
+     "L11",
+     "L13b",
+     "L14"
+    ]
+   }
+  ],
+  "intimacy_evidence": "首页亲密度卡「提升亲密度解锁更多剧情和奖励喵/Lv.1浅语相安0/50」(UI录屏t0.3底部,crop去烧字幕带)"
+ },
+ "v8_scope": "口播重写145字降节奏至6.11字/s＋玩法引入(L6小程序/L13a亲密度)＋角落UI叠画恢复；U01–U05全重生成(含U05新音轨)；时间轴/实拍插入/不调色不变",
  "voiceover": [
   {
    "id": "L1",
    "speaker": "C1",
    "address": "C2",
-   "text": "陪娃玩这事，其实不用时刻守在身边。",
+   "text": "陪娃，不用时刻守着。",
    "mood": "过来人的笃定"
   },
   {
    "id": "L2",
    "speaker": "C2",
    "address": "C1",
-   "text": "每天下班还得陪过家家，我是真的累。",
+   "text": "下班陪过家家，累。",
    "mood": "疲惫的坦白"
   },
   {
    "id": "L3",
    "speaker": "C2",
    "address": "C1",
-   "text": "那你说怎么办？别又让我买毛绒玩具。",
+   "text": "那怎么办？别又买玩具。",
    "mood": "不耐将信将疑"
   },
   {
    "id": "L4",
    "speaker": "C1",
    "address": "C2",
-   "text": "你换只会回应抚摸的AI毛绒猫试试吧。",
-   "mood": "温和推荐"
+   "text": "换只AI毛绒猫，瓦露露。",
+   "mood": "温和推荐命名"
   },
   {
    "id": "L5",
    "speaker": "C2",
    "address": "C1",
-   "text": "毛绒还能回应人？你别逗我了，不信。",
+   "text": "毛绒能陪娃？不信。",
    "mood": "怀疑反问"
   },
   {
    "id": "L6",
    "speaker": "C1",
    "address": "C2",
-   "text": "它连孩子昨天说过的话都记得住。",
-   "mood": "抛卖点"
+   "text": "小程序里喂食出游，它都懂。",
+   "mood": "抛小程序玩法卖点"
   },
   {
    "id": "L7",
    "speaker": "C2",
    "address": "C1",
-   "text": "就一只毛绒怎么会记得？你又骗我。",
+   "text": "毛绒怎么会懂？骗我。",
    "mood": "升级质疑"
   },
   {
    "id": "L8",
    "speaker": "C1",
    "address": "C2",
-   "text": "骗没骗你，你仔细看就知道，别眨眼啊。",
+   "text": "仔细看，别眨眼。",
    "mood": "邀请验证"
   },
   {
    "id": "L9",
    "speaker": "C2",
    "address": "C1",
-   "text": "那你快演示啊，我可盯着呢，别拖。",
+   "text": "快演示，我盯着。",
    "mood": "催促盯着"
   },
   {
    "id": "L10",
    "speaker": "C1",
    "address": "C2",
-   "text": "摸它它就动，你亲眼看看，不假的。",
+   "text": "摸它，它就动。",
    "mood": "画外笃定"
   },
   {
    "id": "L11",
    "speaker": "C2",
    "address": "C1",
-   "text": "它真出声了，真的好可爱。",
+   "text": "真出声了，好可爱。",
    "mood": "画外惊喜"
   },
   {
    "id": "L12",
    "speaker": "C3",
    "address": "C3",
-   "text": "昨天你说想吃草莓蛋糕，我都记得。",
+   "text": "你说想吃蛋糕，我记得。",
    "mood": "固定合成声线的柔软记忆"
   },
   {
    "id": "L13a",
    "speaker": "C1",
    "address": "C2",
-   "text": "六十多种行为全敞开。",
-   "mood": "敞开枚举"
+   "text": "亲密度养高，新动作解锁。",
+   "mood": "亲密度解锁枚举"
   },
   {
    "id": "L13b",
    "speaker": "C1",
    "address": "C2",
-   "text": "聊天要联网，抚摸不用。",
+   "text": "抚摸不用联网。",
    "mood": "清楚边界"
   },
   {
    "id": "L14",
    "speaker": "C2",
    "address": "camera",
-   "text": "我这就去搜瓦露露，给娃来一只呀。",
+   "text": "我这就去搜瓦露露。",
    "mood": "决定行动"
   }
  ],
@@ -201,7 +246,7 @@
    "no": 6,
    "duration_sec": 1.875,
    "shot_size": "近景·蹲高",
-   "visual": "叔抛出记忆卖点、眼神笃定；妈妈画缘侧耳",
+   "visual": "叔抛出小程序玩法卖点（喂食/出游口头命名，角标窗segB出游页同屏作证）、眼神笃定；妈妈画缘侧耳",
    "camera": "固定",
    "voiceover_ids": [
     "L6"
@@ -279,7 +324,7 @@
    "no": 12,
    "duration_sec": 1.7083,
    "shot_size": "产品特写",
-   "visual": "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证）",
+   "visual": "AI产品特写：白猫独在浅木桌、猫头舵机小幅抬向画外妈妈、面部闭合无口型；Walulu固定合成声线演绎记忆（裁定v3 P14：标演绎非实证；角标窗segD相册明信片同屏作证）",
    "camera": "固定",
    "voiceover_ids": [
     "L12"
@@ -292,7 +337,7 @@
    "no": 13,
    "duration_sec": 1.6667,
    "shot_size": "中景双人",
-   "visual": "对标F→揭示后：叔已站起摊双掌枚举敞开、再竖一指说边界；妈妈手机入袋、左手扶猫背、右手撑开透明伞、白猫在桌右下",
+   "visual": "对标F→揭示后：叔已站起摊双掌枚举亲密度解锁（角标窗segA首页亲密度卡同屏作证）、再竖一指说边界（窗隐藏）；妈妈手机入袋、左手扶猫背、右手撑开透明伞、白猫在桌右下",
    "camera": "固定",
    "voiceover_ids": [
     "L13a",
