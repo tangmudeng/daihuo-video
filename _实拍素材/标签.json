@@ -99,7 +99,8 @@
  },
  "11（补充3）": {
   "plays": [
-   "P3"
+   "P3",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -109,7 +110,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "手摸背；蝴蝶结疑似贴纸；黄格桌布货架背景",
+  "note": "手摸背；蝴蝶结疑似贴纸；黄格桌布货架背景 〔12-14复核v2〕3帧手掌顺摸无动作→只计P18撸猫画面",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -121,7 +122,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "11（补充4）": {
   "plays": [
@@ -328,7 +330,9 @@
  "15": {
   "plays": [
    "P3",
-   "P6"
+   "P6",
+   "P7",
+   "P18"
   ],
   "cats": [
    "物理触摸",
@@ -339,7 +343,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "手摸背，灰尾蓬松明显",
+  "note": "手摸背，灰尾蓬松明显 〔12-14复核v2〕8帧:掌摸背f1-3→手离后灰尾平伸→卷曲上抬f5-7→再平伸f8,同镜触摸→尾舵机因果成立,幅度明显→P7实证",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -351,11 +355,13 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "16": {
   "plays": [
-   "P3"
+   "P3",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -365,7 +371,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "住家沙发手摸背，泰迪熊道具",
+  "note": "住家沙发手摸背，泰迪熊道具 〔12-14复核v2〕8帧沙发顺摸背:头向/尾位全程不动→只计撸猫画面P18,不计舵机;沙发触摸+舵机缺口仍在",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -377,7 +383,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "17": {
   "plays": [
@@ -407,7 +414,11 @@
  },
  "18": {
   "plays": [
-   "P1"
+   "P1",
+   "P5",
+   "P6",
+   "P7",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -417,7 +428,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "手摸/猫进窝",
+  "note": "手摸/猫进窝 〔12-14复核v2〕8帧:f1-5摸头头向侧→正同镜头舵机→P5/P7;f6-8切机位(云墙→KT墙)尾动无触摸→P6仅独立镜",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -429,7 +440,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "19": {
   "plays": [
@@ -572,7 +584,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "品牌绿板背景手摸背",
+  "note": "品牌绿板背景手摸背 〔12-14复核v2〕8帧:f1指触背后无动作,后段头'转向'实为zoom推近→非舵机,维持P3",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -584,7 +596,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251023-161732": {
   "plays": [],
@@ -692,7 +705,7 @@
  "20251023-162137": {
   "plays": [
    "P1",
-   "P5"
+   "P18"
   ],
   "cats": [
    "物理触摸",
@@ -703,7 +716,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "户外公园木桌，手托/摸；横屏1280x720产品偏左，裁竖屏会切产品需重新构图",
+  "note": "户外公园木桌，手托/摸；横屏1280x720产品偏左，裁竖屏会切产品需重新构图 〔12-14复核v2〕8帧:仅疑似微pitch幅度不足→P5撤;摸头画面计P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -715,7 +728,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251023-162157": {
   "plays": [
@@ -817,7 +831,8 @@
  },
  "20251024-171835": {
   "plays": [
-   "P3"
+   "P3",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -827,7 +842,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "腿上摸背",
+  "note": "腿上摸背 〔12-14复核v2〕3帧顺摸背无动作→只计P18撸猫画面",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -839,7 +854,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251024-171840": {
   "plays": [
@@ -1089,7 +1105,8 @@
  },
  "20251028-194530": {
   "plays": [
-   "P5"
+   "P1",
+   "P18"
   ],
   "cats": [
    "抱姿/姿态变化",
@@ -1100,19 +1117,20 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "臂弯抱猫头转向",
+  "note": "臂弯抱猫头转向 〔12-14复核v2〕8帧头向恒定右上,原'抱持头转向'误判→P5撤,改触摸互动镜",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
   "audio_grade": "A待听",
   "labeled": true,
-  "use_role": "舵机动作镜",
+  "use_role": "触摸互动镜",
   "audio_plan": "C",
   "audio_note": "画面用；默认声音替换（旁白/AI后期）；如后续确认产品同期声可升级B",
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251028-194545": {
   "plays": [],
@@ -1491,7 +1509,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "灰尾特写三帧角度变化＝尾舵机，住家床",
+  "note": "灰尾特写三帧角度变化＝尾舵机，住家床 〔12-14复核v2〕3帧灰尾位置变化确认→P6纯舵机(无触摸)维持",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -1503,7 +1521,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251112-160806": {
   "plays": [
@@ -1517,7 +1536,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "灰尾特写抬起/摆动＝尾舵机",
+  "note": "灰尾特写抬起/摆动＝尾舵机 〔12-14复核v2〕3帧灰尾平→抬确认→P6纯舵机(无触摸)维持",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -1529,7 +1548,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251112-160816": {
   "plays": [],
@@ -1757,7 +1777,8 @@
  },
  "20251112-161109": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -1767,7 +1788,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "星星贴纸手摸头",
+  "note": "星星贴纸手摸头 〔12-14复核v2〕8帧指按头顶头向左→正→左,疑似手推压,待火娃目视裁定;摸头画面计P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -1779,7 +1800,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251112-161126": {
   "plays": [],
@@ -1971,7 +1993,8 @@
  },
  "20251113-110405": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -1981,7 +2004,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "樱桃贴纸手摸头(美甲)",
+  "note": "樱桃贴纸手摸头(美甲) 〔12-14复核v2〕8帧摸头/背头向左→正→右摆,疑似手推压,待火娃目视裁定;撸猫画面计P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -1993,7 +2016,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251113-110422": {
   "plays": [],
@@ -2045,7 +2069,8 @@
  },
  "20251113-110521": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -2055,7 +2080,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "樱桃贴纸手摸",
+  "note": "樱桃贴纸手摸 〔12-14复核v2〕8帧摸头→触颊头向左右摆,疑似手推压,待火娃目视裁定;撸猫画面计P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -2067,7 +2092,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "20251113-110548": {
   "plays": [],
@@ -2219,7 +2245,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "逗猫棒猫窝；音轨为数字静音→无产品同期声，只作画面/动作幅度校准",
+  "note": "逗猫棒猫窝；音轨为数字静音→无产品同期声，只作画面/动作幅度校准 〔12-14复核v2〕1.25s逗猫棒接近无触摸,头静止→无舵机证据,只作场景/道具镜",
   "sound": "静音轨(数字静音,-inf)",
   "role": "Walulu白猫",
   "group": "主库",
@@ -2231,7 +2257,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "3.1": {
   "plays": [
@@ -2447,7 +2474,11 @@
  },
  "5（2）": {
   "plays": [
-   "P1"
+   "P1",
+   "P3",
+   "P6",
+   "P7",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -2457,7 +2488,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "儿童出镜趴桌摸猫，需监护人授权；监护人授权已解决（火娃 2026-12-10 21:42 确认）",
+  "note": "儿童出镜趴桌摸猫，需监护人授权；监护人授权已解决（火娃 2026-12-10 21:42 确认） 〔12-14复核v2〕8帧:儿童掌摸背f3起→灰尾直立→左倾f4-5→回直立f6-8,同镜触摸→尾舵机成立→P7实证(授权已解决)",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -2470,11 +2501,13 @@
   "gate_note": "儿童出镜：监护人授权已解决（火娃 2026-12-10 21:42 确认），解禁入候选",
   "need_listen": false,
   "insert_pool": false,
-  "child_authorized": true
+  "child_authorized": true,
+  "recheck_1214": "v2"
  },
  "6": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -2484,7 +2517,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "手摸头毛毯置物架背景",
+  "note": "手摸头毛毯置物架背景 〔12-14复核v2〕8帧摸头头向恒定→无舵机,维持P1+P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -2496,7 +2529,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "6565653": {
   "plays": [],
@@ -2645,7 +2679,9 @@
  },
  "j676": {
   "plays": [
-   "P3"
+   "P3",
+   "P6",
+   "P7"
   ],
   "cats": [
    "物理触摸"
@@ -2655,7 +2691,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "化妆刷刷背/尾，灰尾可见；刷非手",
+  "note": "化妆刷刷背/尾，灰尾可见；刷非手 〔12-14复核v2〕8帧:刷具顺刷背全程→灰尾左→右→左摆动同镜因果成立→P7实证(刺激为刷非掌);左上平板屏幕入画→crop",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -2664,10 +2700,11 @@
   "use_role": "触摸互动镜",
   "audio_plan": "D",
   "audio_note": "本就无声；画面用，声音由 AI 后期或分镜旁白/自白覆盖",
-  "gate": "none",
-  "gate_note": "",
+  "gate": "crop",
+  "gate_note": "左上平板屏幕入画,裁切避让(R1)",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "动作_128": {
   "plays": [
@@ -3435,7 +3472,8 @@
  "带背景音_20260512-104932": {
   "plays": [
    "P1",
-   "P8"
+   "P8",
+   "P18"
   ],
   "cats": [
    "物理触摸",
@@ -3447,7 +3485,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "成人白裙抱猫膝上摸头，红沙发；现场指导人声5.1-12.46s已避让；商场嘈杂；静音窗连带删除产品签名窗→重叠段改用仅降噪版；产品音签名见 去背景音_QC.json",
+  "note": "成人白裙抱猫膝上摸头，红沙发；现场指导人声5.1-12.46s已避让；商场嘈杂；静音窗连带删除产品签名窗→重叠段改用仅降噪版；产品音签名见 去背景音_QC.json 〔12-14复核v2〕8帧头向变化随抱提手势=手动摆位→不计舵机;摸头画面计P18",
   "sound": "环境+人声",
   "role": "Walulu白猫",
   "group": "带背景音",
@@ -3485,7 +3523,8 @@
   "audio_note": "去背景音版；取产品音干净秒段（见 audio_use）",
   "gate": "none",
   "gate_note": "",
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "带背景音_20260512-104936": {
   "plays": [
@@ -3554,7 +3593,8 @@
  "带背景音_20260512-105115": {
   "plays": [
    "P1",
-   "P8"
+   "P8",
+   "P18"
   ],
   "cats": [
    "物理触摸",
@@ -3566,7 +3606,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "手托猫摸头；现场配置网络对话多段已避让；静音窗连带删除产品签名窗→重叠段改用仅降噪版；产品音签名见 去背景音_QC.json",
+  "note": "手托猫摸头；现场配置网络对话多段已避让；静音窗连带删除产品签名窗→重叠段改用仅降噪版；产品音签名见 去背景音_QC.json 〔12-14复核v2〕8帧头向回正发生在掌仍按压时→疑似手动辅助,待火娃目视裁定;摸头画面计P18",
   "sound": "环境+人声",
   "role": "Walulu白猫",
   "group": "带背景音",
@@ -3614,7 +3654,8 @@
   "audio_note": "去背景音版；取产品音干净秒段（见 audio_use）",
   "gate": "none",
   "gate_note": "",
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "开箱": {
   "plays": [
@@ -4005,7 +4046,8 @@
  },
  "飞书20251027-165448": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -4015,7 +4057,7 @@
   "form": "ok",
   "forbidden": [],
   "verdict": "pass",
-  "note": "蕾丝帽手摸头",
+  "note": "蕾丝帽手摸头 〔12-14复核v2〕3帧摸头头向微变不足裁定→只计P18撸猫画面",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -4027,11 +4069,13 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "飞书20251027-165807": {
   "plays": [
-   "P1"
+   "P1",
+   "P18"
   ],
   "cats": [
    "抱姿/姿态变化",
@@ -4042,7 +4086,7 @@
   "form": "partial",
   "forbidden": [],
   "verdict": "conditional",
-  "note": "臂弯抱猫摸头；灰斑淡",
+  "note": "臂弯抱猫摸头；灰斑淡 〔12-14复核v2〕8帧头向随掌摆但疑似手推压/抱持调整,待火娃目视裁定;摸头画面计P18",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -4054,11 +4098,13 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "飞书20251027-165811": {
   "plays": [
-   "P3"
+   "P3",
+   "P18"
   ],
   "cats": [
    "物理触摸"
@@ -4068,7 +4114,7 @@
   "form": "partial",
   "forbidden": [],
   "verdict": "conditional",
-  "note": "臂弯抱猫摸背；灰斑淡",
+  "note": "臂弯抱猫摸背；灰斑淡 〔12-14复核v2〕3帧摸头头向微变不足裁定→只计P18撸猫画面",
   "sound": "",
   "role": "Walulu白猫",
   "group": "主库",
@@ -4080,7 +4126,8 @@
   "gate": "none",
   "gate_note": "",
   "need_listen": false,
-  "insert_pool": false
+  "insert_pool": false,
+  "recheck_1214": "v2"
  },
  "飞书20251027-165815": {
   "plays": [
