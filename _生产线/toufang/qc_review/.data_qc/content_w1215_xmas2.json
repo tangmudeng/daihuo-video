@@ -1,0 +1,14 @@
+{
+ "material_id": "7720474529467432969",
+ "name": "2026.12.18圣诞2.mp4",
+ "window": "2026-12-15~2026-12-21",
+ "source": "预览缓存首段取证(Chrome Cache f_00ffa8,1MB截断)＋AudioTranscribe首段ASR",
+ "duration_sec": 48.2,
+ "duration_method": "ffprobe format=duration(moov在头=完整时长真值48.21s)",
+ "script_verbatim_opening": "妈妈我想要能讲。",
+ "verbatim_note": "ASR首段原文，首段即截断；孩子愿望开场",
+ "hook_frame": "assets/hook_w1215_xmas2.jpg",
+ "preview_mp4": "assets/prev_w1215_xmas2.mp4",
+ "gap": "中后段逐字未取到(缓存仅首段且首句即截断；内容分析T+1未出数)，不编造",
+ "collected_at": "2026-12-22"
+}

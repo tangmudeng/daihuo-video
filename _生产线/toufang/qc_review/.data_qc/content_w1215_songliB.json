@@ -1,0 +1,14 @@
+{
+ "material_id": "7719038028220481587",
+ "name": "2026.12.14-AI自产送礼B.mp4",
+ "window": "2026-12-15~2026-12-21",
+ "source": "预览缓存首段取证(Chrome Cache f_00ffc9,1MB截断)＋AudioTranscribe首段ASR",
+ "duration_sec": 34.3,
+ "duration_method": "ffprobe format=duration(moov在头=完整时长真值34.34s)",
+ "script_verbatim_opening": "猫毛过敏的，我也是养上猫了，/全靠闺蜜送的这只电子小猫给我。",
+ "verbatim_note": "ASR首段原文；过敏反差钩子＋闺蜜送礼路线",
+ "hook_frame": "assets/hook_w1215_songliB.jpg",
+ "preview_mp4": "assets/prev_w1215_songliB.mp4",
+ "gap": "中后段逐字未取到(缓存仅首段；内容分析T+1未出数)，不编造",
+ "collected_at": "2026-12-22"
+}

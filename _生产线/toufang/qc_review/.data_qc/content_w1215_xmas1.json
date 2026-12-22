@@ -1,0 +1,14 @@
+{
+ "material_id": "7720474548197965862",
+ "name": "2026.12.18圣诞1.mp4",
+ "window": "2026-12-15~2026-12-21",
+ "source": "预览缓存首段取证(Chrome Cache f_00ffd1,1MB截断)＋AudioTranscribe首段ASR",
+ "duration_sec": 43.8,
+ "duration_method": "ffprobe format=duration(moov在头=完整时长真值43.84s)",
+ "script_verbatim_opening": "先别开，猜猜里面是什么？",
+ "verbatim_note": "ASR首段原文；悬念开箱开场",
+ "hook_frame": "assets/hook_w1215_xmas1.jpg",
+ "preview_mp4": "assets/prev_w1215_xmas1.mp4",
+ "gap": "中后段逐字未取到(缓存仅首段；内容分析T+1未出数)，不编造",
+ "collected_at": "2026-12-22"
+}

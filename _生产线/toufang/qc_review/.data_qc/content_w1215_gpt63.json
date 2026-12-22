@@ -1,0 +1,14 @@
+{
+ "material_id": "7719147273913876489",
+ "name": "2026.12.14-GPT6.3Astra.mp4",
+ "window": "2026-12-15~2026-12-21",
+ "source": "预览缓存首段取证(Chrome Cache f_00ffb9,1MB截断)＋AudioTranscribe首段ASR",
+ "duration_sec": 29.4,
+ "duration_method": "ffprobe format=duration(moov在头=完整时长真值29.42s)",
+ "script_verbatim_opening": "哇噜噜早上好！妈妈用英语怎么说 good morning mom good morning mom早上好！/宝宝哇噜噜运动鞋用。",
+ "verbatim_note": "ASR首段原文；孩子问→产品原声英语答同镜＝译法表范式",
+ "hook_frame": "assets/hook_w1215_gpt63.jpg",
+ "preview_mp4": "assets/prev_w1215_gpt63.mp4",
+ "gap": "中后段逐字未取到(缓存仅首段；内容分析T+1未出数)，不编造",
+ "collected_at": "2026-12-22"
+}

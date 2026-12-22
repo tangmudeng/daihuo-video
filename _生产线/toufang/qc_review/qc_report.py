@@ -41,7 +41,7 @@ def grade(m):
         return "优质", "t-green"
     if v in ("烧钱零成交", "亏损"):
         return "劣质", "t-red"
-    if v in ("退款偏高", "低效"):
+    if v in ("退款偏高", "低效", "中等"):
         return "待优化", "t-amber"
     return "观察", "t-gray"
 
@@ -58,17 +58,22 @@ def rec(m):
         if (m.get("refund_rate_24h") or 0) >= 0.30:
             return "建议核退款后小幅加预算", "t-amber"
         return "建议小幅加预算", "t-green"
-    if v == "低效":
+    if v in ("低效", "中等"):
         return "建议降出价观察", "t-amber"
+    if v == "低耗零成交":
+        return "建议保持观察(低耗)", "t-gray"
     return "建议保持观察", "t-gray"
 
 
-def load(dirp: Path):
-    mats = sorted(dirp.glob("materials_*.json"))
-    snap = json.loads(mats[-1].read_text(encoding="utf-8"))
+def load(dirp: Path, materials=None, ctxname=None):
+    if materials:
+        snap = json.loads((dirp / materials).read_text(encoding="utf-8"))
+    else:
+        mats = sorted(dirp.glob("materials_*.json"))
+        snap = json.loads(mats[-1].read_text(encoding="utf-8"))
     contents = {json.loads(p.read_text(encoding="utf-8"))["material_id"]:
                 json.loads(p.read_text(encoding="utf-8")) for p in sorted(dirp.glob("content_*.json"))}
-    ctx = json.loads((dirp / "context_cf_compass.json").read_text(encoding="utf-8"))
+    ctx = json.loads((dirp / (ctxname or "context_cf_compass.json")).read_text(encoding="utf-8"))
     return snap, contents, ctx
 
 
@@ -114,6 +119,8 @@ USMILE_A = {
 # mp4/strip/sheet 均为相对报告(_交付报告/)的路径；本地原片=项目内实测文件，可直接播放。
 COMPASS_URL = ("https://compass.jinritemai.com/shop/chance/rank-video?rank_type=1&date_type=21"
                "&date_value=1796140800%2C1796659200")
+COMPASS_URL_W2 = ("https://compass.jinritemai.com/shop/chance/rank-video?rank_type=1&date_type=21"
+                  "&date_value=1797264000%2C1797782400")
 JC_URL = "https://aic.oceanengine.com/workbench?bpId=1862450582335684"
 MEDIA = "../_素材库/qianchuan/media/"
 ASSETS = "assets/"
@@ -259,6 +266,37 @@ BENCH = {
         "gap": "本地无原片（蝉妈妈快照仅文案与数据），画面逐镜未取到；原片点上方抖音链接观看。",
         "lesson": "省妈=可观察行为结果不是形容词；每条千川片固定一栏省妈镜",
     },
+    "c3": {
+        "kind": "同类·AI声控机器人（罗盘TOP3·低价直效）", "title": "AI声控可动玩偶，智能机器人摆件，把玩解压超有趣",
+        "account": "立冬居家百货铺 · 12/12 10:26 · 34s", "url": COMPASS_URL_W2, "login": True,
+        "url_note": "罗盘·内容榜单·视频榜(12-15~12-21)：点TOP3行缩略图即播原片（需登录）",
+        "mp4": ASSETS + "prev_w1215_c3.mp4", "strip": ASSETS + "hook_w1215_c3.jpg",
+        "strip_cap": "原片开场帧实测（男孩托蓝头机器人＋『12.9元包邮』爆单贴）",
+        "data": "34s／观看500万-750万／支付¥25万-50万／赞5,558／评121／转835／GPM 33.3~100",
+        "hook": "12.9元，12.9元，是的你没有听错，就是这款卖爆（开场口播ASR）",
+        "beats": ["0-3s 钩子：男孩双手托银色蓝头机器人同框＋价格贴『12.9元包邮』＋『爆单』角标＝低价冲动直效开场",
+                  "≈4s 夫妻桌边坐、机器人站立桌面＝家庭把玩场景镜（价格贴持续在屏）",
+                  "≈7s 开箱：黑色礼盒开盖、托架内机器人部件、手提起机器人＝礼盒仪式感＋实物实证",
+                  "互动结构：赞5,558/转835但支付25-50万＝直效型不靠互动靠成交"],
+        "gap": "内嵌mp4为预览缓存首段(≈前4s,1MB截断)；中段/尾段画面为罗盘播放器实测采样帧(≈4s/7s)文字记录，逐字口播仅开场ASR，不编造其余台词。",
+        "lesson": "低价直效钩子=价格贴+实物同框+开箱实证；注意12.9元客单≠我们599元客单，路线可借『声控可动当场演示』不可借价格战",
+    },
+    "c6": {
+        "kind": "非同类·圣诞礼物拆拆乐（罗盘TOP6·季节直效）", "title": "圣诞节送女儿的礼物就选它了！拆开礼物孩子可以自…",
+        "account": "彩虹糖的杂货铺 · 12/13 10:07 · 40s", "url": COMPASS_URL_W2, "login": True,
+        "url_note": "罗盘·内容榜单·视频榜(12-15~12-21)：点TOP6行缩略图即播原片（需登录）",
+        "mp4": ASSETS + "prev_w1215_c6.mp4", "strip": ASSETS + "hook_w1215_c6.jpg",
+        "strip_cap": "原片开场帧实测（圣诞老人盲盒包装＋『圣诞戳戳乐小盲盒』字幕）",
+        "data": "40s／观看250万-500万／支付¥10万-25万／赞12／评2／转17／GPM 20~100（极低互动高成交）",
+        "hook": "圣诞节不知道送女儿啥礼物的这个（开场口播ASR）",
+        "beats": ["0-5s 钩子：手扶圣诞老人戳戳乐盲盒包装＋字幕『圣诞戳戳乐小盲盒』＝季节送礼悬念开场",
+                  "≈10s 圣诞树造型戳戳乐板全景（红树+洞位）＋字幕『真的太有创意了』＝产品形态实证",
+                  "≈11s 洞位抠开特写：托盘内金色小饰品＋字幕『足足有24份小惊喜』＝数量惊喜可视化",
+                  "≈14-15s 手链饰品摆盘特写＋字幕『超精致的圣诞袜』＝赠品/内容物精致度实证",
+                  "互动结构：赞12/转17但支付10-25万＝直效礼物路线，不靠互动靠成交"],
+        "gap": "内嵌mp4为预览缓存首段(≈前3s,1MB截断)；中段画面为罗盘播放器实测采样帧(≈10/11/14s)文字记录，逐字口播仅开场ASR，不编造其余台词。",
+        "lesson": "季节礼物直效=『不知道送啥→这个』悬念句＋开箱惊喜数量可视化；我们圣诞1/2同季节同礼物却烧钱零成交＝缺悬念句与惊喜实证镜",
+    },
 }
 
 
@@ -335,6 +373,34 @@ HOOK_1214 = [
      "展示0／点击0／消耗0", "warn", "尚未分发，先观察；起量后再判钩子"),
 ]
 
+# 12-15~12-21 六条重点素材·钩子级＋开场逐字（预览缓存首段ffprobe时长＋首段ASR；钩子帧=缓存首段抽帧实测）
+HOOK_1215 = [
+    ("2026.12.10-内容带货", "打断式冲突＋科普问答", "w1215_1210",
+     "等等干嘛？我正在挑玩具呢。", "123s",
+     "消耗¥392.13／CTR 4.24%／CVR 2.38%／净ROI 1.53／1单", "usmileB", "warn",
+     "本周1单ROI1.53：钩子带点击也带了一点转化，但123s科普长剧＋功能词堆砌把ROI拖在目标4.35之下，且占账户消耗一半"),
+    ("2026.12.14-AI自产对标", "瞒着老公·悬念礼物", "w1215_duibiao",
+     "瞒着老公，我给女儿买了只会说话的猫，现在她放学回家先跟它说上半小时，我居然能坐下来喝完一杯热…", "31.1s",
+     "消耗¥98.39／CTR 5.86%／CVR 0%／净ROI 0", None, "bad",
+     "上周1单ROI54.64是小样本；本周27点击0单＝钩子留点击不留成交；悬念开场后缺实机原声答同镜承接闭环"),
+    ("2026.12.14-GPT6.3Astra", "孩子提问→原声英语答", "w1215_gpt63",
+     "哇噜噜早上好！妈妈用英语怎么说 good morning mom good morning mom 早上好！", "29.4s",
+     "消耗¥75.66／CTR 3.31%／CVR 4.55%／净ROI 7.39／1单", "ebo", "ok",
+     "孩子问→产品原声英语答同镜＝译法表范式踩对，1单ROI7.39（小样本）值得小幅加预算验证"),
+    ("2026.12.14-AI自产送礼B", "过敏反差·闺蜜送礼", "w1215_songliB",
+     "猫毛过敏的，我也是养上猫了，全靠闺蜜送的这只电子小猫给我。", "34.3s",
+     "消耗¥72.36／CTR 3.80%／CVR 0%／净ROI 0", "c6", "bad",
+     "过敏反差钩子不错(CTR3.80%)但『闺蜜送』缺收礼人惊喜反应同镜＋转发句，CVR 0"),
+    ("2026.12.18圣诞2", "孩子愿望·圣诞礼物", "w1215_xmas2",
+     "妈妈我想要能讲…（首段截断）", "48.2s",
+     "消耗¥45.82／CTR 3.64%／CVR 0%／净ROI 0", "c6", "bad",
+     "『妈妈我想要能讲…』孩子愿望开场对，但全片缺实机答实证镜＋礼物惊喜镜，CVR 0"),
+    ("2026.12.18圣诞1", "悬念开箱·圣诞礼物", "w1215_xmas1",
+     "先别开，猜猜里面是什么？", "43.8s",
+     "消耗¥27.98／CTR 3.05%／CVR 0%／净ROI 0", "c6", "bad",
+     "『先别开猜猜』悬念对但后段缺惊喜数量可视化（对照c6『足足有24份小惊喜』），CVR 0"),
+]
+
 # 06 同类/非同类对标 → 我们重点素材映射
 BENCH_MAP = [
     ("同类·AI玩具", "JC-V2-01 飞飞兔升级款（即创真投流）", "CTR 4.41%／CVR 2.31%（同类投放基准线）",
@@ -403,9 +469,48 @@ def build_adjust(ms):
     ]
 
 
+def build_adjust_w2(ms):
+    """08 制作反推·12-15~12-21 周实例。"""
+    mdb = find(ms, "AI自产对标"); mgpt = find(ms, "GPT6.3Astra"); m1210 = find(ms, "2026.12.10")
+    mx1 = find(ms, "圣诞1"); mx2 = find(ms, "圣诞2"); msb = find(ms, "送礼B")
+    def d(m):
+        if not m:
+            return "（本窗无此素材）"
+        return f"{m['name']}：消耗{fmt_money(m['cost'])}、净ROI {fmt_roi(m['roi_1h'])}、{m['net_orders_1h'] or 0:.0f}单"
+    n_pay = sum(1 for m in ms if (m["net_1h"] or 0) > 0)
+    burn_cost = sum(m["cost"] or 0 for m in ms if m["verdict"] == "烧钱零成交")
+    return [
+        ("钩子留点击≠留成交：前3秒悬念后必须接实机原声答",
+         "结论：CTR高只证明钩子留人；CVR才证明闭环。悬念/冲突开场后3秒内必须给产品原声或可观察结果。",
+         "做法：分镜表加『第4秒承接镜』必填栏（原声答/实证/惊喜反应三选一），写不出不立项。",
+         f"实例：{d(mdb)}＝CTR5.86%留点击但27点击0单；对照{d(mgpt)}＝孩子问→原声英语答同镜CVR4.55%。上周对标1单54.64是小样本，本周归零＝教训不是路线否定而是承接镜缺失。"),
+        ("卖点说人话：功能词→场景句→可观察实证（维持一票否决）",
+         "结论：用户为看得懂的场景收益买单；『会说话的猫』要拍成『孩子问→猫原声答』同镜。",
+         "做法：每句卖点按译法表v1改写＋配实证镜；评审功能直述句一票否决。",
+         f"实例：{d(mgpt)}开场『妈妈用英语怎么说→good morning mom』＝场景句+原声实证踩对；{d(m1210)}脚本『第三代智能AI/云端大模型』＝功能堆砌ROI仅1.53。"),
+        ("千川只投20-35s：123s长剧继续错配",
+         "结论：时长错配流量语境的结论本周被再次验证：123s占消耗一半却ROI1.53。",
+         "做法：排期表『流量语境』列硬闸：千川冷流量>35s打回；问答乒乓长剧转自然流。",
+         f"实例：{d(m1210)}＝123s千川冷流量ROI1.53低于目标4.35；本窗有成交的{d(mgpt)}＝29.4s。"),
+        ("季节礼物片=悬念句＋惊喜数量可视化＋收礼人反应同镜",
+         "结论：圣诞窗口季节流量在涨（罗盘TOP5/6皆圣诞片），我们圣诞1/2却烧钱零成交＝缺礼物直效三件套。",
+         "做法：礼物片固定三镜：『不知道送啥→这个』悬念句／开箱惊喜数量字幕／收礼人表情同镜；对照罗盘TOP6拆拆乐逐镜改。",
+         f"实例：{d(mx1)}＋{d(mx2)}＝合计¥73.80零成交；对照罗盘TOP6拆拆乐赞12却支付¥10-25万＝『先别开猜猜』+『足足24份小惊喜』+饰品特写。"),
+        ("退款侵蚀在大盘不在本窗素材：加预算前核托管/直播子集",
+         "结论：本窗13条素材1h/24h退款全0，但大盘同窗1h退款8.28%(环比+31.64%)＝侵蚀在全店托管/直播子集，别砍错对象。",
+         "做法：加预算审批加『24h退款复核＋子集定位』前置；先核托管/直播订单集中度再决定砍谁。",
+         f"实例：大盘同窗净ROI4.66达标但净成交环比-25.75%、退款率+31.64%；素材级{len(ms)}条退款全0＝问题不在短视频素材。"),
+        ("少而精：烧钱4条占31%消耗，产能转钩子A/B",
+         "结论：本窗9条有消耗仅3条有净成交；烧钱4条合计¥{:.2f}＝31%消耗无效。".format(burn_cost),
+         "做法：周产能改报『钩子实验数/胜出率』；连续7天零成交且消耗≥10淘汰；优质结构裂变≤3版。",
+         f"实例：本窗{len(ms)}条仅{n_pay}条有净成交；GPT6.3(7.39)与送礼A(9.90,已删除)是小样本优质＝先小预算复验再裂变，不直接放量。"),
+    ]
+
+
 def build(snap, contents, ctx, out: Path):
     ms = snap["materials"]
     per = snap["period"]; win = f"{per['begin']} ~ {per['end']}"
+    W2 = per["begin"] == "2026-12-15"
     cost = sum(m["cost"] or 0 for m in ms)
     net = sum(m["net_1h"] or 0 for m in ms)
     orders = sum(m["net_orders_1h"] or 0 for m in ms)
@@ -417,8 +522,12 @@ def build(snap, contents, ctx, out: Path):
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     cf = ctx["chengfang"]; cfs = ctx.get("chengfang_same_window", cf); qy = ctx["quanyu"]
     cp = ctx["compass_video_rank"]; peer = ctx["peer_benchmark_qianchuan"]
-    adjust = build_adjust(ms)
+    CU = cp.get("url") or (COMPASS_URL_W2 if W2 else COMPASS_URL)
+    adjust = build_adjust_w2(ms) if W2 else build_adjust(ms)
     c1210 = contents.get("7717978270846746634", {})
+    myrow = next((r for r in cp["rows"] if r["rank"] == "我的视频"), None)
+    n_wait = sum(1 for m in ms if grade(m)[0] == "待优化")
+    n_obs = sum(1 for m in ms if grade(m)[0] == "观察")
 
     L = []; A = L.append
     A("""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/>
@@ -474,24 +583,30 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
     A(f"""<div class="hero"><div class="eyebrow">抖音 · 千川投流 × 素材制作反推 · 最近1周 · 会议版</div>
 <h1>Walulu毛绒旗舰店 · 投流素材复盘与制作调整</h1>
 <div class="sub">主窗口 <b>{win}</b>（素材级实时抽屉，快照 {snap.get('snapshot_at', now)}）；乘方大盘另列两窗（含今日上午 / 同窗）；罗盘 {cp['window']}。三窗口分开标注不相加。
-分级：<b>优质</b>=有净成交且净ROI≥3；<b>劣质</b>=消耗≥¥10零净成交；<b>待优化</b>=退款高/ROI低；<b>观察</b>=未起量。素材名可点击直达千川看视频与数据。</div>
+分级：<b>优质</b>=有净成交且净ROI≥3；<b>劣质</b>=消耗≥¥10零净成交；<b>待优化</b>=退款高/ROI低于目标；<b>观察</b>=未起量/低耗(¥1~10)零成交。素材名可点击直达千川看视频与数据。</div>
 <div class="chips"><span class="chip">账户 aavid 1848390232182019</span><span class="chip">素材 {len(ms)} 条</span><span class="chip">口径 1h净成交/净ROI</span><span class="chip">涨=红 跌=绿</span><span class="chip">生成 {now}</span></div>
-<div class="lights">
-<div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周最强钩子：AI自产对标</b><span>CTR 11.36%（账户均值2.4倍）＋CVR 20%＋净ROI 54.64，实测冲突路线验证成功</span></div></div>
+<div class="lights">""")
+    if W2:
+        A(f"""<div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周唯一跑通闭环：GPT6.3Astra</b><span>孩子问→原声英语答同镜，CVR 4.55%＋净ROI 7.39（1单小样本）；送礼A已删除仍留下ROI 9.90</span></div></div>
+<div class="light"><span class="lamp" style="background:var(--red)"></span><div><b>劣质 {len(burn)} 条烧钱¥{burn_cost:,.2f}零成交</b><span>对标98.39／送礼B72.36／圣诞2 45.82／圣诞1 27.98＝占消耗31%，建议暂停</span></div></div>
+<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>12.10 占消耗一半但ROI 1.53</b><span>¥392.13换1单，低于目标4.35：123s长剧错配结论维持，降出价不加预算</span></div></div>
+<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>上周优质本周归零＝小样本教训</b><span>对标上周ROI 54.64→本周98.39零成交；大盘退款8.28%(+31.64%)侵蚀在托管/直播子集</span></div></div>""")
+    else:
+        A(f"""<div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周最强钩子：AI自产对标</b><span>CTR 11.36%（账户均值2.4倍）＋CVR 20%＋净ROI 54.64，实测冲突路线验证成功</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--red)"></span><div><b>劣质 {len(burn)} 条：12.10内容带货</b><span>消耗¥{burn_cost:,.2f}零成交，123s科普长剧错配千川冷流量，建议暂停</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>4.13 头部素材24h退款100%</b><span>1h净¥559→24h净¥0，加预算前先核退款订单</span></div></div>
-<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>CTR落后同行 {peer['ctr_vs_peers']}</b><span>新建素材数却领先+552%：瓶颈是钩子质量不是产量</span></div></div>
-</div></div>""")
+<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>CTR落后同行 {peer['ctr_vs_peers']}</b><span>新建素材数却领先+552%：瓶颈是钩子质量不是产量</span></div></div>""")
+    A("</div></div>")
     A(f"""<div class="kpis">
 <div class="kpi"><div class="k">素材总消耗</div><div class="v">¥{cost:,.2f}</div><div class="n">{win} 商品自选短视频</div></div>
 <div class="kpi"><div class="k">1h净成交</div><div class="v" style="color:var(--red)">¥{net:,.2f}</div><div class="n">扣1h退款</div></div>
 <div class="kpi"><div class="k">净ROI</div><div class="v" style="color:var(--red)">{roi:.2f}</div><div class="n">净成交÷消耗</div></div>
 <div class="kpi"><div class="k">净成交订单</div><div class="v">{orders:.0f}</div><div class="n">集中在 {len(good)} 条优质素材</div></div>
-<div class="kpi"><div class="k">优质/劣质/观察</div><div class="v">{len(good)} / {len(burn)} / {len(idle)}</div><div class="n">{len(ms)}条结构</div></div>
+<div class="kpi"><div class="k">{"优质/劣质/待优化/观察" if W2 else "优质/劣质/观察"}</div><div class="v">{f"{len(good)} / {len(burn)} / {n_wait} / {n_obs}" if W2 else f"{len(good)} / {len(burn)} / {len(idle)}"}</div><div class="n">{len(ms)}条结构</div></div>
 </div>""")
     # 01 逐条
     A(f"""<section><div class="sec-title"><span class="num">01</span>投放素材逐条（{len(ms)}条·CTR/CVR已补全）</div>
-<div class="sec-note">1h净成交=支付后1小时未退款结算额；净ROI=1h净成交÷消耗；24h单列看退款侵蚀。按消耗降序。素材名点击跳转千川。12-14四条时长实时抽屉不提供＝未取到；信息流60/61/62本窗0单无退款分母。</div>
+<div class="sec-note">1h净成交=支付后1小时未退款结算额；净ROI=1h净成交÷消耗；24h单列看退款侵蚀。按消耗降序。素材名点击跳转千川。""" + ("""本窗全部素材1h/24h退款均0；12-14/12-18五条时长由预览缓存ffprobe回填(31.1/29.4/34.3/48.2/43.8s)；信息流60/61/62本窗0消耗无退款分母。""" if W2 else """12-14四条时长实时抽屉不提供＝未取到；信息流60/61/62本窗0单无退款分母。""") + """</div>
 <table><thead><tr><th class="l">素材（点击跳转）</th><th class="l">时长</th><th>消耗</th><th>1h净成交</th><th>单数</th><th>CTR</th><th>CVR</th><th>1h退款</th><th>24h退款</th><th>净ROI</th><th class="l">分级</th></tr></thead><tbody>""")
     for m in ms:
         g, cls = grade(m)
@@ -502,8 +617,9 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <td class="l"><span class="tag {cls}">{g}</span></td></tr>""")
     A("</tbody></table></section>")
     # 02 转化效率排行
-    A("""<section><div class="sec-title"><span class="num">02</span>转化效率排行（替代消耗排行）</div>
-<div class="sec-note"><b>为什么改看这个：</b>消耗排行只说明钱花在哪，不代表效果好。也不是"消耗越少转化越多"——而是看<b>每块钱换回多少净成交（净ROI）</b>。4.13消耗最多(¥140)但24h退款100%实际白烧；AI自产对标消耗仅¥10.23却净ROI 54.64。下表按净ROI排（有成交优先），消耗作对照。</div>
+    eff_example = ("""本周GPT6.3消耗¥75.66净ROI 7.39；12.10消耗¥392.13(占账户一半)仅ROI 1.53；对标消耗¥98.39零成交＝烧钱。""" if W2 else """4.13消耗最多(¥140)但24h退款100%实际白烧；AI自产对标消耗仅¥10.23却净ROI 54.64。""")
+    A(f"""<section><div class="sec-title"><span class="num">02</span>转化效率排行（替代消耗排行）</div>
+<div class="sec-note"><b>为什么改看这个：</b>消耗排行只说明钱花在哪，不代表效果好。也不是"消耗越少转化越多"——而是看<b>每块钱换回多少净成交（净ROI）</b>。{eff_example}下表按净ROI排（有成交优先），消耗作对照。</div>
 <table><thead><tr><th class="l">素材</th><th>净ROI</th><th>1h净成交</th><th>单数</th><th>单成本</th><th>消耗(对照)</th><th>CTR</th><th>CVR</th><th class="l">分级</th></tr></thead><tbody>""")
     eff = sorted(ms, key=lambda m: (-(m["roi_1h"] or 0), -(m["net_1h"] or 0)))
     eff = [m for m in eff if (m["net_1h"] or 0) > 0] + [m for m in eff if (m["net_1h"] or 0) == 0]
@@ -514,14 +630,18 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
         A(f"""<tr><td class="l">{mname(m)}</td><td><b>{fmt_roi(m['roi_1h'])}</b></td><td>{fmt_money(m['net_1h'])}</td>
 <td>{od:.0f}</td><td>{cpo}</td><td>{fmt_money(m['cost'])}</td><td>{fmt_pct(m['ctr'])}</td><td>{fmt_pct(m['cvr'])}</td>
 <td class="l"><span class="tag {cls}">{g}</span></td></tr>""")
-    A("""</tbody></table>
-<div class="bigcon green"><span class="lab">结论</span>钱要跟着净ROI走：AI自产对标(54.64)、01e9(46.54)小幅加预算；4.13先核24h退款；12.10消耗¥103零成交＝劣质暂停；其余未起量保持观察。</div></section>""")
+    A("</tbody></table>")
+    if W2:
+        A("""<div class="bigcon green"><span class="lab">结论</span>钱要跟着净ROI走：GPT6.3(7.39)与送礼A(9.90,已删除)是小样本优质＝先小预算复验再裂变；12.10 ROI 1.53低于目标4.35＝降出价不加预算；烧钱4条¥244.55(占消耗31%)建议暂停；低耗/未起量保持观察。</div></section>""")
+    else:
+        A("""<div class="bigcon green"><span class="lab">结论</span>钱要跟着净ROI走：AI自产对标(54.64)、01e9(46.54)小幅加预算；4.13先核24h退款；12.10消耗¥103零成交＝劣质暂停；其余未起量保持观察。</div></section>""")
     # 03 乘方/全域 白话怎么读
+    dod_example = ("""如净成交6189 <b style="color:var(--green)">-25.75%</b>=比上周跌；1h退款率8.28% <b style="color:var(--red)">+31.64%</b>=退款侵蚀在涨（红涨≠好事）。""" if W2 else """如净成交7776 <b style="color:var(--red)">+16.09%</b>=比上期涨；ROI 5.34 <b style="color:var(--green)">-4.64%</b>=略降但仍高于目标4.35。""")
     A(f"""<section><div class="sec-title"><span class="num">03</span>千川乘方 / 全域 · 白话怎么读</div>
 <div class="read">
 <div class="r"><b>乘方 / 全域是什么</b><span>乘方=千川一种投放产品（含商品自选＋全店托管＋直播）；全域=另一种。本账户消耗全在乘方，全域<b>{qy['status']}</b>（如实记录）。大盘≠01素材级短视频子集，禁止相加。</span></div>
 <div class="r"><b>1h净成交有意义吗</b><span>有。=用户支付后<b>1小时内没退款</b>的真实成交额，剔除了冲动秒退，比"支付金额"更真。净ROI=1h净成交÷消耗，计划目标<b>4.35</b>，达到才赚钱。</span></div>
-<div class="r"><b>后面红字是什么</b><span>=<b>环比</b>（和上一周期比）的涨跌。<b style="color:var(--red)">红=涨</b>、<b style="color:var(--green)">绿=跌</b>。如净成交7776 <b style="color:var(--red)">+16.09%</b>=比上期涨；ROI 5.34 <b style="color:var(--green)">-4.64%</b>=略降但仍高于目标4.35。</span></div>
+<div class="r"><b>后面红字是什么</b><span>=<b>环比</b>（和上一周期比）的涨跌。<b style="color:var(--red)">红=涨</b>、<b style="color:var(--green)">绿=跌</b>。{dod_example}</span></div>
 <div class="r"><b>主要看什么</b><span>① 净ROI是否≥目标4.35；② 24h退款率（防1h好看、24h退光）；③ 净成交/订单趋势。别只看消耗或支付金额。</span></div>
 </div>
 <table><thead><tr><th class="l">窗口</th><th>1h净ROI</th><th>1h净成交</th><th>1h订单</th><th>用户实付</th><th>1h退款率</th><th>24h净ROI</th></tr></thead><tbody>
@@ -529,60 +649,116 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <td>{cfs['roi_1h']} {dod_span(cfs['roi_1h_dod'])}</td><td>¥{cfs['net_1h']:,.0f} {dod_span(cfs['net_1h_dod'])}</td>
 <td>{cfs['orders_1h']} {dod_span(cfs['orders_dod'])}</td><td>¥{cfs['actual_pay_1h']:,.0f} {dod_span(cfs['actual_pay_dod'])}</td>
 <td>{cfs['refund_rate_1h'] * 100:.2f}% {dod_span(cfs['refund_dod'])}</td><td>{cfs['roi_24h']} {dod_span(cfs['roi_24h_dod'])}</td></tr>
-<tr><td class="l">含今日 {cf['window']}<br><span style="color:var(--muted);font-size:11px">快照{cf.get('snapshot_at', '')}·截止10点口径</span></td>
+<tr><td class="l">含今日 {cf['window']}<br><span style="color:var(--muted);font-size:11px">快照{cf.get('snapshot_at', '')}·{("截止11:57口径" if W2 else "截止10点口径")}</span></td>
 <td>{cf['roi_1h']} {dod_span(cf['roi_1h_dod'])}</td><td>¥{cf['net_1h']:,.0f} {dod_span(cf['net_1h_dod'])}</td>
 <td>{cf['orders_1h']} {dod_span(cf['orders_dod'])}</td><td>—</td><td>—</td><td>{cf['roi_24h']} {dod_span(cf['roi_24h_dod'])}</td></tr>
-</tbody></table>
-<div class="bigcon"><span class="lab">结论</span>同窗净ROI 5.34≥目标4.35＝达标，净成交/订单环比双涨；但24h净ROI 4.95环比-11.61%＋4.13退款100%提示退款侵蚀，加预算前先过24h退款复核。</div></section>""")
+</tbody></table>""")
+    if W2:
+        A("""<div class="bigcon"><span class="lab">结论</span>同窗净ROI 4.66≥目标4.35＝仍达标，但净成交-25.75%/订单-26.67%环比双降＋1h退款率8.28%(环比+31.64%)＝大盘缩量且退款侵蚀加重；素材级13条退款全0＝侵蚀在全店托管/直播子集。加预算前先定位退款子集，别砍短视频素材。</div></section>""")
+    else:
+        A("""<div class="bigcon"><span class="lab">结论</span>同窗净ROI 5.34≥目标4.35＝达标，净成交/订单环比双涨；但24h净ROI 4.95环比-11.61%＋4.13退款100%提示退款侵蚀，加预算前先过24h退款复核。</div></section>""")
     # 04 罗盘榜 + 实际视频举例
-    A(f"""<section><div class="sec-title"><span class="num">04</span>罗盘短视频带货榜（{cp['window']}）＋一个实际视频举例</div>
-<div class="sec-note">{cp['scope']}；支付为区间串不取点值。GPM=千次观看成交。<b>原片入口：</b><a class="mat" href="{COMPASS_URL}" target="_blank" rel="noopener">罗盘·视频销量榜（登录态，点行缩略图即播）</a>；下方每条对标另附原片链接＋实际内容。</div>
+    A(f"""<section><div class="sec-title"><span class="num">04</span>罗盘短视频带货榜（{cp['window']}）{('＋两个实际视频举例（TOP3/TOP6）' if W2 else '＋一个实际视频举例')}</div>
+<div class="sec-note">{cp['scope']}；支付为区间串不取点值。GPM=千次观看成交。<b>原片入口：</b><a class="mat" href="{CU}" target="_blank" rel="noopener">{('罗盘·视频榜12-15~12-21' if W2 else '罗盘·视频销量榜')}（登录态，点行缩略图即播）</a>；下方每条对标另附原片链接＋实际内容。</div>
 <table><thead><tr><th class="l">榜</th><th class="l">视频/账号</th><th>观看</th><th>支付</th><th>赞</th><th>转发</th><th class="l">类型</th></tr></thead><tbody>""")
     for r in cp["rows"]:
-        kind = "转化力验证·零分发" if r["rank"] == "我的视频" else ("社交货币" if r["rank"] == 1 else ("直效实测" if r["rank"] == 5 else ("季节场景" if r["rank"] in (2, 3) else "流量型")))
-        lk = blink("top1", "▶原片") if r["rank"] == 1 else (blink("top5", "▶原片") if r["rank"] == 5 else (blink("top1", "▶罗盘榜") if r["rank"] == "我的视频" else ""))
+        if W2:
+            kind = {"我的视频": "转化力验证·零分发", 1: "直播引流型", 2: "流量型", 3: "同类直效·声控演示", 4: "直播引流型", 5: "季节场景", 6: "季节礼物直效", 7: "流量型", 8: "桌游直效", 9: "流量型", 10: "流量型"}.get(r["rank"], "流量型")
+            bk = {3: "c3", 6: "c6"}.get(r["rank"])
+            lk = blink(bk, "▶原片") if bk else (blink("c3", "▶罗盘榜") if r["rank"] == "我的视频" else "")
+        else:
+            kind = "转化力验证·零分发" if r["rank"] == "我的视频" else ("社交货币" if r["rank"] == 1 else ("直效实测" if r["rank"] == 5 else ("季节场景" if r["rank"] in (2, 3) else "流量型")))
+            lk = blink("top1", "▶原片") if r["rank"] == 1 else (blink("top5", "▶原片") if r["rank"] == 5 else (blink("top1", "▶罗盘榜") if r["rank"] == "我的视频" else ""))
         A(f"""<tr><td class="l">{r['rank']}</td><td class="l">{E(r['title'])}{lk}<br><span style="color:var(--muted);font-size:11px">{E(r['account'])}</span></td>
 <td>{r['plays']}</td><td>{r['pay']}</td><td>{r['likes']:,}</td><td>{r['shares']:,}</td><td class="l">{kind}</td></tr>""")
     A("</tbody></table>")
-    A(bench_card("top1", "我们送礼A/B同样打礼物，但缺『替我安排』转发句＋收礼人惊喜反应同镜，CTR仅2.5-3.33%（低于账户均值4.69%）、CVR 0%。优化：送礼片加闺蜜安排句「刷到也会给我安排的」＋开箱惊喜表情同镜，做A/B。"))
-    A(bench_card("top5", "我们12-14 AI自产对标正是实测路线，本周CTR 11.36%＋CVR 20%＋净ROI 54.64＝验证成功。优化：冲突问句＋产品原声答继续前置3秒，时长压20-35s投千川，裂变≤3版。"))
-    A(f"""<div class="card"><h4>我们 organic「Walulu智能ai仿真宠物猫咪」{blink('top1', '▶罗盘榜')}</h4>
+    if W2:
+        A(bench_card("c3", "12.9元低价直效不可借（我们客单599不打价格战），但『声控可动当场演示』可借：GPT6.3孩子问→原声答同镜正是同类直效闭环（ROI 7.39）；12.10把科普介绍改成当场演示。优化：前3秒『语音指令→舵机动作』同镜，时长压20-35s。"))
+        A(bench_card("c6", "我们圣诞1/2同季节同礼物却烧钱零成交（合计¥73.80）、送礼B¥72.36零成交：缺『不知道送啥→这个』悬念句＋惊喜数量可视化＋收礼人反应同镜。优化：按c6三镜逐镜改写后重投；送礼B加闺蜜安排句＋惊喜反应镜。"))
+        if myrow:
+            A(f"""<div class="card"><h4>我们 organic「{E(myrow['title'])}」（{E(myrow['publish'])}发布）{blink('c3', '▶罗盘榜')}</h4>
+<div class="row"><span>观看 <b>{myrow['plays']}</b></span><span>支付 <b>{E(myrow['pay'])}</b></span><span>赞/转 <b>{myrow['likes']}/{myrow['shares']}</b></span><span>GPM点值 <b>{myrow['gpm_point']}</b>（181播极小样本，仅方向信号不作结论）</span></div>
+<div class="bigcon green"><span class="lab">结论＋优化</span>181播放¥519＝转化力已验证但零分发（暂未上榜），问题在分发不在内容。裁20-35s＋前置原声钩子→千川¥50/天×3天小预算测试，ROI≥3再放量。</div></div>""")
+    else:
+        A(bench_card("top1", "我们送礼A/B同样打礼物，但缺『替我安排』转发句＋收礼人惊喜反应同镜，CTR仅2.5-3.33%（低于账户均值4.69%）、CVR 0%。优化：送礼片加闺蜜安排句「刷到也会给我安排的」＋开箱惊喜表情同镜，做A/B。"))
+        A(bench_card("top5", "我们12-14 AI自产对标正是实测路线，本周CTR 11.36%＋CVR 20%＋净ROI 54.64＝验证成功。优化：冲突问句＋产品原声答继续前置3秒，时长压20-35s投千川，裂变≤3版。"))
+        A(f"""<div class="card"><h4>我们 organic「Walulu智能ai仿真宠物猫咪」{blink('top1', '▶罗盘榜')}</h4>
 <div class="row"><span>观看 <b>83</b></span><span>支付 <b>¥509</b></span><span>GPM方向 <b>极高(小样本)</b></span></div>
-<div class="bigcon green"><span class="lab">结论＋优化</span>83播放¥509＝转化力已验证但零分发，问题在分发不在内容。裁20-35s＋前置原声钩子→千川¥50/天×3天小预算测试，ROI≥3再放量。</div></div>
-</section>""")
-    # 05 脚本对照（重点素材 12-11后）
-    A("""<section><div class="sec-title"><span class="num">05</span>脚本对照拆解 · 重点素材（12-11后5条）vs 对标视频脚本</div>
+<div class="bigcon green"><span class="lab">结论＋优化</span>83播放¥509＝转化力已验证但零分发，问题在分发不在内容。裁20-35s＋前置原声钩子→千川¥50/天×3天小预算测试，ROI≥3再放量。</div></div>""")
+    A("</section>")
+    # 05 脚本对照（重点素材）
+    if W2:
+        A("""<section><div class="sec-title"><span class="num">05</span>脚本对照拆解 · 本周6条有消耗素材 vs 对标视频脚本</div>
+<div class="sec-note">我们开场逐字=预览缓存首段ASR实测、时长=ffprobe实测、开场帧=缓存首段抽帧；中后段逐字未取到（内容分析T+1未出数）如实标注不编造。先拆最完整的 12.10-内容带货（对标 usmile-B 全逐字），再拆本周6条钩子级（每条带开场帧＋首段原片＋开场逐字）。</div>""")
+    else:
+        A("""<section><div class="sec-title"><span class="num">05</span>脚本对照拆解 · 重点素材（12-11后5条）vs 对标视频脚本</div>
 <div class="sec-note">对标=我做这条视频时参照的原片（项目内本地原片＋ffmpeg切镜＋ASR实测，证据等级强）。我们脚本=平台ASR逐字。先拆最完整的 12.10-内容带货（对标 usmile-B），再拆 12-14 四条钩子级。</div>""")
     m1210 = find(ms, "2026.12.10")
+    our1210 = ("消耗¥392.13／CTR 4.24%／CVR 2.38%／净ROI 1.53／1单" if W2 else "消耗¥103.01／CTR 4.60%／CVR 0%／净ROI 0")
     A(f"""<div class="card"><h4>① {mname(m1210) if m1210 else '2026.12.10-内容带货'}（123s）vs 对标 usmile-B 焕白牙膏（161.2s）{blink('usmileB')}</h4>
-<div class="row"><span>我们 <b>消耗¥103.01／CTR 4.60%／CVR 0%／净ROI 0</b></span><span>对标 <b>{USMILE_B['cuts']}</b></span></div>
+<div class="row"><span>我们 <b>{our1210}</b></span><span>对标 <b>{USMILE_B['cuts']}</b></span></div>
 {bench_media('usmileB')}
 <div class="sec-note" style="margin-top:6px">对标前3秒原文：「{USMILE_B['hook']}{USMILE_B['pain']}{USMILE_B['attr']}」；{USMILE_B['boundary']}；CTA {USMILE_B['cta']}。</div>
 <table class="cmp"><thead><tr><th class="l">节拍</th><th class="l">对标 usmile-B（原片实测）</th><th class="l">我们 12.10（平台ASR）</th><th class="l">判定</th></tr></thead><tbody>""")
-    for beat, bench, ours, flag, judge in COMPARE_1210:
+    cmp_rows = COMPARE_1210[:]
+    if W2:
+        cmp_rows[-1] = ("结果", "自然流爆款（73刀31句）", "CTR 4.24%／CVR 2.38%／净ROI 1.53（1单）", "warn", "本周1单＝闭环微开但ROI低于目标4.35，长剧错配未解")
+    for beat, bench, ours, flag, judge in cmp_rows:
         A(f"""<tr><td class="l"><b>{beat}</b></td><td class="l">{E(bench)}</td><td class="l">{E(ours)}</td><td class="l {flag}">{E(judge)}</td></tr>""")
-    A("""</tbody></table>
+    if W2:
+        A("""</tbody></table>
+<div class="bigcon red"><span class="lab">结论＋优化</span>本周12.10拿到1单（CVR 2.38%）但ROI 1.53低于目标4.35，且占账户消耗一半：钩子带点击、123s科普长剧留不住转化。优化：千川位裁20-35s，保留冲突问句＋产品原声实证，删功能词，补一句边界再CTA；长剧转自然流；降出价不加预算。</div></div>""")
+    else:
+        A("""</tbody></table>
 <div class="bigcon red"><span class="lab">结论＋优化</span>我们照搬了 usmile 的冲突开场/归因反问/分类对照（钩子对，CTR 4.6%），却把"可观察实证＋主动边界＋65~75%反转介入"换成了功能词科普，还把161s自然流长剧压成123s硬投千川冷流量＝CVR 0%。优化：千川位裁20-35s，保留冲突问句＋产品原声实证，删功能词，补一句边界再CTA；长剧转自然流。</div></div>""")
-    A("""<div class="card"><h4>② 12-14 四条重点素材 · 钩子级对照（逐字脚本未取到：本机无原片、内容分析T+1未出数）</h4>
+    if W2:
+        A("""<div class="card"><h4>② 本周6条重点素材 · 钩子级对照（开场逐字=缓存首段ASR实测）</h4>
+<div class="sec-note">每条=开场帧＋首段原片（缓存1MB截断，点▶可播）＋开场逐字＋实测数据＋判定；对标原片点按钮跳转（罗盘/抖音需登录）。中后段逐字未取到不编造。</div>""")
+        flagmap = {"ok": ("闭环踩对", "t-green"), "warn": ("待优化", "t-amber"), "bad": ("劣质", "t-red")}
+        for name, route, hookkey, verbatim, dur, data, benchkey, flag, judge in HOOK_1215:
+            m = find(ms, name)
+            nm = mname(m) if m else E(name)
+            bl = blink(benchkey, "▶对标原片") if benchkey else ""
+            lab, cls = flagmap[flag]
+            A(f"""<div class="card" style="margin-top:10px"><h4>{nm} <span class="tag {cls}">{lab}</span>{bl}</h4>
+<div class="row"><span>钩子路线 <b>{E(route)}</b></span><span>时长 <b>{E(dur)}（ffprobe实测）</b></span><span>数据 <b>{E(data)}</b></span></div>
+<div class="vrow"><figure style="flex:0 0 230px;min-width:230px"><img src="{ASSETS}hook_{hookkey}.jpg" alt="开场帧"/><figcaption>开场帧实测（缓存首段抽帧）</figcaption></figure>
+<figure style="flex:0 0 230px;min-width:230px"><video controls preload="metadata" playsinline src="{ASSETS}prev_{hookkey}.mp4"></video><figcaption>首段原片（缓存1MB截断）</figcaption></figure></div>
+<div class="line">开场逐字（首段ASR）：「{E(verbatim)}」</div>
+<div class="sec-note" style="margin-top:6px">{E(judge)}</div></div>""")
+        A("""<div class="bigcon green"><span class="lab">结论＋优化</span>GPT6.3（孩子问→原声英语答）CVR 4.55%＋ROI 7.39＝本周唯一闭环，小预算复验后裂变；对标上周54.64本周归零＝小样本教训，缺第4秒承接镜；送礼B/圣诞1/圣诞2礼物路线全零成交＝按罗盘TOP6三镜改写；12.10降出价。中后段逐字待内容分析出数后补全对照。</div></div>
+</section>""")
+    else:
+        A("""<div class="card"><h4>② 12-14 四条重点素材 · 钩子级对照（逐字脚本未取到：本机无原片、内容分析T+1未出数）</h4>
 <table class="cmp"><thead><tr><th class="l">素材</th><th class="l">钩子路线</th><th class="l">对标视频（项目内）</th><th class="l">实测数据</th><th class="l">判定</th></tr></thead><tbody>""")
-    for name, route, bench, data, flag, judge in HOOK_1214:
-        m = find(ms, name.replace("2026.12.14-", ""))
-        nm = mname(m) if m else E(name)
-        bk = "top5" if "罗盘TOP5" in bench else ("top1" if "罗盘TOP1" in bench else None)
-        bl = blink(bk, "▶原片") if bk else ""
-        A(f"""<tr><td class="l">{nm}</td><td class="l">{E(route)}</td><td class="l">{E(bench)}{bl}</td><td class="l">{E(data)}</td><td class="l {flag}">{E(judge)}</td></tr>""")
-    A("""</tbody></table>
+        for name, route, bench, data, flag, judge in HOOK_1214:
+            m = find(ms, name.replace("2026.12.14-", ""))
+            nm = mname(m) if m else E(name)
+            bk = "top5" if "罗盘TOP5" in bench else ("top1" if "罗盘TOP1" in bench else None)
+            bl = blink(bk, "▶原片") if bk else ""
+            A(f"""<tr><td class="l">{nm}</td><td class="l">{E(route)}</td><td class="l">{E(bench)}{bl}</td><td class="l">{E(data)}</td><td class="l {flag}">{E(judge)}</td></tr>""")
+        A("""</tbody></table>
 <div class="bigcon green"><span class="lab">结论＋优化</span>AI自产对标（实测冲突）CTR 11.36%＋CVR 20%＝钩子与闭环都对，裂变放大；送礼A/B（礼物）CTR低于均值＋CVR 0%＝缺社交转发句与惊喜镜，按罗盘TOP1改；GPT6.3Astra未分发先观察。12-14四条逐字脚本待内容分析出数后补全对照。</div></div>
 </section>""")
     # 06 同类/非同类
-    A("""<section><div class="sec-title"><span class="num">06</span>同类 / 非同类对标 → 我们重点素材映射（每条带原片＋实际内容）</div>
+    if W2:
+        A("""<section><div class="sec-title"><span class="num">06</span>同类 / 非同类对标 → 我们重点素材映射（每条带原片＋实际内容）</div>
+<div class="sec-note">每条对标都给<b>原片入口</b>＋<b>视频实际内容</b>：本周罗盘TOP3/TOP6=榜内播放实测＋预览缓存首段母版（1MB截断已标注，中段为播放器采样帧文字记录）；本地原片可直接播放，抖音为公开直链，罗盘/即创需登录。七套口径不混算：即创ctr/cvr真百分比、罗盘支付区间、蝉妈妈快照。</div>""")
+        A(bench_card("c3", "同类直效基准：12.9元低价路线不可借（我们客单599），『声控可动当场演示』可借→GPT6.3孩子问→原声答同镜已踩对（ROI 7.39）；12.10把科普改成当场演示。"))
+        A(bench_card("c6", "我们圣诞1/2（合计¥73.80零成交）与送礼B（¥72.36零成交）：按『不知道送啥→这个』悬念句＋惊喜数量字幕＋收礼人表情同镜三镜改写后重投。"))
+        A(bench_card("usmileB", "我们 12.10-内容带货 学了开场/归因/分类，本周1单ROI 1.53仍低于目标4.35：实证/边界/时长语境仍缺（详见05逐字对照）。"))
+        A(bench_card("ebo", "我们 GPT6.3Astra 正是同类陪伴路线（孩子问→原声答），ROI 7.39＝方向对；补抱睡长镜＋情感收尾句再CTA，裂变≤3版。"))
+        A(bench_card("feifeitu", "同类投放基准CTR 4.41%／CVR 2.31%：我们GPT6.3 CVR 4.55%已超基准；对标本周CTR 5.86%超基准但CVR 0＝钩子对闭环错，补『实机/App可观察结果』镜。"))
+        A(bench_card("cili", "省妈=可观察行为结果：我们信息流33『不用喂粮不用铲屎』同范式（15天窗CVR 3.85%）＝已踩对，每条千川片固定一栏省妈镜。"))
+    else:
+        A("""<section><div class="sec-title"><span class="num">06</span>同类 / 非同类对标 → 我们重点素材映射（每条带原片＋实际内容）</div>
 <div class="sec-note">每条对标都给<b>原片入口</b>＋<b>视频实际内容</b>：本地原片可直接播放（项目内实测文件），抖音为公开直链，罗盘/即创需登录。七套口径不混算：蝉妈妈播放/赞/转真值、即创ctr/cvr真百分比、罗盘支付区间。</div>""")
-    A(bench_card("feifeitu", "我们 AI自产对标 CTR 11.36%／CVR 20% 已远超同类基准＝钩子路线验证成功，值得裂变；补『实机/App可观察结果』镜承接闭环。"))
-    A(bench_card("ebo", "我们 AI自产对标/送礼片：把『陪伴』拍成孩子与猫原声问答同镜＋抱睡长镜，收尾一句情感金句再CTA。"))
-    A(bench_card("tuanzi", "我们 送礼A/B：加『收礼人抱猫尺寸对比/抱睡』实证镜；4.13 礼物片加开箱实物同镜，降退款预期差。"))
-    A(bench_card("usmileB", "我们 12.10-内容带货 学了开场/归因/分类，却丢了实证/边界/时长语境＝CVR 0%（详见05逐字对照）。"))
-    A(bench_card("cili", "我们 信息流33『不用喂粮不用铲屎』同范式（15天窗CVR 3.85%）＝已踩对，每条千川片固定一栏省妈镜。"))
-    A(bench_card("top1", "我们 送礼A/B 缺转发句＋惊喜反应镜＝CTR 2.5-3.33%低于均值；加闺蜜安排句＋收礼人表情同镜。"))
+        A(bench_card("feifeitu", "我们 AI自产对标 CTR 11.36%／CVR 20% 已远超同类基准＝钩子路线验证成功，值得裂变；补『实机/App可观察结果』镜承接闭环。"))
+        A(bench_card("ebo", "我们 AI自产对标/送礼片：把『陪伴』拍成孩子与猫原声问答同镜＋抱睡长镜，收尾一句情感金句再CTA。"))
+        A(bench_card("tuanzi", "我们 送礼A/B：加『收礼人抱猫尺寸对比/抱睡』实证镜；4.13 礼物片加开箱实物同镜，降退款预期差。"))
+        A(bench_card("usmileB", "我们 12.10-内容带货 学了开场/归因/分类，却丢了实证/边界/时长语境＝CVR 0%（详见05逐字对照）。"))
+        A(bench_card("cili", "我们 信息流33『不用喂粮不用铲屎』同范式（15天窗CVR 3.85%）＝已踩对，每条千川片固定一栏省妈镜。"))
+        A(bench_card("top1", "我们 送礼A/B 缺转发句＋惊喜反应镜＝CTR 2.5-3.33%低于均值；加闺蜜安排句＋收礼人表情同镜。"))
     A('<div class="sec-note" style="margin-top:14px"><b>更多对标原片速览（点▶播放/跳转，画面为原片抽帧）：</b></div><div class="gallery">')
     for k, note in [("sanfu", "7s纯表情特写＝产品表情即钩子 → 我们前3秒给猫表情特写＋原声"),
                     ("robot", "104s零快切双机乒乓＝长剧自然流打法 → 我们12.10长剧转自然流"),
@@ -635,13 +811,35 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
         ("送礼A/B改社交货币", "加『替我安排』转发句＋收礼人惊喜镜", "重要", "建议改写后重投"),
         ("organic高GPM接千川", "裁20-35s+前置钩子→¥50/天×3天测试", "观察", "建议小预算测试"),
     ]
+    if W2:
+        prod = [
+            ("烧钱4条暂停", "对标/送礼B/圣诞2/圣诞1合计¥244.55零成交(占31%)：暂停后按承接镜改写再投", "紧急", "建议先确认后暂停"),
+            ("第4秒承接镜必填", "分镜表加『原声答/实证/惊喜反应』三选一必填栏，写不出不立项", "重要", "建议本周执行"),
+            ("GPT6.3小预算复验", "ROI7.39仅1单：小幅加预算观察3天，稳住再裂变≤3版", "重要", "建议小幅加预算"),
+            ("12.10降出价", "ROI1.53低于4.35且占消耗一半：降出价不加预算，千川位裁20-35s", "重要", "建议降出价观察"),
+            ("圣诞/送礼片按TOP6三镜改写", "悬念句＋惊喜数量字幕＋收礼人表情同镜，改写后重投", "重要", "建议改写后重投"),
+            ("退款子集定位", "大盘退款8.28%(+31.64%)在托管/直播：核订单集中度再决定砍谁", "重要", "建议先核订单"),
+            ("送礼A结构重建", "已删除仍1单ROI9.90：核残留消耗归因，结构有效按新素材重建", "观察", "建议核归因后重建"),
+            ("organic高GPM接千川", "181播¥519零分发：裁20-35s+前置钩子→¥50/天×3天测试", "观察", "建议小预算测试"),
+        ]
     for name, act, pri, r in prod:
         A(f"""<tr><td class="l">{E(name)}</td><td class="l">—</td><td class="l">{E(act)}</td><td class="l">{pri}</td>
 <td>—</td><td>—</td><td class="l"><span class="tag t-green">{r}</span></td></tr>""")
     A("</tbody></table></section>")
-    A(f"""<div class="foot">口径与缺口：①1h净成交随退款滚动更新，跨期对比须同批采集标注时点；②乘方≠全域不相加，全域本期暂无数据；③素材级窗{win}(实时抽屉)与乘方大盘两窗与罗盘{cp['window']}分开；④未取到=不补零；⑤罗盘支付为区间串；⑥12-14四条时长/逐字脚本未取到（实时抽屉不提供时长、内容分析T+1未出数、本机无原片），按钩子级对照；⑦信息流60/61/62本窗0单无退款分母；⑧花钱参数不代定、暂停先确认。<br>
+    if W2:
+        foot_gap = ("⑥本周五条时长由预览缓存ffprobe回填(31.1/29.4/34.3/48.2/43.8s)，开场逐字=缓存首段ASR，中后段逐字未取到（内容分析T+1未出数）；"
+                    "⑦同行对比本周未取到（素材分析页整窗空、乘方不在竞价/随心推口径），上周值(CTR-9.73%/新建+552.17%)仅历史参照不混入本周；"
+                    "⑧内嵌对标mp4为预览缓存首段(1MB截断)，中段为罗盘播放器实测采样帧文字记录；⑨信息流60/61/62本窗0消耗；⑩花钱参数不代定、暂停先确认。")
+        foot_media = ("对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本周罗盘TOP3/TOP6=榜内播放实测＋预览缓存首段母版（assets/prev_w1215_c3/c6.mp4，1MB截断已标注）；"
+                      "我们6条开场帧＋首段母版=预览缓存取证（assets/prev_w1215_*.mp4）；本地原片（usmile-A/B、ebo等）可直接播放；未取到的逐镜/口播一律标注不编造。")
+    else:
+        foot_gap = ("⑥12-14四条时长/逐字脚本未取到（实时抽屉不提供时长、内容分析T+1未出数、本机无原片），按钩子级对照；"
+                    "⑦信息流60/61/62本窗0单无退款分母；⑧花钱参数不代定、暂停先确认。")
+        foot_media = ("对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本地原片（usmile-A/B、团子、三福、ebo、机器人吵架、usmile色修）为项目内 mp4 可直接播放，关键帧存 _交付报告/assets/；"
+                      "罗盘TOP1为榜内播放抽帧、TOP5为抖音公开原片开场帧；未取到的逐镜/口播一律标注不编造。")
+    A(f"""<div class="foot">口径与缺口：①1h净成交随退款滚动更新，跨期对比须同批采集标注时点；②乘方≠全域不相加，全域本期暂无数据；③素材级窗{win}(实时抽屉)与乘方大盘两窗与罗盘{cp['window']}分开；④未取到=不补零；⑤罗盘支付为区间串；{foot_gap}<br>
 脚本套件：qc_review/{{qc_parse.py, qc_report.py}}＋采集runbook；数据正本 .data_qc/。对标拆解证据：_交付报告/对标拆解结论.md（本地原片实测）。<br>
-对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本地原片（usmile-A/B、团子、三福、ebo、机器人吵架、usmile色修）为项目内 mp4 可直接播放，关键帧存 _交付报告/assets/；罗盘TOP1为榜内播放抽帧、TOP5为抖音公开原片开场帧；未取到的逐镜/口播一律标注不编造。生成 {now}。</div>""")
+{foot_media}生成 {now}。</div>""")
     A("</div></body></html>")
     out.write_text("\n".join(L), encoding="utf-8")
     print("report written:", out, out.stat().st_size, "bytes")
@@ -650,9 +848,11 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=".data_qc")
+    ap.add_argument("--materials", default=None)
+    ap.add_argument("--ctx", default=None)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    snap, contents, ctx = load(Path(a.dir))
+    snap, contents, ctx = load(Path(a.dir), a.materials, a.ctx)
     build(snap, contents, ctx, Path(a.out))
 
 

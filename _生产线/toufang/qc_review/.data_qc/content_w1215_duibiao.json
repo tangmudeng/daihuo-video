@@ -1,0 +1,14 @@
+{
+ "material_id": "7719037962025713727",
+ "name": "2026.12.14-AI自产对标.mp4",
+ "window": "2026-12-15~2026-12-21",
+ "source": "预览缓存首段取证(Chrome Cache f_00ffbc,1MB截断)＋AudioTranscribe首段ASR",
+ "duration_sec": 31.1,
+ "duration_method": "ffprobe format=duration(moov在头=完整时长真值31.12s)",
+ "script_verbatim_opening": "瞒着老公，我给女儿买了只会说话的猫，现在她放学回家先跟它说，上半小时我居然能坐下来喝完一杯热。",
+ "verbatim_note": "ASR首段原文；报告引用归一为『…先跟它说上半小时，我居然能坐下来喝完一杯热…』",
+ "hook_frame": "assets/hook_w1215_duibiao.jpg",
+ "preview_mp4": "assets/prev_w1215_duibiao.mp4",
+ "gap": "中后段逐字未取到(缓存仅首段；内容分析T+1未出数)，不编造",
+ "collected_at": "2026-12-22"
+}

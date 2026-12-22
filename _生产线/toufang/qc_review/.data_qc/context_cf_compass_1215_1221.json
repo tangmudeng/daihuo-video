@@ -1,0 +1,187 @@
+{
+  "collected_at": "2026-12-22T11:57:17+08:00",
+  "chengfang": {
+    "window": "2026-12-16~2026-12-22",
+    "snapshot_at": "2026-12-22 11:57",
+    "window_note": "乘方期间数据·实时含今日上午(截止11:57口径)；与素材级周窗口(12-15~12-21,实时抽屉)分开标注不相加",
+    "roi_1h": 4.55,
+    "roi_1h_dod": "-26.73%",
+    "net_1h": 5630.0,
+    "net_1h_dod": "-32.45%",
+    "orders_1h": 10,
+    "orders_dod": "-33.33%",
+    "roi_24h": 4.55,
+    "roi_24h_dod": "-21.42%",
+    "smart_coupon": null,
+    "cost": null,
+    "scope_note": "乘方大盘含商品自选+全店托管+直播；01素材级表仅商品自选短视频(ad362+ad891)，故两者消耗不等、禁止互推；智能优惠券/消耗卡片本窗未单列读数=None不补零",
+    "note": "1h净成交随退款滚动更新，跨期对比须同批采集标注时点；环比为平台自带环比(上一周期12-09~12-15)"
+  },
+  "quanyu": {
+    "window": "same page default",
+    "status": "暂无数据",
+    "note": "全域投放数据页空箱(12-15实测)；该账户消耗全在乘方/商品自选；本周未重测,如实沿用标注不补零"
+  },
+  "compass_video_rank": {
+    "window": "2026-12-15~2026-12-21",
+    "scope": "市场-内容榜单-视频榜单·自营·玩具乐器/玩具/全部",
+    "caliber": "罗盘=唯一单视频级成交归因；支付金额为区间串，不取点值；GPM由区间推导亦为区间",
+    "rows": [
+      {
+        "rank": "我的视频",
+        "title": "机器人电子宠物智能陪伴玩具儿童陪伴儿童早教礼物",
+        "account": "Walulu毛绒旗舰店",
+        "publish": "12/14 14:35",
+        "plays": 181,
+        "pay": "¥519",
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "gpm_point": 2867.4,
+        "gpm_note": "181播放极小样本，GPM点值仅作方向信号不作结论；暂未上榜"
+      },
+      {
+        "rank": 1,
+        "title": "海绵宝宝盲盒直播福利",
+        "account": "funism次元社邸",
+        "publish": "11/30 18:29",
+        "plays": "1000万-2500万",
+        "pay": "¥0-¥250",
+        "likes": 10100,
+        "comments": 13,
+        "shares": 147,
+        "gpm_range": "0.0~0.03"
+      },
+      {
+        "rank": 2,
+        "title": "EDC小手炮",
+        "account": "阿明一直浪",
+        "publish": "12/14 18:53",
+        "plays": "500万-750万",
+        "pay": "¥10万-¥25万",
+        "likes": 18300,
+        "comments": 534,
+        "shares": 12200,
+        "gpm_range": "13.3~50.0"
+      },
+      {
+        "rank": 3,
+        "title": "AI声控可动玩偶智能机器人摆件",
+        "account": "立冬居家百货铺",
+        "publish": "12/12 10:26",
+        "plays": "500万-750万",
+        "pay": "¥25万-¥50万",
+        "likes": 5558,
+        "comments": 121,
+        "shares": 835,
+        "gpm_range": "33.3~100.0"
+      },
+      {
+        "rank": 4,
+        "title": "海绵宝宝上新",
+        "account": "funism次元社邸",
+        "publish": "11/30 18:08",
+        "plays": "500万-750万",
+        "pay": "¥0-¥250",
+        "likes": 3637,
+        "comments": 4,
+        "shares": 51,
+        "gpm_range": "0.0~0.05"
+      },
+      {
+        "rank": 5,
+        "title": "圣诞恐龙轨道",
+        "account": "赵赵呀",
+        "publish": "12/13 10:05",
+        "plays": "250万-500万",
+        "pay": "¥25万-¥50万",
+        "likes": 6245,
+        "comments": 140,
+        "shares": 4246,
+        "gpm_range": "50.0~200.0"
+      },
+      {
+        "rank": 6,
+        "title": "圣诞送女儿礼物拆拆乐",
+        "account": "彩虹糖的杂货铺",
+        "publish": "12/13 10:07",
+        "plays": "250万-500万",
+        "pay": "¥10万-¥25万",
+        "likes": 12,
+        "comments": 2,
+        "shares": 17,
+        "gpm_range": "20.0~100.0"
+      },
+      {
+        "rank": 7,
+        "title": "踢足球",
+        "account": "小鸭子嘟嘟",
+        "publish": "11/27 09:15",
+        "plays": "250万-500万",
+        "pay": "¥1000-¥2500",
+        "likes": 34100,
+        "comments": 1089,
+        "shares": 4176,
+        "gpm_range": "0.2~1.0"
+      },
+      {
+        "rank": 8,
+        "title": "你比我猜桌游卡牌",
+        "account": "奕圣优品",
+        "publish": "12/13 00:46",
+        "plays": "250万-500万",
+        "pay": "¥10万-¥25万",
+        "likes": 7713,
+        "comments": 77,
+        "shares": 1594,
+        "gpm_range": "20.0~100.0"
+      },
+      {
+        "rank": 9,
+        "title": "#708090后回忆手工diy",
+        "account": "至婧生活好物",
+        "publish": "12/14 16:06",
+        "plays": "250万-500万",
+        "pay": "¥25万-¥50万",
+        "likes": 14900,
+        "comments": 1988,
+        "shares": 5460,
+        "gpm_range": "50.0~200.0"
+      },
+      {
+        "rank": 10,
+        "title": "DIY橡皮捏捏",
+        "account": "贝备萌文创工厂店",
+        "publish": "12/17 08:23",
+        "plays": "250万-500万",
+        "pay": "¥10万-¥25万",
+        "likes": 22700,
+        "comments": 818,
+        "shares": 37000,
+        "gpm_range": "20.0~100.0"
+      }
+    ]
+  },
+  "peer_benchmark_qianchuan": {
+    "ctr_vs_peers": null,
+    "new_material_cnt_vs_peers": null,
+    "source": "本周未取到：素材分析页(/dataV2/material-analysis)整窗空(乘方不在竞价/随心推口径,12-22改窗12-15~12-21复测仍空)，平台诊断横幅不可用；上周值(CTR-9.73%/新建+552.17%,12-14)仅作历史参照不混入本周"
+  },
+  "chengfang_same_window": {
+    "window": "2026-12-15~2026-12-21",
+    "snapshot_at": "2026-12-22 11:21",
+    "roi_1h": 4.66,
+    "roi_1h_dod": "-18.53%",
+    "net_1h": 6189.0,
+    "net_1h_dod": "-25.75%",
+    "orders_1h": 11,
+    "orders_dod": "-26.67%",
+    "actual_pay_1h": 5485.23,
+    "actual_pay_dod": "-27.17%",
+    "refund_rate_1h": 0.0828,
+    "refund_dod": "+31.64%",
+    "roi_24h": 4.66,
+    "roi_24h_dod": "-12.73%",
+    "note": "与素材级同窗(12-15~12-21)的大盘口径,含全店托管/直播；10:50/11:09/11:16/11:21四次读数一致；素材级13条消耗782.19为商品自选短视频子集,禁止互推；环比为平台自带(上一周期12-08~12-14)"
+  }
+}
