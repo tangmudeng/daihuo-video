@@ -52,7 +52,7 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <h1>Walulu毛绒旗舰店 · 投流素材复盘与制作调整</h1>
 <div class="sub">主窗口 <b>2026-12-15 ~ 2026-12-21</b>（素材级实时抽屉，快照 2026-12-22 11:47）；乘方大盘另列两窗（含今日上午 / 同窗）；罗盘 2026-12-15~2026-12-21。三窗口分开标注不相加。
 分级：<b>优质</b>=有净成交且净ROI≥3；<b>劣质</b>=消耗≥¥10零净成交；<b>待优化</b>=退款高/ROI低于目标；<b>观察</b>=未起量/低耗(¥1~10)零成交。素材名可点击直达千川看视频与数据。</div>
-<div class="chips"><span class="chip">账户 aavid 1848390232182019</span><span class="chip">素材 13 条</span><span class="chip">口径 1h净成交/净ROI</span><span class="chip">涨=红 跌=绿</span><span class="chip">生成 2026-12-22 16:06</span></div>
+<div class="chips"><span class="chip">账户 aavid 1848390232182019</span><span class="chip">素材 13 条</span><span class="chip">口径 1h净成交/净ROI</span><span class="chip">涨=红 跌=绿</span><span class="chip">生成 2026-12-22 16:21</span></div>
 <div class="lights">
 <div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周唯一跑通闭环：GPT6.3Astra</b><span>孩子问→原声英语答同镜，CVR 4.55%＋净ROI 7.39（1单小样本）；送礼A已删除仍留下ROI 9.90</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--red)"></span><div><b>劣质 4 条烧钱¥244.55零成交</b><span>对标98.39／送礼B72.36／圣诞2 45.82／圣诞1 27.98＝占消耗31%，建议暂停</span></div></div>
@@ -386,12 +386,22 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <div class="line"><b>0消耗层</b>(信息流3条/智选/抽屉51 of 61行/手动暂停1条)：信息流计划ROI 7.58好看但<b>消耗全去了非短视频展位</b>，3条视频从未竞得探索；智选仅2展示=系统未选中；手动暂停=设计内0；其余0消耗行=冷启动/已删除从未竞得。[计划级实测+机制]</div>
 <div class="line"><b>小消耗层</b>(几十元冻结)：4条烧钱11-27点击0单→模型下调pCVR→eCPM降→停止加量，冻在几十元；2条低耗已删除=残留消耗。[机制推断]</div>
 <div class="line"><b>有消耗但不大层</b>(12.10 ¥392=一半)：ROI 1.53&lt;目标4.35→模型学习后压量；同计划非短视频展位达标→预算向达标展位倾斜，视频只拿残量。[计划级实测+分配推断]</div>
-<div class="sec-note" style="margin-top:6px"><b>机制一句话：</b>ROI目标出价下 eCPM≈pCTR×pCVR×(客单价/ROI目标)；目标4.35+冷启动保守预估=低eCPM=竞不过=没展示；0成交再压pCVR=死亡螺旋。<b>预算不是约束</b>(日预算1000一周仅用约19%)，加预算解决不了竞不过。</div></div>
+<div class="sec-note" style="margin-top:6px"><b>通俗版：</b>每次展示是一场拍卖。系统替我们出的价＝点击概率×购买概率×"每单能花多少钱"；"每单能花多少"＝客单价÷ROI目标＝599÷4.35≈<b>¥138（上限）</b>。新视频没历史，点击/购买概率被保守预估→出价小→竞不过有成交记录的老视频→展示少。</div>
+<table><thead><tr><th class="l">素材</th><th>消耗</th><th>单数</th><th>实际每单成本</th><th>vs上限¥138</th><th class="l">系统态度</th></tr></thead><tbody>
+<tr><td class="l">GPT6.3Astra</td><td>75.66</td><td>1</td><td>75.7</td><td class="ok">低于</td><td class="l">愿意买→已1单ROI7.39</td></tr>
+<tr><td class="l">送礼A(已删除)</td><td>56.46</td><td>1</td><td>56.5</td><td class="ok">低于</td><td class="l">愿意买→已1单ROI9.9</td></tr>
+<tr><td class="l">12.10-内容带货</td><td>392.13</td><td>1</td><td>392.1</td><td class="bad">超2.8倍</td><td class="l">学习后压量</td></tr>
+<tr><td class="l">烧钱4条</td><td>244.55</td><td>0</td><td>∞</td><td class="bad">远超</td><td class="l">冻在几十元探索</td></tr>
+<tr><td class="l">0消耗行</td><td>0</td><td>0</td><td>—</td><td>未获探索</td><td class="l">没机会证明每单成本</td></tr>
+</tbody></table>
+<div class="sec-note" style="margin-top:6px"><b>是不是客单价问题？</b>两面：高客单(599)反而<b>抬高</b>¥138每单上限(有利)；高价让冷用户犹豫(压低购买概率)是次要不利的。真正矛盾＝<b>冷启动实际每单成本远超上限</b>(12.10≈¥392/单)→系统判定买不起→不放量。<b>降客单会缩小上限、更糟</b>；所以不是"价低拿不到用户"，而是"目标太严+冷启动转化太贵"。表里两条低于上限的正是它们有单的原因。<b>预算不是约束</b>(日预算1000一周仅用约19%)，加预算解决不了竞不过。</div></div>
 <div class="card"><h4>④ 风险与平台背景（非本窗主因但须防）</h4>
 <div class="line">余额448.37元偏低+防停投未开启=<b>停投风险</b>(余额到0全部停投)；平台12-10~30分批清理"无消耗无操作低效计划"且不再支持开启=探索空间收缩；2027-01-04全域升级乘方、全域计划不再新建/开启。</div></div>
-<div class="bigcon green"><span class="lab">结论＋优化</span>消耗小/为零是<b>投放侧竞得问题</b>，不是内容点击问题。三动作：①先核余额/防停投(停投风险,花钱参数不代定)；②ROI目标不再上调，可在GPT6.3试"放宽目标+小预算"(先确认)换量；③内容侧唯一不降目标也能提eCPM的杠杆=<b>转化实证镜</b>(提pCVR)，第4秒承接镜必填维持。</div>
+<div class="bigcon green"><span class="lab">结论＋优化</span>消耗小/为零是<b>投放侧竞得问题</b>，不是内容点击问题。三动作：①先核余额/防停投(停投风险,花钱参数不代定)；②ROI目标不再上调，可在GPT6.3试"放宽目标+小预算"(先确认)换量；③内容侧唯一不降目标也能提eCPM的杠杆=<b>转化实证镜</b>(提pCVR)，第4秒承接镜必填维持。
+<div class="vrow" style="margin-top:8px"><figure style="flex:0 0 230px;min-width:230px"><video controls preload="metadata" playsinline src="assets/prev_w1215_gpt63.mp4"></video><figcaption>GPT6.3Astra 首段原片（缓存1MB截断，点▶可播）＝建议复验/放宽目标测试的对象</figcaption></figure>
+<figure style="flex:0 0 230px;min-width:230px"><img src="assets/hook_w1215_gpt63.jpg" alt="GPT6.3开场帧"/><figcaption>开场帧：孩子问→原声英语答同镜（每单¥76低于上限¥138）</figcaption></figure></div></div>
 </section>
 <div class="foot">口径与缺口：①1h净成交随退款滚动更新，跨期对比须同批采集标注时点；②乘方≠全域不相加，全域本期暂无数据；③素材级窗2026-12-15 ~ 2026-12-21(实时抽屉)与乘方大盘两窗与罗盘2026-12-15~2026-12-21分开；④未取到=不补零；⑤罗盘支付为区间串；⑥本周五条时长由预览缓存ffprobe回填(31.1/29.4/34.3/48.2/43.8s)，开场逐字=缓存首段ASR，中后段逐字未取到（内容分析T+1未出数）；⑦同行对比本周未取到（素材分析页整窗空、乘方不在竞价/随心推口径），上周值(CTR-9.73%/新建+552.17%)仅历史参照不混入本周；⑧内嵌对标mp4为预览缓存首段(1MB截断)，中段为罗盘播放器实测采样帧文字记录；⑨信息流60/61/62本窗0消耗；⑩花钱参数不代定、暂停先确认；⑪10节计划级核账快照12-22 15:58(余额/日预算/防停投/3计划状态)，非短视频展位未逐展位拆分＝推断标注。<br>
 脚本套件：qc_review/{qc_parse.py, qc_report.py}＋采集runbook；数据正本 .data_qc/。对标拆解证据：_交付报告/对标拆解结论.md（本地原片实测）。<br>
-对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本周罗盘TOP3/TOP6=榜内播放实测＋预览缓存首段母版（assets/prev_w1215_c3/c6.mp4，1MB截断已标注）；我们6条开场帧＋首段母版=预览缓存取证（assets/prev_w1215_*.mp4）；本地原片（usmile-A/B、ebo等）可直接播放；未取到的逐镜/口播一律标注不编造。生成 2026-12-22 16:06。</div>
+对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本周罗盘TOP3/TOP6=榜内播放实测＋预览缓存首段母版（assets/prev_w1215_c3/c6.mp4，1MB截断已标注）；我们6条开场帧＋首段母版=预览缓存取证（assets/prev_w1215_*.mp4）；本地原片（usmile-A/B、ebo等）可直接播放；未取到的逐镜/口播一律标注不编造。生成 2026-12-22 16:21。</div>
 </div></body></html>

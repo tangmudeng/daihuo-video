@@ -836,6 +836,13 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
         for m in ms:
             g = vby.setdefault(m["plan_id"], [0.0, 0.0]); g[0] += m["cost"]; g[1] += m["net_1h"]
         W1F = (273.79, 2089, 97, 3, 1677.0)
+        ceil = 599 / 4.35
+        def cpo(frag):
+            m = find(ms, frag)
+            if not m: return (0.0, 0, None)
+            o = m["net_orders_1h"]
+            return (m["cost"], o, (m["cost"]/o if o else None))
+        c_gpt = cpo("GPT6.3"); c_songA = cpo("送礼A"); c_1210 = cpo("2026.12.10")
         A(f"""<section><div class="sec-title"><span class="num">10</span>起量诊断 · 为什么消耗小／为零（投放侧，内容上游）</div>
 <div class="sec-note">回答"有消耗但很小、甚至没消耗，更别提点击转化"。<b>结论先行：瓶颈在"竞得展示"一步，不在点击步</b>；计划级核账（快照{pv['snapshot_at']}）把上一版"托管/直播子集"修正为<b>"计划内非短视频展位"</b>。机制推断与实测事实分开标注。</div>
 <div class="card"><h4>① 漏斗：瓶颈在展示，不在点击</h4>
@@ -857,10 +864,20 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <div class="line"><b>0消耗层</b>(信息流3条/智选/抽屉51 of 61行/手动暂停1条)：信息流计划ROI 7.58好看但<b>消耗全去了非短视频展位</b>，3条视频从未竞得探索；智选仅2展示=系统未选中；手动暂停=设计内0；其余0消耗行=冷启动/已删除从未竞得。[计划级实测+机制]</div>
 <div class="line"><b>小消耗层</b>(几十元冻结)：4条烧钱11-27点击0单→模型下调pCVR→eCPM降→停止加量，冻在几十元；2条低耗已删除=残留消耗。[机制推断]</div>
 <div class="line"><b>有消耗但不大层</b>(12.10 ¥392=一半)：ROI 1.53&lt;目标4.35→模型学习后压量；同计划非短视频展位达标→预算向达标展位倾斜，视频只拿残量。[计划级实测+分配推断]</div>
-<div class="sec-note" style="margin-top:6px"><b>机制一句话：</b>ROI目标出价下 eCPM≈pCTR×pCVR×(客单价/ROI目标)；目标4.35+冷启动保守预估=低eCPM=竞不过=没展示；0成交再压pCVR=死亡螺旋。<b>预算不是约束</b>(日预算1000一周仅用约19%)，加预算解决不了竞不过。</div></div>
+<div class="sec-note" style="margin-top:6px"><b>通俗版：</b>每次展示是一场拍卖。系统替我们出的价＝点击概率×购买概率×"每单能花多少钱"；"每单能花多少"＝客单价÷ROI目标＝599÷4.35≈<b>¥138（上限）</b>。新视频没历史，点击/购买概率被保守预估→出价小→竞不过有成交记录的老视频→展示少。</div>
+<table><thead><tr><th class="l">素材</th><th>消耗</th><th>单数</th><th>实际每单成本</th><th>vs上限¥138</th><th class="l">系统态度</th></tr></thead><tbody>
+<tr><td class="l">GPT6.3Astra</td><td>{c_gpt[0]:.2f}</td><td>{c_gpt[1]}</td><td>{c_gpt[2]:.1f}</td><td class="ok">低于</td><td class="l">愿意买→已1单ROI7.39</td></tr>
+<tr><td class="l">送礼A(已删除)</td><td>{c_songA[0]:.2f}</td><td>{c_songA[1]}</td><td>{c_songA[2]:.1f}</td><td class="ok">低于</td><td class="l">愿意买→已1单ROI9.9</td></tr>
+<tr><td class="l">12.10-内容带货</td><td>{c_1210[0]:.2f}</td><td>{c_1210[1]}</td><td>{c_1210[2]:.1f}</td><td class="bad">超2.8倍</td><td class="l">学习后压量</td></tr>
+<tr><td class="l">烧钱4条</td><td>244.55</td><td>0</td><td>∞</td><td class="bad">远超</td><td class="l">冻在几十元探索</td></tr>
+<tr><td class="l">0消耗行</td><td>0</td><td>0</td><td>—</td><td>未获探索</td><td class="l">没机会证明每单成本</td></tr>
+</tbody></table>
+<div class="sec-note" style="margin-top:6px"><b>是不是客单价问题？</b>两面：高客单(599)反而<b>抬高</b>¥138每单上限(有利)；高价让冷用户犹豫(压低购买概率)是次要不利的。真正矛盾＝<b>冷启动实际每单成本远超上限</b>(12.10≈¥392/单)→系统判定买不起→不放量。<b>降客单会缩小上限、更糟</b>；所以不是"价低拿不到用户"，而是"目标太严+冷启动转化太贵"。表里两条低于上限的正是它们有单的原因。<b>预算不是约束</b>(日预算1000一周仅用约19%)，加预算解决不了竞不过。</div></div>
 <div class="card"><h4>④ 风险与平台背景（非本窗主因但须防）</h4>
 <div class="line">余额{pv['account_balance']}元偏低+防停投未开启=<b>停投风险</b>(余额到0全部停投)；平台12-10~30分批清理"无消耗无操作低效计划"且不再支持开启=探索空间收缩；2027-01-04全域升级乘方、全域计划不再新建/开启。</div></div>
-<div class="bigcon green"><span class="lab">结论＋优化</span>消耗小/为零是<b>投放侧竞得问题</b>，不是内容点击问题。三动作：①先核余额/防停投(停投风险,花钱参数不代定)；②ROI目标不再上调，可在GPT6.3试"放宽目标+小预算"(先确认)换量；③内容侧唯一不降目标也能提eCPM的杠杆=<b>转化实证镜</b>(提pCVR)，第4秒承接镜必填维持。</div>
+<div class="bigcon green"><span class="lab">结论＋优化</span>消耗小/为零是<b>投放侧竞得问题</b>，不是内容点击问题。三动作：①先核余额/防停投(停投风险,花钱参数不代定)；②ROI目标不再上调，可在GPT6.3试"放宽目标+小预算"(先确认)换量；③内容侧唯一不降目标也能提eCPM的杠杆=<b>转化实证镜</b>(提pCVR)，第4秒承接镜必填维持。
+<div class="vrow" style="margin-top:8px"><figure style="flex:0 0 230px;min-width:230px"><video controls preload="metadata" playsinline src="{ASSETS}prev_w1215_gpt63.mp4"></video><figcaption>GPT6.3Astra 首段原片（缓存1MB截断，点▶可播）＝建议复验/放宽目标测试的对象</figcaption></figure>
+<figure style="flex:0 0 230px;min-width:230px"><img src="{ASSETS}hook_w1215_gpt63.jpg" alt="GPT6.3开场帧"/><figcaption>开场帧：孩子问→原声英语答同镜（每单¥76低于上限¥138）</figcaption></figure></div></div>
 </section>""")
     if W2:
         foot_gap = ("⑥本周五条时长由预览缓存ffprobe回填(31.1/29.4/34.3/48.2/43.8s)，开场逐字=缓存首段ASR，中后段逐字未取到（内容分析T+1未出数）；"
