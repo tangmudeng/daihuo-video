@@ -496,9 +496,9 @@ def build_adjust_w2(ms):
          "结论：圣诞窗口季节流量在涨（罗盘TOP5/6皆圣诞片），我们圣诞1/2却烧钱零成交＝缺礼物直效三件套。",
          "做法：礼物片固定三镜：『不知道送啥→这个』悬念句／开箱惊喜数量字幕／收礼人表情同镜；对照罗盘TOP6拆拆乐逐镜改。",
          f"实例：{d(mx1)}＋{d(mx2)}＝合计¥73.80零成交；对照罗盘TOP6拆拆乐赞12却支付¥10-25万＝『先别开猜猜』+『足足24份小惊喜』+饰品特写。"),
-        ("退款侵蚀在大盘不在本窗素材：加预算前核托管/直播子集",
-         "结论：本窗13条素材1h/24h退款全0，但大盘同窗1h退款8.28%(环比+31.64%)＝侵蚀在全店托管/直播子集，别砍错对象。",
-         "做法：加预算审批加『24h退款复核＋子集定位』前置；先核托管/直播订单集中度再决定砍谁。",
+        ("退款侵蚀在计划内非短视频展位：加预算前核展位子集",
+         "结论：本窗13条素材1h/24h退款全0，但大盘同窗1h退款8.28%(环比+31.64%)；计划级核账5071+1118=6189，短视频子集仅1717＝侵蚀在计划内非短视频展位(直播/商品卡等)，别砍错对象。",
+         "做法：加预算审批加『24h退款复核＋展位子集定位』前置；先核非短视频展位订单集中度再决定砍谁。",
          f"实例：大盘同窗净ROI4.66达标但净成交环比-25.75%、退款率+31.64%；素材级{len(ms)}条退款全0＝问题不在短视频素材。"),
         ("少而精：烧钱4条占31%消耗，产能转钩子A/B",
          "结论：本窗9条有消耗仅3条有净成交；烧钱4条合计¥{:.2f}＝31%消耗无效。".format(burn_cost),
@@ -590,7 +590,7 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
         A(f"""<div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周唯一跑通闭环：GPT6.3Astra</b><span>孩子问→原声英语答同镜，CVR 4.55%＋净ROI 7.39（1单小样本）；送礼A已删除仍留下ROI 9.90</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--red)"></span><div><b>劣质 {len(burn)} 条烧钱¥{burn_cost:,.2f}零成交</b><span>对标98.39／送礼B72.36／圣诞2 45.82／圣诞1 27.98＝占消耗31%，建议暂停</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>12.10 占消耗一半但ROI 1.53</b><span>¥392.13换1单，低于目标4.35：123s长剧错配结论维持，降出价不加预算</span></div></div>
-<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>上周优质本周归零＝小样本教训</b><span>对标上周ROI 54.64→本周98.39零成交；大盘退款8.28%(+31.64%)侵蚀在托管/直播子集</span></div></div>""")
+<div class="light"><span class="lamp" style="background:var(--amber)"></span><div><b>上周优质本周归零＝小样本教训</b><span>对标上周ROI 54.64→本周98.39零成交；大盘退款8.28%(+31.64%)侵蚀在计划内非短视频展位</span></div></div>""")
     else:
         A(f"""<div class="light"><span class="lamp" style="background:var(--green)"></span><div><b>本周最强钩子：AI自产对标</b><span>CTR 11.36%（账户均值2.4倍）＋CVR 20%＋净ROI 54.64，实测冲突路线验证成功</span></div></div>
 <div class="light"><span class="lamp" style="background:var(--red)"></span><div><b>劣质 {len(burn)} 条：12.10内容带货</b><span>消耗¥{burn_cost:,.2f}零成交，123s科普长剧错配千川冷流量，建议暂停</span></div></div>
@@ -654,7 +654,7 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
 <td>{cf['orders_1h']} {dod_span(cf['orders_dod'])}</td><td>—</td><td>—</td><td>{cf['roi_24h']} {dod_span(cf['roi_24h_dod'])}</td></tr>
 </tbody></table>""")
     if W2:
-        A("""<div class="bigcon"><span class="lab">结论</span>同窗净ROI 4.66≥目标4.35＝仍达标，但净成交-25.75%/订单-26.67%环比双降＋1h退款率8.28%(环比+31.64%)＝大盘缩量且退款侵蚀加重；素材级13条退款全0＝侵蚀在全店托管/直播子集。加预算前先定位退款子集，别砍短视频素材。</div></section>""")
+        A("""<div class="bigcon"><span class="lab">结论</span>同窗净ROI 4.66≥目标4.35＝仍达标，但净成交-25.75%/订单-26.67%环比双降＋1h退款率8.28%(环比+31.64%)＝大盘缩量且退款侵蚀加重；素材级13条退款全0＝侵蚀在计划内非短视频展位(直播/商品卡等,计划级核账见10)。加预算前先定位展位子集，别砍短视频素材。</div></section>""")
     else:
         A("""<div class="bigcon"><span class="lab">结论</span>同窗净ROI 5.34≥目标4.35＝达标，净成交/订单环比双涨；但24h净ROI 4.95环比-11.61%＋4.13退款100%提示退款侵蚀，加预算前先过24h退款复核。</div></section>""")
     # 04 罗盘榜 + 实际视频举例
@@ -818,7 +818,8 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
             ("GPT6.3小预算复验", "ROI7.39仅1单：小幅加预算观察3天，稳住再裂变≤3版", "重要", "建议小幅加预算"),
             ("12.10降出价", "ROI1.53低于4.35且占消耗一半：降出价不加预算，千川位裁20-35s", "重要", "建议降出价观察"),
             ("圣诞/送礼片按TOP6三镜改写", "悬念句＋惊喜数量字幕＋收礼人表情同镜，改写后重投", "重要", "建议改写后重投"),
-            ("退款子集定位", "大盘退款8.28%(+31.64%)在托管/直播：核订单集中度再决定砍谁", "重要", "建议先核订单"),
+            ("退款展位子集定位", "大盘退款8.28%(+31.64%)在计划内非短视频展位：核订单集中度再决定砍谁", "重要", "建议先核订单"),
+            ("起量诊断落地", "余额448.37偏低+防停投未开启=停投风险；ROI目标4.35压冷启动视频量→见10节三动作", "重要", "建议先核余额/防停投"),
             ("送礼A结构重建", "已删除仍1单ROI9.90：核残留消耗归因，结构有效按新素材重建", "观察", "建议核归因后重建"),
             ("organic高GPM接千川", "181播¥519零分发：裁20-35s+前置钩子→¥50/天×3天测试", "观察", "建议小预算测试"),
         ]
@@ -826,10 +827,46 @@ a.play:hover{filter:brightness(1.1)}a.play.login{background:var(--blue)}
         A(f"""<tr><td class="l">{E(name)}</td><td class="l">—</td><td class="l">{E(act)}</td><td class="l">{pri}</td>
 <td>—</td><td>—</td><td class="l"><span class="tag t-green">{r}</span></td></tr>""")
     A("</tbody></table></section>")
+    # 10 起量诊断（仅W2，计划级核账后补充）
+    if W2 and ctx.get("plan_view"):
+        pv = ctx["plan_view"]
+        imp = sum(m.get("impressions") or 0 for m in ms); clk = sum(m.get("clicks") or 0 for m in ms)
+        cost = sum(m["cost"] for m in ms); net = sum(m["net_1h"] for m in ms); orders = sum(m["net_orders_1h"] for m in ms)
+        vby = {}
+        for m in ms:
+            g = vby.setdefault(m["plan_id"], [0.0, 0.0]); g[0] += m["cost"]; g[1] += m["net_1h"]
+        W1F = (273.79, 2089, 97, 3, 1677.0)
+        A(f"""<section><div class="sec-title"><span class="num">10</span>起量诊断 · 为什么消耗小／为零（投放侧，内容上游）</div>
+<div class="sec-note">回答"有消耗但很小、甚至没消耗，更别提点击转化"。<b>结论先行：瓶颈在"竞得展示"一步，不在点击步</b>；计划级核账（快照{pv['snapshot_at']}）把上一版"托管/直播子集"修正为<b>"计划内非短视频展位"</b>。机制推断与实测事实分开标注。</div>
+<div class="card"><h4>① 漏斗：瓶颈在展示，不在点击</h4>
+<table><thead><tr><th class="l">窗口</th><th>消耗</th><th>展示</th><th>点击</th><th>CTR</th><th>单数</th><th>点击→单</th><th>净ROI</th></tr></thead><tbody>
+<tr><td class="l">上周12-08~14</td><td>{W1F[0]:.2f}</td><td>{W1F[1]}</td><td>{W1F[2]}</td><td>{W1F[2]/W1F[1]*100:.2f}%</td><td>{W1F[3]}</td><td>{W1F[3]/W1F[2]*100:.2f}%</td><td>{W1F[4]/W1F[0]:.2f}</td></tr>
+<tr><td class="l">本周12-15~21</td><td>{cost:.2f}</td><td>{imp}</td><td>{clk}</td><td>{clk/imp*100:.2f}%</td><td>{orders}</td><td>{orders/clk*100:.2f}%</td><td>{net/cost:.2f}</td></tr>
+</tbody></table>
+<div class="sec-note" style="margin-top:6px">消耗环比×{cost/W1F[0]:.2f}、展示×{imp/W1F[1]:.2f}，但绝对量级仍是探索级（本周{imp}展示≈{imp//7}/天）。CTR {clk/imp*100:.2f}%与同类基准4.41%同量级＝<b>点击率不是瓶颈</b>；点击→单{orders/clk*100:.2f}%被4条零成交拖低。<b>竞得展示太少＝消耗小/没点击/没转化的根。</b></div></div>
+<div class="card"><h4>② 计划级核账（实测{pv['snapshot_at']}）：钱去了计划内非短视频展位</h4>
+<table><thead><tr><th class="l">计划</th><th class="l">状态</th><th>日预算</th><th>ROI目标</th><th>计划净</th><th>计划ROI</th><th>短视频子集净</th><th>差额=非短视频</th></tr></thead><tbody>""")
+        for p in pv["plans"]:
+            v = vby.get(p["id"], [0, 0])
+            diff = p["net_1h"] - v[1]
+            roi = f"{p['roi_1h']:.2f}" if p["roi_1h"] else "—"
+            A(f"""<tr><td class="l">{E(p['name'])}<br><span style="color:var(--muted);font-size:11px">{p['id']}</span></td><td class="l">{E(p['status'])}</td><td>{p['daily_budget']}</td><td>{p['roi_target']}</td><td>{p['net_1h']:,.2f}</td><td>{roi}</td><td>{v[1]:,.2f}</td><td>{diff:,.2f}</td></tr>""")
+        A(f"""</tbody></table>
+<div class="sec-note" style="margin-top:6px">核账：5,071+1,118+0=<b>6,189</b>=乘方同窗净(精确闭合)；短视频子集仅1,717+0=<b>1,717</b>→<b>4,472(72.3%)来自计划内非短视频展位</b>(直播/商品卡/搜索等,未逐展位拆分)。账户余额<b>{pv['account_balance']}</b>元、账户日预算{pv['account_daily_budget']}元今日仅用{pv['account_daily_used_pct_today']}%、防停投{pv['smart_fangting']}。</div></div>
+<div class="card"><h4>③ 三层原因：0消耗／小消耗／有消耗但不大</h4>
+<div class="line"><b>0消耗层</b>(信息流3条/智选/抽屉51 of 61行/手动暂停1条)：信息流计划ROI 7.58好看但<b>消耗全去了非短视频展位</b>，3条视频从未竞得探索；智选仅2展示=系统未选中；手动暂停=设计内0；其余0消耗行=冷启动/已删除从未竞得。[计划级实测+机制]</div>
+<div class="line"><b>小消耗层</b>(几十元冻结)：4条烧钱11-27点击0单→模型下调pCVR→eCPM降→停止加量，冻在几十元；2条低耗已删除=残留消耗。[机制推断]</div>
+<div class="line"><b>有消耗但不大层</b>(12.10 ¥392=一半)：ROI 1.53&lt;目标4.35→模型学习后压量；同计划非短视频展位达标→预算向达标展位倾斜，视频只拿残量。[计划级实测+分配推断]</div>
+<div class="sec-note" style="margin-top:6px"><b>机制一句话：</b>ROI目标出价下 eCPM≈pCTR×pCVR×(客单价/ROI目标)；目标4.35+冷启动保守预估=低eCPM=竞不过=没展示；0成交再压pCVR=死亡螺旋。<b>预算不是约束</b>(日预算1000一周仅用约19%)，加预算解决不了竞不过。</div></div>
+<div class="card"><h4>④ 风险与平台背景（非本窗主因但须防）</h4>
+<div class="line">余额{pv['account_balance']}元偏低+防停投未开启=<b>停投风险</b>(余额到0全部停投)；平台12-10~30分批清理"无消耗无操作低效计划"且不再支持开启=探索空间收缩；2027-01-04全域升级乘方、全域计划不再新建/开启。</div></div>
+<div class="bigcon green"><span class="lab">结论＋优化</span>消耗小/为零是<b>投放侧竞得问题</b>，不是内容点击问题。三动作：①先核余额/防停投(停投风险,花钱参数不代定)；②ROI目标不再上调，可在GPT6.3试"放宽目标+小预算"(先确认)换量；③内容侧唯一不降目标也能提eCPM的杠杆=<b>转化实证镜</b>(提pCVR)，第4秒承接镜必填维持。</div>
+</section>""")
     if W2:
         foot_gap = ("⑥本周五条时长由预览缓存ffprobe回填(31.1/29.4/34.3/48.2/43.8s)，开场逐字=缓存首段ASR，中后段逐字未取到（内容分析T+1未出数）；"
                     "⑦同行对比本周未取到（素材分析页整窗空、乘方不在竞价/随心推口径），上周值(CTR-9.73%/新建+552.17%)仅历史参照不混入本周；"
-                    "⑧内嵌对标mp4为预览缓存首段(1MB截断)，中段为罗盘播放器实测采样帧文字记录；⑨信息流60/61/62本窗0消耗；⑩花钱参数不代定、暂停先确认。")
+                    "⑧内嵌对标mp4为预览缓存首段(1MB截断)，中段为罗盘播放器实测采样帧文字记录；⑨信息流60/61/62本窗0消耗；⑩花钱参数不代定、暂停先确认；"
+                    "⑪10节计划级核账快照12-22 15:58(余额/日预算/防停投/3计划状态)，非短视频展位未逐展位拆分＝推断标注。")
         foot_media = ("对标视频本体：04/05/06 每条对标附原片链接＋实际内容；本周罗盘TOP3/TOP6=榜内播放实测＋预览缓存首段母版（assets/prev_w1215_c3/c6.mp4，1MB截断已标注）；"
                       "我们6条开场帧＋首段母版=预览缓存取证（assets/prev_w1215_*.mp4）；本地原片（usmile-A/B、ebo等）可直接播放；未取到的逐镜/口播一律标注不编造。")
     else:
